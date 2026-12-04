@@ -139,7 +139,7 @@
       <article class="case${done[x.id] ? " done" : ""}" id="case-${x.id}">
         <div class="ctl" style="justify-content:space-between"><span><span class="tag ${tagc[x.level]}">${x.id} · ${x.level}</span> <span class="tag">${S.esc(x.feat)}</span></span>${done[x.id] ? '<span class="tag b">Done ✓</span>' : ""}</div>
         <h3>${S.esc(x.title)}</h3>
-        <p class="cap" style="font-size:13.5px">${x.why}</p>
+        <p class="cap" style="font-size:14px">${x.why}</p>
         <ol>${x.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
         <p class="q">Question: ${x.q}</p>
         <details class="ans"><summary>Hint</summary><div>Look at the value <i>and</i> its interval or diary count before you answer. ${x.level !== "Beginner" ? "Ask what else differs between the groups." : ""}</div></details>
