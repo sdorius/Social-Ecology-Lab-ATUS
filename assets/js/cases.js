@@ -1,0 +1,177 @@
+/* Use cases: guided research questions with deep links, hints and answers computed from the data. */
+(async () => {
+  "use strict";
+  const S = window.SEL;
+  let B, T, RH, FE, GR, AD, PS, YR;
+  try {
+    [B, T, RH, FE, GR, AD, PS, YR] = await Promise.all([S.base(), S.trends(), S.csv("rhythm"), S.csv("feelings"), S.csv("lpa_groups"), S.csv("lpa_adjusted"), S.csv("persona"), S.csv("lpa_year")]);
+  } catch (e) { S.fail(e); return; }
+  const c = (k, t, dim = "all", g = 1) => ((((T[k] || {})[B.D[dim].did] || {})[g]) || {})[t];
+  const ci = (r, u = "") => `${S.fmt(r.mean - 1.96 * r.se, 0)}-${S.fmt(r.mean + 1.96 * r.se, 0)}${u}`;
+  const apart = (a, b) => Math.abs(a.mean - b.mean) > 1.96 * Math.sqrt(a.se ** 2 + b.se ** 2);
+  const rh = (dim, g) => RH.filter((r) => r.dim === dim && r.g === g).sort((a, b) => a.s - b.s);
+  const peak = (rows, k, from = 0, to = 95) => rows.filter((r) => r.s >= from && r.s <= to).reduce((m, r) => (r[`sh${k}`] > m.v ? { v: r[`sh${k}`], s: r.s } : m), { v: -1, s: 0 });
+  const pers = (per, race, sex, inc, reg, age) => PS.find((r) => r.per === per && r.race === race && r.sex === sex && r.inc === inc && r.reg === reg && r.age === age);
+  const nm = (dim, g) => B.D[dim].groups.find((x) => x.g === g).label;
+
+  /* ---- facts for answers ---- */
+  const sl03 = c("sleep", 2003), sl25 = c("sleep", 2025);
+  const hwW = (t) => c("hhwork", t, "sex", 2), hwM = (t) => c("hhwork", t, "sex", 1);
+  const all = rh("all", 1), wk19 = rh("year", 2019), wk23 = rh("year", 2023), wkday = rh("day", 1);
+  const dinner = peak(all, 3, 48, 72), lunch = peak(all, 3, 28, 44);
+  const at10 = (rows) => rows[24].sh4;
+  const tvA = (g) => c("tv", 9000, "age", g);
+  const alone = (t, g) => c("alone", t, "age", g);
+  const leis = (g) => c("p_leis", 9000, "inc", g), work = (g) => c("work", 9000, "inc", g);
+  const happyRows = FE.filter((r) => r.lev === 1 && r.wave === 0 && r.n >= 300).sort((a, b) => b.est_happy - a.est_happy);
+  const stressRows = FE.filter((r) => r.lev === 1 && r.wave === 0 && r.n >= 300).sort((a, b) => b.est_stress - a.est_stress);
+  const lc = (s) => (s || "").toLowerCase();
+  const gInc = GR.filter((r) => r.dim === "g_inc").sort((a, b) => a.g - b.g), aInc = AD.filter((r) => r.var === "r_inc").sort((a, b) => a.g - b.g);
+  const stSleep = Object.keys(S.STATES).map((f) => ({ f: Number(f), r: c("sleep", 9000, "state", Number(f)) })).filter((x) => x.r).sort((a, b) => b.r.mean - a.r.mean);
+  const ex = (g) => c("exercise", 9000, "educ", g);
+  /* TV change: overall vs average within-age change (2003 age shares) */
+  const tvChg = c("tv", 2025).mean - c("tv", 2003).mean;
+  const w03 = B.D.age.groups.map((g) => c("tv", 2003, "age", g.g).n), wsum = w03.reduce((t, v) => t + v, 0);
+  const within = B.D.age.groups.reduce((t, g, i) => t + (c("tv", 2025, "age", g.g).mean - c("tv", 2003, "age", g.g).mean) * w03[i] / wsum, 0);
+  const pa = pers(2, 3, 2, 1, 3, 2), pb = pers(2, 2, 2, 4, 0, 2);
+  const yr = (y) => YR.find((r) => r.year === y);
+  const wf19 = yr(2019), wf = YR.filter((r) => r.year >= 2021);
+  const wfAvg = (k) => wf.reduce((t, r) => t + r[`pp${k}`], 0) / wf.length;
+
+  const CASES = [
+    { id: "B1", level: "Beginner", feat: "Trends", title: "Are Americans sleeping more?",
+      why: "Sleep is one of the few activities everyone does. Has the nation's average night changed in two decades?",
+      steps: [`Open <a href="trends.html?m=sleep&mode=mean&dim=all">Trends: Sleeping, everyone</a>.`, "Hover over (or tap) 2003 and 2025 to read the values.", "Switch the scale to <b>Change since 2003</b>.", "Then split by <b>Age group</b>: is the change the same for every age?"],
+      q: "How much did average sleep change from 2003 to 2025, and is the change bigger than chance?",
+      a: `From ${S.hm(sl03.mean)} to ${S.hm(sl25.mean)}, a change of ${S.fmt(sl25.mean - sl03.mean, 0)} minutes. The 95% intervals (${ci(sl03)} and ${ci(sl25)} minutes) ${apart(sl03, sl25) ? "do not overlap much, so the change is larger than chance" : "overlap, so the change could be chance"}. Note 2020 stands out: with more people at home, sleep jumped.`,
+      think: "What might explain more sleep: fewer commutes, more remote work, an older population? Which could you check on this site?" },
+    { id: "B2", level: "Beginner", feat: "Compare groups", title: "Who does the housework?",
+      why: "Women's paid work rose for decades. Did housework at home shift to men?",
+      steps: [`Open <a href="groups.html?dim=sex&dom=Spotlight%20activity&t=9000&a=sex:2&b=sex:1&gm=hhwork">Compare groups: by sex</a>.`, "In the heat map, find the Housework column.", "Scroll to <b>The gap between two groups over time</b>: A = Women, B = Men, activity = Housework.", "Read the right-hand chart: is the gap getting smaller?"],
+      q: "How large was the women-men gap in housework in 2003 and 2025? Is it closing?",
+      a: `Women spent ${S.fmt(hwW(2003).mean - hwM(2003).mean, 0)} more minutes a day than men on housework in 2003, and ${S.fmt(hwW(2025).mean - hwM(2025).mean, 0)} more in 2025 (women ${S.hm(hwW(2025).mean)}, men ${S.hm(hwM(2025).mean)}). Check the gap chart's interval to judge whether it really narrowed.`,
+      think: "Housework here is cleaning, laundry and similar (code 0201). Try Food preparation and Lawn and garden: which tasks are most gendered?" },
+    { id: "B3", level: "Beginner", feat: "Persona builder", title: "A day in the life of a persona",
+      why: "Averages for 'everyone' hide large differences. Build a persona and compare.",
+      steps: [`Open the <a href="persona.html?a=3.2.1.3.2&cmp=b&b=2.2.4.0.2&per=2">Persona builder</a> with persona A = Black women aged 25-64 in the bottom income quarter in the South, and B = White women aged 25-64 in the top income quarter, 2021-2025.`, "Check both reliability badges.", "Compare the two 24-hour bars and read <b>What stands out</b>.", "Now change one filter at a time (for example income only). Which filter changes the picture most?"],
+      q: "Which persona spends more time working, and by how much? How many diaries support each?",
+      a: pa && pb && pa.n >= 30 && pb.n >= 30 ? `Persona A works ${S.hm(pa.m_p_work)} a day on average and persona B ${S.hm(pb.m_p_work)} (all days, including days off). A rests on ${S.int(pa.n)} diaries, B on ${S.int(pb.n)}. Changing income alone shows how much of the gap follows income rather than race.` : "One of the personas has too few diaries in 2021-2025; switch to 2003-2025.",
+      think: "A persona's average is not a person. What differences within each persona would you expect?" },
+    { id: "B4", level: "Beginner", feat: "Daily rhythm", title: "When does America eat dinner?",
+      why: "Meal times say a lot about the rhythm of work and family life.",
+      steps: [`Open <a href="rhythm.html?a=all:1&b=day:2&act=3&t=56">Daily rhythm</a> with Everyone and weekend days, following Eating and drinking.`, "Find the evening peak in the line chart.", "Move the slider to 6:00 p.m. and compare A and B."],
+      q: "At what time is the largest share of Americans eating in the evening, and what share is it?",
+      a: `The evening peak is at ${S.clock(dinner.s * 15)}, when ${S.fmt(dinner.v, 0)}% of people are eating; the midday peak is at ${S.clock(lunch.s * 15)} (${S.fmt(lunch.v, 0)}%).`,
+      think: "Compare employed and not employed people, or 15-24 and 65+. Whose dinner is earliest?" },
+    { id: "I1", level: "Intermediate", feat: "Daily rhythm", title: "Did the pandemic change the workday?",
+      why: "Remote work spread after 2020. Does the time-of-day pattern of work show it?",
+      steps: [`Open <a href="rhythm.html?a=year:2019&b=year:2023&act=4&t=24">Daily rhythm</a>: A = 2019, B = 2023, follow Work.`, "Move the slider to 10:00 a.m.", `Now open <a href="days.html?p=3">Kinds of days</a> and look at the share of work-focused days over time.`, `Finally open <a href="trends.html?m=travel&dim=all">Trends: Travel</a>.`],
+      q: "Did the share working at 10 a.m. change between 2019 and 2023? What happened to work-focused days and to travel?",
+      a: `${S.fmt(at10(wk19), 1)}% of people were working at 10 a.m. in 2019 and ${S.fmt(at10(wk23), 1)}% in 2023. Work-focused days (long work, little travel) were ${S.fmt(wf19.pp3, 1)}% of days in 2019 and averaged ${S.fmt(wfAvg(3), 1)}% in 2021-2025, while out-and-about work days went from ${S.fmt(wf19.pp1, 1)}% to ${S.fmt(wfAvg(1), 1)}%. Travel fell from ${S.fmt(c("travel", 2019).mean, 0)} to ${S.fmt(c("travel", 2023).mean, 0)} minutes a day.`,
+      think: "The ATUS summary files used here don't record where people worked. What pattern would you expect if remote work were the main cause?" },
+    { id: "I2", level: "Intermediate", feat: "Compare groups", title: "Screen time across the life course",
+      why: "Is TV a young person's habit or an older person's habit?",
+      steps: [`Open <a href="groups.html?dim=age&dom=Spotlight%20activity&t=9000">Compare groups by age</a> and read the Watching TV column.`, "Look at Computer use for leisure and Playing games in the same rows.", `Open <a href="trends.html?m=tv&dim=age">Trends: TV by age</a>. Which age groups changed most?`],
+      q: "How much more TV do people aged 75+ watch than people aged 15-24 (2003-2025)? Do games and computer use show the opposite age pattern?",
+      a: `People 75+ average ${S.hm(tvA(7).mean)} of TV a day versus ${S.hm(tvA(1).mean)} for 15-24 year-olds. Games run the other way: ${S.fmt(c("games", 9000, "age", 1).mean, 0)} minutes for 15-24 versus ${S.fmt(c("games", 9000, "age", 7).mean, 0)} for 75+.`,
+      think: "Streaming and phones are hard to classify in a diary. How might measurement explain some of these patterns?" },
+    { id: "I3", level: "Intermediate", feat: "Trends", title: "A lonelier America?",
+      why: "Writers talk of a loneliness epidemic. Time spent alone is one (imperfect) measure.",
+      steps: [`Open <a href="trends.html?m=alone&dim=age&g=1.4.7">Trends: Time alone, by age</a> (15-24, 45-54, 75+).`, "Switch to <b>Change since 2003</b>.", `Open <a href="trends.html?m=friends&dim=age&g=1.4.7">Time with friends</a> for the same groups.`],
+      q: "How did time alone change for 15-24-year-olds from 2003 to 2025, compared with people 75+?",
+      a: `15-24: ${S.hm(alone(2003, 1).mean)} in 2003 to ${S.hm(alone(2025, 1).mean)} in 2025 (${S.fmt(alone(2025, 1).mean - alone(2003, 1).mean, 0)} min). 75+: ${S.hm(alone(2003, 7).mean)} to ${S.hm(alone(2025, 7).mean)} (${S.fmt(alone(2025, 7).mean - alone(2003, 7).mean, 0)} min). Young people's time alone grew from a lower base; check the bands for 2025, which rest on smaller samples.`,
+      think: "Time alone is not the same as loneliness. What would you need to know to talk about loneliness?" },
+    { id: "I4", level: "Intermediate", feat: "Persona builder", title: "Do richer people have more free time?",
+      why: "Leisure is sometimes called a luxury good. Is it?",
+      steps: [`Open <a href="groups.html?dim=inc&dom=BLS%20major%20category&t=9000">Compare groups by income</a> and read Leisure and sports and Working.`, `In the <a href="persona.html?a=0.0.4.0.2&cmp=b&b=0.0.1.0.2">Persona builder</a>, compare top and bottom income quarters aged 25-64.`, "Then add Sex = Women to both personas. Does the gap change?"],
+      q: "Which income quarter has more leisure, and how does work time differ?",
+      a: `Bottom quarter: ${S.hm(leis(1).mean)} of leisure and ${S.hm(work(1).mean)} of work per day. Top quarter: ${S.hm(leis(4).mean)} of leisure and ${S.hm(work(4).mean)} of work (2003-2025, all ages, all days). Lower-income groups have more leisure, but they also work fewer hours, partly because more are retired, students or not employed.`,
+      think: "How would you separate the effect of income from the effect of employment with the tools here? (Hint: Kinds of days has an adjusted view.)" },
+    { id: "I5", level: "Intermediate", feat: "States", title: "Which states sleep the most?",
+      why: "Rankings are fun, but are the top and bottom really different?",
+      steps: [`Open <a href="places.html?m=sleep&mode=mean&t=9000">States: Sleeping, 2003-2025</a>.`, "Look at the top and bottom of the ranking and their intervals.", "Click the top state to open its profile.", "Switch to <b>Change: 2021-2025 minus 2003-2019</b>."],
+      q: "Which states rank highest and lowest for sleep? Are their intervals clearly apart from the national value?",
+      a: `Highest: ${S.STATES[stSleep[0].f].name} (${S.hm(stSleep[0].r.mean)}, interval ${ci(stSleep[0].r)} min). Lowest: ${S.STATES[stSleep[stSleep.length - 1].f].name} (${S.hm(stSleep[stSleep.length - 1].r.mean)}, interval ${ci(stSleep[stSleep.length - 1].r)}). National: ${S.hm(c("sleep", 9000).mean)}. Many middle-ranked states cannot be told apart.`,
+      think: "With 51 states, a few will look different by chance. How many states would you expect to fall outside the national interval by chance alone?" },
+    { id: "I6", level: "Intermediate", feat: "Activities and feelings", title: "What makes people happy?",
+      why: "The Well-Being Module lets us ask which activities feel best.",
+      steps: [`Open <a href="activities.html?feel=happy">Activities and feelings</a> and scroll to How did people feel?`, "Read the ranking for Happy, then switch to Stressed and Meaningful.", "Look at the scatter: which activities are happy but stressful?"],
+      q: "Which broad activity is rated happiest and which most stressful?",
+      a: `Happiest (broad categories with 300+ ratings): ${lc(happyRows[0].label)} (${S.fmt(happyRows[0].est_happy, 2)} of 6); least happy: ${lc(happyRows[happyRows.length - 1].label)} (${S.fmt(happyRows[happyRows.length - 1].est_happy, 2)}). Most stressful: ${lc(stressRows[0].label)} (${S.fmt(stressRows[0].est_stress, 2)}). Personal care here is mostly health-related self-care and private activities, because sleep and grooming were never rated; the next most stressful is ${lc(stressRows[1].label)} (${S.fmt(stressRows[1].est_stress, 2)}).`,
+      think: "People choose their activities. Does an activity make people happy, or do happy people choose it?" },
+    { id: "A1", level: "Advanced", feat: "Kinds of days", title: "Income and the TV day at home",
+      why: "Some kinds of days concentrate among disadvantaged groups. How much of that is income itself?",
+      steps: [`Open <a href="days.html?g=g_inc&p=7">Kinds of days</a>, characteristic = Family income.`, "Read the mix of days for the bottom and top quarters.", "Switch to <b>Adjusted for other traits</b>.", "Compare the share of TV-at-home days (profile 7) raw and adjusted."],
+      q: "By how much does the bottom-top income gap in TV-at-home days shrink after adjustment?",
+      a: gInc.length >= 4 && aInc.length >= 4 ? `Raw: ${S.fmt(gInc[0].row7, 1)}% of bottom-quarter days vs ${S.fmt(gInc[3].row7, 1)}% of top-quarter days (gap ${S.fmt(gInc[0].row7 - gInc[3].row7, 1)} points). Adjusted: ${S.fmt(aInc[0].a7, 1)}% vs ${S.fmt(aInc[3].a7, 1)}% (gap ${S.fmt(aInc[0].a7 - aInc[3].a7, 1)}). Much of the raw gap runs through age, work status and household; a smaller gap remains.` : "See the page.",
+      think: "Adjustment holds measured traits constant. What unmeasured differences (health, wealth, neighborhood) could explain the remaining gap?" },
+    { id: "A2", level: "Advanced", feat: "Trends", title: "Aging or watching? Decomposing the TV trend",
+      why: "The population got older. Did TV time rise because people changed, or because there are more older people?",
+      steps: [`Open <a href="trends.html?m=tv&dim=age&view=chg">Trends: TV by age, change since 2003</a>, and add Everyone.`, "Note the overall change and the change within each age group.", "If within-age changes are small but the overall change is large, composition is doing the work."],
+      q: "Compare the overall change in TV time (2003-2025) with the average change within age groups (holding the 2003 age mix fixed). What does the difference tell you?",
+      a: `Overall change: ${S.fmt(tvChg, 1)} minutes. Average within-age change (2003 age weights, approximated by diary counts): ${S.fmt(within, 1)} minutes. The difference (${S.fmt(tvChg - within, 1)} minutes) is roughly the part due to the changing age mix. This is a simple version of a Kitagawa decomposition.`,
+      think: "Which other compositional changes (education, employment, living alone) could you check the same way?" },
+    { id: "A3", level: "Advanced", feat: "Trends", title: "Exercise: who does it, and for how long?",
+      why: "An average can mislead when most people do none of an activity.",
+      steps: [`Open <a href="trends.html?m=exercise&mode=pt&dim=educ">Trends: Exercise, % doing it, by education</a>.`, "Switch the measure to <b>Average minutes among those who did it</b>.", "Then to <b>Average minutes per day (everyone)</b>."],
+      q: "Do college graduates exercise longer, or are they just more likely to exercise at all?",
+      a: `2003-2025, graduate degree: ${S.fmt(ex(5).pt, 0)}% exercise on a given day, ${S.hm(ex(5).mean / (ex(5).pt / 100))} when they do. Less than high school: ${S.fmt(ex(1).pt, 0)}%, ${S.hm(ex(1).mean / (ex(1).pt / 100))} when they do. Most of the education gap is in whether people exercise at all, not in how long.`,
+      think: "Why might the 'when they do' minutes be similar across groups? What kinds of exercise might differ?" },
+    { id: "A4", level: "Advanced", feat: "Persona builder", title: "Mini-study: write a finding",
+      why: "Bring it together: a question, evidence, uncertainty, alternatives.",
+      steps: ["Pick two personas that differ in exactly one trait (for example sex) and keep the others the same.", "Make sure both have at least 100 diaries; if not, use 2003-2025 or remove a filter.", "Find the largest difference in What stands out, then check it on Trends or Compare groups for the broader group.", "Use the worksheet below to write your finding sentence and one alternative explanation."],
+      q: "Write one finding sentence with a number, its uncertainty, the population and the years, plus the link to your view.",
+      a: "Self-assessed. A strong answer: names both personas and the years; gives both values and whether the difference exceeds its margin of error; mentions the diary count; offers at least one alternative explanation (composition, confounding, measurement); and links the exact view.",
+      think: "Swap with a classmate: can they reproduce your number from your link?" },
+  ];
+
+  const KEY = "sel-atus-cases";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } };
+  const st = { level: S.param("level") || "All", feat: "All" };
+  const LV = ["All", "Beginner", "Intermediate", "Advanced"], FT = ["All", ...new Set(CASES.map((x) => x.feat))];
+  S.seg(S.$("level"), LV.map((v) => ({ v, label: v })), st.level, (v) => { st.level = v; list(); });
+  S.seg(S.$("feat"), FT.map((v) => ({ v, label: v === "All" ? "All pages" : v })), st.feat, (v) => { st.feat = v; list(); });
+  const tagc = { Beginner: "b", Intermediate: "i", Advanced: "a" };
+  function list() {
+    const done = load();
+    S.$("list").innerHTML = CASES.filter((x) => (st.level === "All" || x.level === st.level) && (st.feat === "All" || x.feat === st.feat)).map((x) => `
+      <article class="case${done[x.id] ? " done" : ""}" id="case-${x.id}">
+        <div class="ctl" style="justify-content:space-between"><span><span class="tag ${tagc[x.level]}">${x.id} · ${x.level}</span> <span class="tag">${S.esc(x.feat)}</span></span>${done[x.id] ? '<span class="tag b">Done ✓</span>' : ""}</div>
+        <h3>${S.esc(x.title)}</h3>
+        <p class="cap" style="font-size:14px">${x.why}</p>
+        <ol>${x.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+        <p class="q">Question: ${x.q}</p>
+        <details class="ans"><summary>Hint</summary><div>Look at the value <i>and</i> its interval or diary count before you answer. ${x.level !== "Beginner" ? "Ask what else differs between the groups." : ""}</div></details>
+        <details class="ans"><summary>Check your answer</summary><div>${x.a}</div></details>
+        <details class="ans"><summary>Think further</summary><div>${x.think}</div></details>
+        <label class="cap" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-case="${x.id}" ${done[x.id] ? "checked" : ""}> I completed this use case</label>
+      </article>`).join("");
+    prog();
+  }
+  function prog() {
+    const done = load(), n = CASES.filter((x) => done[x.id]).length;
+    const lvl = (l) => CASES.filter((x) => x.level === l).every((x) => done[x.id]);
+    const badges = [lvl("Beginner") ? "Explorer" : null, lvl("Intermediate") ? "Analyst" : null, lvl("Advanced") ? "Researcher" : null].filter(Boolean);
+    S.$("prog").innerHTML = `<b>Your progress:</b><div class="meter"><i style="width:${100 * n / CASES.length}%;background:var(--navy)"></i></div><span>${n} of ${CASES.length} use cases</span>${badges.map((b) => `<span class="tag i">${b} badge</span>`).join(" ")}`;
+  }
+  document.addEventListener("change", (e) => {
+    const x = e.target.closest("[data-case]");
+    if (!x) return;
+    const o = load(); o[x.dataset.case] = x.checked; save(o); list();
+  });
+  /* worksheet */
+  const WK = "sel-atus-worksheet";
+  const ws = (() => { try { return JSON.parse(localStorage.getItem(WK)) || {}; } catch (e) { return {}; } })();
+  document.querySelectorAll("[data-ws]").forEach((i) => { i.value = ws[i.dataset.ws] || ""; i.style.width = "100%"; i.addEventListener("input", () => { ws[i.dataset.ws] = i.value; try { localStorage.setItem(WK, JSON.stringify(ws)); } catch (e) { /* ignore */ } }); });
+  S.$("wsdl").addEventListener("click", () => {
+    const lines = [...document.querySelectorAll("[data-ws]")].map((i) => `${i.parentElement.firstChild.textContent.trim()}\n${i.value}\n`);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([`ATUS Explorer investigation worksheet\n\n${lines.join("\n")}`], { type: "text/plain" }));
+    a.download = "atus_worksheet.txt";
+    a.click();
+  });
+  S.$("wsclear").addEventListener("click", () => { document.querySelectorAll("[data-ws]").forEach((i) => { i.value = ""; ws[i.dataset.ws] = ""; }); try { localStorage.removeItem(WK); } catch (e) { /* ignore */ } });
+  list();
+  S.$("cap").innerHTML = S.caption("Answers are calculated in your browser from the dashboard's published estimates. Progress and worksheet entries are stored only in your browser.");
+})();
