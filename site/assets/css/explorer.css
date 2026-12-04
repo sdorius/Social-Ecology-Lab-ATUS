@@ -13,11 +13,22 @@ a { color: var(--navy); }
 #title-block-header { display: none; }
 
 /* masthead and navbar */
-.sel-masthead { background: #fff; display: flex; align-items: center; gap: 14px; padding: 8px 20px; flex-wrap: wrap; }
-.sel-mark { height: 44px; width: auto; }
-.sel-isu { height: 15px; width: auto; max-width: 100%; }
+.sel-masthead { background: #fff; display: flex; align-items: center; gap: 14px; padding: 9px 20px; flex-wrap: wrap; }
+.sel-mark { height: 50px; width: auto; }
+.sel-isu { height: 15px; width: auto; max-width: 100%; margin-left: auto; }
+.sel-masthead .sel-view { margin-left: auto; }
+.sel-masthead .sel-view + .sel-isu { margin-left: 0; }
+/* phones: logo and lab name on one row, the Iowa State logo and the Plain/Technical switch on the next */
+@media (max-width: 600px) {
+  .sel-masthead { gap: 8px 12px; padding: 8px 14px; }
+  .sel-lab { flex-basis: calc(100% - 76px); }
+  .sel-masthead .sel-isu { order: 3; height: 12px; margin-left: 0; max-width: 52%; }
+  .sel-masthead .sel-view { order: 4; margin-left: auto; }
+  .sel-view button { padding: 3px 9px; font-size: 12px; }
+}
 .sel-lab { display: grid; line-height: 1.25; min-width: 0; flex: 1 1 240px; }
 .sel-lab a { font-family: Merriweather, Georgia, serif; font-weight: 700; font-size: 14.5px; color: var(--ink); text-decoration: none; }
+.sel-lab a:hover { color: var(--navy); }
 .sel-lab small { font-size: 11.5px; color: var(--muted); }
 .sel-view { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .sel-view button { border: 0; background: transparent; font-size: 12.5px; color: var(--muted); padding: 4px 12px; border-radius: 999px; cursor: pointer; }

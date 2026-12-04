@@ -489,7 +489,8 @@ window.SEL = (() => {
     tip.setAttribute("role", "note");
     tip.innerHTML = `<span class="lead">Start here:</span> ${narrow ? "tap <b>Menu</b> to see every page of the explorer." : "every page is in this bar. <b>Explore</b>, <b>Kinds of Days</b> and <b>Learn</b> open lists of pages."} <button type="button" aria-label="Close this tip">×</button>`;
     document.body.appendChild(tip);
-    const place = () => { const r = target.getBoundingClientRect(); tip.style.top = `${r.bottom + window.scrollY + 10}px`; tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8))}px`; };
+    /* if the screen changes so its target is hidden (phone rotated, window widened), drop the tip for now; it returns on the next page */
+    const place = () => { if (target.offsetParent === null) { tip.remove(); window.removeEventListener("resize", place); return; } const r = target.getBoundingClientRect(); tip.style.top = `${r.bottom + window.scrollY + 10}px`; tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8))}px`; };
     place();
     window.addEventListener("resize", place);
     const close = () => { tip.remove(); markSeen(); window.removeEventListener("resize", place); };

@@ -53,7 +53,7 @@ website:
         href: about.qmd
   page-footer:
     left: "Social Ecology Lab, Iowa State University"
-    center: "Social Demography • Field Epidemiology • Social Determinants"
+    center: "Social Demography • Field Epidemiology • Social Determinants of Health"
     right: "Data from the [American Time Use Survey](https://www.bls.gov/tus/), 2003-2025, conducted by the [U.S. Census Bureau](https://www.census.gov/) for the [U.S. Bureau of Labor Statistics](https://www.bls.gov/). Weighted aggregates from the public-use files; no individual records. Not produced or endorsed by BLS or the Census Bureau."
 
 format:
