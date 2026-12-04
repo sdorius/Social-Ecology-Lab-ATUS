@@ -104,3 +104,14 @@ Target: WCAG 2.1 AA (the ADA Title II standard for public university web content
 - Footer credits BLS and the Census Bureau as the data source and says the site is not produced or endorsed by them. No agency logos.
 
 Not yet deployed. To publish, copy `site/_site/` to a static host (e.g. GitHub Pages) after review.
+
+## Publishing (GitHub Pages)
+
+Live site: https://sdorius.github.io/Social-Ecology-Lab-ATUS/ (repository
+`sdorius/Social-Ecology-Lab-ATUS`, public). Source is on `main`; the built pages are on
+`gh-pages`, which Pages serves from the root. `site-url` in `_quarto.yml` is set to the
+live address. To update: render the site, commit and push `main`, then from
+`site/_site` re-create the gh-pages commit (`touch .nojekyll`, `git init -b gh-pages`,
+`git add -A`, commit, `git remote add origin <repo>`, `git push -f origin gh-pages`).
+A full render may delete `site/_site/.git`, so re-creating it each time is simplest.
+Commits use `sdorius@users.noreply.github.com`.
