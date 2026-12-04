@@ -15,7 +15,7 @@ title: "States"
     <label for="m">Activity<select id="m"></select></label>
     <label for="mode">Measure<select id="mode"></select></label>
     <label for="t">Show<select id="t"></select></label>
-    <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+    <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
   <div class="grid2">
     <div class="panel"><h2 id="mtitle"></h2><div id="map"></div><p class="cap" id="mcap"></p></div>

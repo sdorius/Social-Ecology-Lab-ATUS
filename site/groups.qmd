@@ -16,7 +16,7 @@ title: "Compare groups"
     <label for="dom">Activities<select id="dom"></select></label>
     <label for="t">Period<select id="t"></select></label>
     <label for="mode">Measure<select id="mode"></select></label>
-    <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+    <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
   <div class="panel">
     <h2 id="htitle"></h2>

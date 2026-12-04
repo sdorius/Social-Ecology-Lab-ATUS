@@ -20,7 +20,7 @@ title: "Compare your day"
     <p class="hint"><span><span class="lead">Try it:</span>Start with <b>People like you</b> (same age band, sex, race and Hispanic origin and school enrollment, on the same type of day), then pick any other group from the <b>Compare with</b> menu. Switch between <b>My weekday</b> and <b>My Saturday</b>, and hover over (or tap) the charts for details.</span></p>
     <div class="panel">
       <h2>Your day and theirs</h2>
-      <div class="ctl"><label for="cmp">Compare with<select id="cmp"></select></label><div class="seg" id="cday" role="group" aria-label="Day"></div><button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button></div>
+      <div class="ctl"><label for="cmp">Compare with<select id="cmp"></select></label><div class="seg" id="cday" role="group" aria-label="Day"></div></div>
       <div class="cap" id="cmpn"></div>
       <div class="say" id="typical"></div>
       <div class="grid2">

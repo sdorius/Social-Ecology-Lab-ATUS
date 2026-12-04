@@ -21,7 +21,7 @@ title: "Kinds of days"
   <div class="panel" id="stack" hidden></div>
 
   <div class="panel" id="sel-panel">
-    <div class="ctl" style="justify-content:space-between"><h2 id="ptitle"></h2><button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button></div>
+    <div class="ctl" style="justify-content:space-between"><h2 id="ptitle"></h2><button class="btn" id="share" type="button">Copy link to this view</button></div>
     <p id="pdesc"></p>
     <div class="grid2">
       <div><h3>Hours per day, against the average day</h3><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>

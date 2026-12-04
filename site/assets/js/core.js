@@ -589,6 +589,8 @@ window.SEL = (() => {
       try { localStorage.setItem("sel-atus-zoom", on ? "1" : "0"); } catch (e) { /* ignore */ }
       if (fire) document.dispatchEvent(new CustomEvent("sel-zoom", { detail: on }));
     };
+    /* only pages with a zoom button (Trends, for now) can be zoomed */
+    if (!document.querySelector("[data-zoom]")) { document.body.classList.remove("zoomed"); return; }
     let on = false;
     try { on = localStorage.getItem("sel-atus-zoom") === "1"; } catch (e) { /* ignore */ }
     set(on, false);

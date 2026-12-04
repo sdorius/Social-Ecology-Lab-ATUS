@@ -20,7 +20,7 @@ title: "Persona builder"
       <div class="stack" id="fb"></div>
       <label for="per">Years<select id="per"></select></label>
       <div class="ctl"><button class="btn" id="rand" type="button">Surprise me</button><button class="btn" id="swap" type="button">Swap A and B</button></div>
-      <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+      <button class="btn" id="share" type="button">Copy link to this view</button>
     </div>
     <div class="stack">
       <div class="grid2">

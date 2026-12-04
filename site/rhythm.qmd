@@ -27,7 +27,7 @@ title: "Daily rhythm"
   <div class="panel">
     <div class="ctl">
       <label for="act">Follow one activity across the day<select id="act"></select></label>
-      <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+      <button class="btn" id="share" type="button">Copy link to this view</button>
     </div>
     <div class="key" id="lkey"></div>
     <div id="line"></div>
