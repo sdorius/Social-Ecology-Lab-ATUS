@@ -1,0 +1,50 @@
+---
+title: "My day"
+---
+
+```{=html}
+<div class="sel" id="myday">
+  <div class="intro">
+    <span class="eyebrow">Start here · Your own time diary</span>
+    <h1>My day: how does your time compare?</h1>
+    <p class="plain">Before you explore the survey, fill in your own day the way ATUS respondents do. Paint a typical <b>weekday</b> and a typical <b>Saturday</b> using eight big categories, and tell us a little about yourself. The dashboard then works out which of the nine kinds of American days yours most resembles. Afterward, <a href="compare.html">Compare your day</a> (under Kinds of Days) sets your day beside people like you or any group in the survey. It takes about five minutes.</p>
+    <p class="tech">Your hours are mapped to the eleven activity groups of the latent profile model (meals and personal care split 58/42, household work and shopping split 80/20 when you say you ran errands, free time split by your TV hours) and scored with the fitted K = 9 parameters.</p>
+  </div>
+  <p class="cap">Everything you enter stays in this browser (saved on this device only). Nothing is sent anywhere.</p>
+
+  <div class="panel">
+    <h2>1. About you</h2>
+    <p class="hint"><span><span class="lead">Start here:</span>Type your <b>age</b>, then choose an answer from each drop-down menu. Pick <b>Prefer not to say</b> for anything you'd rather skip. Your answers save automatically, so you can move straight on to step 2.</span></p>
+    <div class="ctl" id="me"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Your schedule</h2>
+    <p class="hint"><span><span class="lead">Step 2:</span>Click a <b>category</b> button, then click or drag down the half-hour blocks to paint it in (sleep from 11 p.m. to 7 a.m. is filled in for you). For long stretches, use <b>Quick fill</b>: choose a start time, an end time and a category, then click Fill. Add your <b>TV hours</b> and whether you <b>run errands</b>. When the weekday is done, click <b>Saturday</b> at the top (or <b>Copy weekday to Saturday</b>) and adjust it.</span></p>
+    <div class="ctl"><div class="seg" id="which" role="group" aria-label="Which day"></div><span class="cap" id="filled"></span></div>
+    <div class="brushes" id="brushes" role="group" aria-label="Categories"></div>
+    <div class="grid2 mdgrid">
+      <div class="painter" id="painter" aria-label="Half-hour blocks of your day"></div>
+      <div>
+        <h3>Quick fill</h3>
+        <div class="ctl" id="quick"></div>
+        <div class="ctl" style="margin-top:8px">
+          <label>TV, movies or streaming video on this day (hours)<input type="number" id="tv" min="0" max="24" step="0.5" style="width:90px"></label>
+          <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="shop"> I go shopping or run errands on this day</label>
+        </div>
+        <div class="ctl" style="margin-top:8px"><button class="btn" id="copy" type="button">Copy weekday to Saturday</button><button class="btn" id="clear" type="button">Clear this day</button><button class="btn" id="dl" type="button">Download my diary (CSV)</button></div>
+        <h3>Your hours</h3>
+        <div id="hours"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. Your results</h2>
+  <div class="grid2" id="types"></div>
+  <div class="ctl" style="margin-top:10px"><a class="btn primary" href="compare.html">Compare your day with other people →</a><a class="btn" href="days.html">See the nine kinds of days</a></div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/myday-common.js"></script>
+<script src="assets/js/mine.js"></script>
+```

@@ -1,0 +1,48 @@
+---
+title: "Daily rhythm"
+---
+
+```{=html}
+<div class="sel" id="rhythm">
+  <div class="intro">
+    <span class="eyebrow">Explore · Time of day</span>
+    <h1>The rhythm of the day</h1>
+    <p class="plain">Each chart runs from 4 a.m. to 4 a.m. the next morning, the way the diary does. The height of each color is the share of people doing that activity at that moment. Compare two groups or two years, then follow one activity across the day.</p>
+    <p class="tech">For each 15-minute slot, the activity in progress at the slot midpoint, weighted (final weight; posterior × weight for day profiles). Pooled 2003–2025 unless a year or period is chosen. No standard errors are computed for this view.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Choose a group or year above each chart, pick an activity to follow, then drag the time slider to compare one moment of the day.</span></p>
+  <h2 class="sr-only">Choose two groups</h2>
+  <div class="grid2">
+    <div class="panel">
+      <div class="ctl"><label for="da">Group A<select id="da"></select></label></div>
+      <div id="ta"></div>
+    </div>
+    <div class="panel">
+      <div class="ctl"><label for="db">Group B<select id="db"></select></label></div>
+      <div id="tb"></div>
+    </div>
+  </div>
+  <div class="ctl"><span class="lbl">Smoothing</span><div class="seg" id="smooth" role="group" aria-label="Smoothing"></div></div>
+  <div class="key" id="key"></div>
+  <div class="panel">
+    <div class="ctl">
+      <label for="act">Follow one activity across the day<select id="act"></select></label>
+      <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+    </div>
+    <div class="key" id="lkey"></div>
+    <div id="line"></div>
+    <div class="say" id="say"></div>
+  </div>
+  <div class="panel">
+    <div class="ctl"><label for="clock"><span>What are people doing at <b id="clockv"></b>?</span><input id="clock" type="range" min="0" max="95" step="1" style="width:min(320px, 100%)"></label></div>
+    <p class="hint"><span><span class="lead">Drill down:</span>Each side can show the group from the charts above, or a profile you build: pick <b>Build a profile</b>, then narrow by age, sex, race and Hispanic origin, school enrollment and type of day (for example, 18-20 year-olds, or White women in college on weekdays). Drag the slider to move through the day.</span></p>
+    <div class="grid2">
+      <div><div class="seg" id="srca" role="group" aria-label="Side A shows"></div><div class="pbuild" id="pba" hidden></div><h3 id="na"></h3><div class="cap" id="pna"></div><div id="ba"></div><div id="pta"></div></div>
+      <div><div class="seg" id="srcb" role="group" aria-label="Side B shows"></div><div class="pbuild" id="pbb" hidden></div><h3 id="nb"></h3><div class="cap" id="pnb"></div><div id="bb"></div><div id="ptb"></div></div>
+    </div>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/rhythm.js"></script>
+```

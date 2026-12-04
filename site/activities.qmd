@@ -1,0 +1,46 @@
+---
+title: "Activities and feelings"
+---
+
+```{=html}
+<div class="sel" id="activities">
+  <div class="intro">
+    <span class="eyebrow">Explore · The activity lexicon</span>
+    <h1>Every activity in the diary</h1>
+    <p class="plain">Interviewers code each thing a person did with a six-digit code from the ATUS activity lexicon: 18 broad categories, about 110 subcategories and over 400 detailed activities. Click a bar to drill down, or search for an activity.</p>
+    <p class="tech">Tier 1 (2 digits), tier 2 (4 digits) and tier 3 (6 digits) of TRCODEP on the activity file, pooled lexicon 2003–2025. Minutes = weighted mean over all diaries in the period (zeros included); % doing = weighted share of diaries with any episode of the code. Labels from the BLS coding lexicon.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Click a bar to open what is inside it (18 categories, then subcategories, then single activities). Use the trail above the chart to climb back up, or search by name.</span></p>
+  <div class="ctl">
+    <label for="per">Years<select id="per"></select></label>
+    <label for="sex">People<select id="sex"></select></label>
+    <label for="sort">Order<select id="sort"><option value="mean">Most minutes first</option><option value="pt">Most common first</option><option value="code">Code order</option></select></label>
+    <label for="q">Search<input id="q" type="text" placeholder="e.g. laundry, video games, church" size="28"></label>
+  </div>
+  <div class="panel">
+    <div id="crumbs" class="share"></div>
+    <h2 id="ltitle"></h2>
+    <div id="lex"></div>
+    <p class="cap" id="lcap"></p>
+  </div>
+  <div class="panel" id="detail"></div>
+
+  <h2>How did people feel?</h2>
+  <div class="intro">
+    <p class="plain">In 2010, 2012, 2013 and 2021, the ATUS Well-Being Module asked people how they felt during three randomly chosen activities of their diary day: how happy, sad, tired, stressed and in pain (0 = not at all, 6 = very), and how meaningful the activity was. Sleep, grooming and personal activities were not rated.</p>
+    <p class="tech">Episode-level means weighted with the WB activity weight (WUFNACTWTC for 2010–13; WUFNACTWT for 2021); 95% intervals from the 160 WB replicate weights. Activities with fewer than 50 rated episodes are dropped.</p>
+  </div>
+  <div class="ctl">
+    <label for="feel">Feeling<select id="feel"></select></label>
+    <label for="wave">Module years<select id="wave"></select></label>
+    <label for="flev">Activities<select id="flev"><option value="1">Broad categories</option><option value="2">Subcategories</option></select></label>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3 id="ftitle"></h3><div id="feelrank" style="max-height:620px;overflow-y:auto"></div></div>
+    <div class="panel"><h3>Happiness against stress, each dot an activity</h3><div id="scatter"></div><p class="cap">Up and to the left: happy and calm. Down and to the right: stressful and less happy. Dot size reflects how many episodes were rated.</p></div>
+  </div>
+  <p class="cap" id="fcap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/activities.js"></script>
+```

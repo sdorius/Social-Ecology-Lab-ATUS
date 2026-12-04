@@ -1,0 +1,53 @@
+---
+title: "Persona builder"
+---
+
+```{=html}
+<div class="sel" id="persona">
+  <div class="intro">
+    <span class="eyebrow">Explore · Demographic profiles</span>
+    <h1>Persona builder</h1>
+    <p class="plain">Build a persona from race and ethnicity, sex, family income, region and age, then see how people like that spend their day. Compare it with everyone, or build a second persona to compare two groups side by side. The more filters you add, the fewer diaries are left, so check the reliability badge.</p>
+    <p class="tech">Cells cross race (5) × sex × income quarter within year (4) × Census region (4) × age band (3), each with an "any" level, for three periods. Means use the final weight; intervals are approximate: SRS standard error from the cell's weighted variance and Kish effective n, inflated by the median design effect of that measure across year-by-group cells (SDR). Cells under 30 diaries are hidden; 30–99 are flagged.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Change any drop-down to rebuild persona A. To compare two personas, set <b>Compare with</b> to Persona B. Stuck for ideas? Press <b>Surprise me</b>.</span></p>
+  <div class="side">
+    <div class="stack panel soft">
+      <h2>Persona A</h2>
+      <div class="stack" id="fa"></div>
+      <h2 style="margin-top:6px">Compare with</h2>
+      <div class="seg" id="cmp" role="group" aria-label="Comparison"></div>
+      <div class="stack" id="fb"></div>
+      <label for="per">Years<select id="per"></select></label>
+      <div class="ctl"><button class="btn" id="rand" type="button">Surprise me</button><button class="btn" id="swap" type="button">Swap A and B</button></div>
+      <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+    </div>
+    <div class="stack">
+      <div class="grid2">
+        <div class="panel" id="ca"></div>
+        <div class="panel" id="cb"></div>
+      </div>
+      <div class="panel">
+        <h2>Their 24 hours</h2>
+        <div><b class="share" id="la"></b><div id="barA"></div></div>
+        <div><b class="share" id="lb"></b><div id="barB"></div></div>
+        <div class="key" id="barkey"></div>
+      </div>
+      <div class="say" id="stand"></div>
+      <div class="panel">
+        <div class="ctl" style="justify-content:space-between"><h2 id="atitle">Activity by activity</h2><div class="seg" id="mode" role="group" aria-label="Measure"></div></div>
+        <div class="key"><span><i style="background:var(--navy)"></i>Persona A</span><span><i style="background:var(--gold)"></i>Comparison (gold tick)</span></div>
+        <div id="acts"></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h2>Who they spend time with</h2><div id="who"></div><p class="cap">Nonwork waking time; categories overlap (time with family and friends counts in both).</p></div>
+        <div class="panel"><h2>Their kinds of days</h2><div id="lpa"></div><p class="cap">Share of this persona's diary days that fall into each of the nine <a href="days.html">kinds of days</a> (posterior probabilities).</p></div>
+      </div>
+      <details class="panel soft"><summary><b>Full table with intervals</b></summary><div class="scroll" id="table"></div><button class="btn" id="dl" type="button">Download (CSV)</button></details>
+      <p class="cap" id="cap"></p>
+    </div>
+  </div>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/persona.js"></script>
+```

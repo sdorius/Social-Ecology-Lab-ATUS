@@ -1,0 +1,21 @@
+---
+title: "Page not found"
+---
+
+```{=html}
+<div class="sel" id="notfound">
+  <div class="intro">
+    <span class="eyebrow">Error 404</span>
+    <h1>We couldn't find that page</h1>
+    <p>The address may be mistyped, or the page may have moved. Everything in the ATUS Explorer is reachable from the menu above, or start from one of these:</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="index.html"><span class="tag">Start</span><h3>Overview</h3><p>How Americans spend their 24 hours, at a glance.</p><span class="go">Go to Overview →</span></a>
+    <a class="card" href="mine.html"><span class="tag">Start</span><h3>My day</h3><p>Fill in your own day and see which kind of American day it resembles.</p><span class="go">Fill in my day →</span></a>
+    <a class="card" href="trends.html"><span class="tag">Explore</span><h3>Trends over time</h3><p>Follow any activity from 2003 to 2025, by group.</p><span class="go">See trends →</span></a>
+    <a class="card" href="learn.html"><span class="tag b">Learn</span><h3>Curriculum</h3><p>Lessons and exercises for students.</p><span class="go">Start learning →</span></a>
+  </div>
+</div>
+
+<script src="assets/js/core.js"></script>
+```

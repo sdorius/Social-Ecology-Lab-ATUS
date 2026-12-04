@@ -1,0 +1,39 @@
+---
+title: "Compare your day"
+---
+
+```{=html}
+<div class="sel" id="compare">
+  <div class="intro">
+    <span class="eyebrow">Kinds of Days · Your diary beside the survey</span>
+    <h1>Compare your day</h1>
+    <p class="plain">Set the weekday or Saturday you filled in on <a href="mine.html">My day</a> beside people like you, or beside any group in the survey: how many hours each of you spends on each kind of activity, when in the day it happens, and how typical your day is.</p>
+    <p class="tech">Comparisons use the weighted quarter-hour activity shares (rcell and rhythm files), pooled 2003-2025. Matched groups combine age band × sex × race and Hispanic origin × school enrollment × type of day cells, weighted by their weight totals.</p>
+  </div>
+  <div class="panel" id="nodiary" hidden>
+    <h2>No diary yet</h2>
+    <p>This page compares <b>your own day</b> with the survey, and this browser has no diary saved. It takes about five minutes to fill one in.</p>
+    <p><a class="btn primary" href="mine.html">Fill in My day →</a></p>
+  </div>
+  <div id="cmpwrap">
+    <p class="cap" id="youare"></p>
+    <p class="hint"><span><span class="lead">Try it:</span>Start with <b>People like you</b> (same age band, sex, race and Hispanic origin and school enrollment, on the same type of day), then pick any other group from the <b>Compare with</b> menu. Switch between <b>My weekday</b> and <b>My Saturday</b>, and hover over (or tap) the charts for details.</span></p>
+    <div class="panel">
+      <h2>Your day and theirs</h2>
+      <div class="ctl"><label for="cmp">Compare with<select id="cmp"></select></label><div class="seg" id="cday" role="group" aria-label="Day"></div><button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button></div>
+      <div class="cap" id="cmpn"></div>
+      <div class="say" id="typical"></div>
+      <div class="grid2">
+        <div><h3>Hours per day: you and them</h3><div class="key"><span><i style="background:var(--navy)"></i>You (bar color = category)</span><span><i style="background:var(--gold)"></i>Them (gold tick)</span></div><div id="cbars"></div></div>
+        <div><h3>When: your day above, theirs below</h3><div id="mystrip"></div><div id="ctempo"></div><div class="key" id="ckey"></div></div>
+      </div>
+      <div id="odd"></div>
+      <div class="ctl" id="golinks"></div>
+    </div>
+    <p class="cap" id="cap"></p>
+  </div>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/myday-common.js"></script>
+<script src="assets/js/compare.js"></script>
+```

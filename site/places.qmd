@@ -1,0 +1,33 @@
+---
+title: "States"
+---
+
+```{=html}
+<div class="sel" id="places">
+  <div class="intro">
+    <span class="eyebrow">Explore · Geography</span>
+    <h1>How time use varies across the states</h1>
+    <p class="plain">States are estimated by pooling many years of diaries, because each year has only a few hundred diaries in most states. Pick an activity and a period, or look at how each state changed after 2020. Click a state for its full profile.</p>
+    <p class="tech">State = respondent's state at the final CPS interview (GESTFIPS). Pooled periods; SDR standard errors. Pooled n ranges from 529 (Alaska) to over 25,000 (California) for 2003–2025. "Higher/Lower" screens whether the state's 95% interval excludes the national value.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Click a state on the map or in the ranking to open its profile below. Switch <b>Show</b> to see how states changed after 2020.</span></p>
+  <div class="ctl">
+    <label for="m">Activity<select id="m"></select></label>
+    <label for="mode">Measure<select id="mode"></select></label>
+    <label for="t">Show<select id="t"></select></label>
+    <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2 id="mtitle"></h2><div id="map"></div><p class="cap" id="mcap"></p></div>
+    <div class="panel"><h2>Ranked, with 95% intervals</h2><div id="rank" style="max-height:640px;overflow-y:auto"></div></div>
+  </div>
+  <div class="panel">
+    <div class="ctl"><label for="state">State profile<select id="state"></select></label></div>
+    <h2 id="ptitle"></h2>
+    <div class="scroll" id="profile"></div>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/places.js"></script>
+```

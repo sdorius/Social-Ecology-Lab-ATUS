@@ -1,0 +1,44 @@
+---
+title: "Compare groups"
+---
+
+```{=html}
+<div class="sel" id="groups">
+  <div class="intro">
+    <span class="eyebrow">Explore · Who does what</span>
+    <h1>Compare groups</h1>
+    <p class="plain">Each row is a group of people and each column an activity. Blue cells mean the group spends <b>less</b> time on the activity than everyone together, rust cells mean <b>more</b>. Pale cells are close to average. Click a cell to follow that gap over time below.</p>
+    <p class="tech">Cell = group mean minus the all-person mean for the chosen period (weighted, minutes/day), or the ratio of percentages doing. Hatched/grey text marks cells where |difference| &lt; 1.96 × SE of the group mean (SDR), a screen rather than a formal test of the difference.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Click any cell in the heat map to follow that group's gap over time in the chart below. Pale cells are within the range of chance.</span></p>
+  <div class="ctl">
+    <label for="dim">Groups<select id="dim"></select></label>
+    <label for="dom">Activities<select id="dom"></select></label>
+    <label for="t">Period<select id="t"></select></label>
+    <label for="mode">Measure<select id="mode"></select></label>
+    <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+  </div>
+  <div class="panel">
+    <h2 id="htitle"></h2>
+    <div class="scroll" id="heat"></div>
+    <div class="key" id="hkey"></div>
+    <p class="cap" id="hcap"></p>
+  </div>
+  <div class="panel">
+    <h2>The gap between two groups over time</h2>
+    <div class="ctl">
+      <label for="ga">Group A<select id="ga"></select></label>
+      <label for="gb">Group B<select id="gb"></select></label>
+      <label for="gm">Activity<select id="gm"></select></label>
+    </div>
+    <div class="grid2">
+      <div><h3 id="g1t">Both groups</h3><div class="key" id="gkey"></div><div id="gl"></div></div>
+      <div><h3>A minus B, with 95% interval</h3><div id="gd"></div></div>
+    </div>
+    <div class="say" id="gsay"></div>
+    <p class="cap" id="gcap"></p>
+  </div>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/groups.js"></script>
+```

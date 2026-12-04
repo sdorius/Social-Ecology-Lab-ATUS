@@ -1,0 +1,97 @@
+---
+title: "Kinds of days"
+---
+
+```{=html}
+<div class="sel" id="days">
+  <div class="intro">
+    <span class="eyebrow">Latent profile analysis · 258,954 diary days</span>
+    <h1>Nine kinds of American days</h1>
+    <p class="plain">Imagine sorting a quarter of a million diaries into piles, so that the days in each pile look alike: how much sleep, work, housework, TV, travel and so on. A statistical method called <b>latent profile analysis</b> does this sorting for us. It found nine kinds of days that keep showing up, year after year. Each kind describes a <b>day</b>, not a person: the same person can have a work day on Tuesday and a TV day on Saturday.</p>
+    <p class="tech">Two-part latent profile model of 11 activity groups (any time: Bernoulli; ln minutes if any: normal, profile-specific variances), local independence, all diaries 2003–2025 with weights rescaled to equal totals per year, weighted EM in Mata. K = 9 chosen by half-sample replication (ARI 0.85 between independent fits on random halves; 0.50–0.58 at K = 7, 8, 10), since BIC keeps falling to K = 12. Entropy 0.77; AvePP 0.75–0.92. Cross-checked against Mplus 7.31. Group shares use posterior probabilities as fractional memberships.</p>
+  </div>
+  <div class="panel soft">
+    <p class="hint"><span><span class="lead">Start here:</span> click any kind of day (a card, or a row in the stacked view) to show it in detail in the panel below. The outlined one is showing now.</span></p>
+    <div class="ctl"><span class="lbl">Show each day as</span><div class="seg" id="cview" role="group" aria-label="Picture of each day"></div><span class="lbl">Layout</span><div class="seg" id="clay" role="group" aria-label="Layout"></div></div>
+    <p class="cap" id="chow"></p>
+    <div class="key" id="ckey"></div>
+  </div>
+  <h2 class="sr-only">The nine kinds of days</h2>
+  <div class="grid3" id="cards" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+  <div class="panel" id="stack" hidden></div>
+
+  <div class="panel" id="sel-panel">
+    <div class="ctl" style="justify-content:space-between"><h2 id="ptitle"></h2><button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button></div>
+    <p id="pdesc"></p>
+    <div class="grid2">
+      <div><h3>Hours per day, against the average day</h3><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>
+      <div><h3>How the day unfolds</h3><div class="ctl"><div class="seg" id="psmooth" role="group" aria-label="Smoothing"></div></div><div id="ptempo"></div><div class="key" id="tkey"></div><p class="cap" id="ptcap"></p></div>
+    </div>
+    <div class="grid2">
+      <div><h3>Who has these days</h3><div id="pwho"></div></div>
+      <div><h3>Share of all days, 2003-2025</h3><div id="ptrend"></div></div>
+    </div>
+    <h3>Sleep: when these days start and end</h3>
+    <div id="psleep"></div>
+    <div class="grid2">
+      <div><h4>Wake-up and bedtimes through the day</h4><div class="key"><span><i style="background:var(--gold)"></i>Waking up</span><span><i style="background:var(--navy)"></i>Going to sleep</span><span>Dashed: all days</span></div><div id="psleepd"></div></div>
+      <div><h4>The waking day, all nine kinds of days</h4><div class="key"><span><i style="background:#fff;border:2px solid var(--gold);border-radius:50%"></i>Average wake-up</span><span><i style="background:#fff;border:2px solid var(--navy);border-radius:50%"></i>Average bedtime</span><span>Click a row to switch</span></div><div id="pwindow"></div></div>
+    </div>
+    <p class="cap" id="pslcap"></p>
+  </div>
+
+  <h2>All nine over time</h2>
+  <div class="panel">
+    <p class="plain cap">The mix of days barely moved for 17 years, then 2020 shifted it: fewer out-and-about work days, more work-focused days with little travel (consistent with working from home) and more days spent at home.</p>
+    <div class="key" id="ykey"></div>
+    <div id="years"></div>
+    <p class="cap" id="ycap"></p>
+  </div>
+
+  <h2>Explore the profiles by time use</h2>
+  <div class="panel">
+    <div class="ctl"><div class="seg" id="tmode" role="group" aria-label="Measure"></div></div>
+    <div class="scroll" id="theat"></div>
+    <p class="cap">Darker cells: more time (or more often) than in the other profiles, colored within each column. Hover (or tap) for exact values.</p>
+  </div>
+
+  <h2>Explore the profiles by people and places</h2>
+  <div class="panel">
+    <div class="ctl">
+      <label for="gdim">Characteristic<select id="gdim"></select></label>
+      <div class="seg" id="gmode" role="group" aria-label="View"></div>
+    </div>
+    <div id="gplain" class="cap"></div>
+    <div id="gchart"></div>
+    <div class="key" id="gkey"></div>
+    <p class="cap" id="gcap"></p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="ctl"><label for="sprof">States: share of days that are<select id="sprof"></select></label><div class="seg" id="sadj" role="group" aria-label="Adjustment"></div></div>
+      <div id="smap"></div>
+      <p class="cap" id="scap"></p>
+    </div>
+    <div class="panel">
+      <h2>Which kind of day was yours?</h2>
+      <p class="cap">Enter roughly how many hours you spent on each activity yesterday (they should add up to about 24, with about an hour left for things not listed). The model works out which of the nine kinds of days yours most resembles.</p>
+      <div class="ctl"><span class="cap">Try:</span><button class="btn" type="button" data-preset="work">Office work day</button><button class="btn" type="button" data-preset="student">Student</button><button class="btn" type="button" data-preset="lazy">Lazy Sunday</button><button class="btn" type="button" data-preset="mine">Clear</button></div>
+      <div class="quiz-grid" id="quiz"></div>
+      <p class="cap" id="qsum"></p>
+      <div id="qres"></div>
+    </div>
+  </div>
+  <details class="panel soft">
+    <summary><b>How the profiles were found, in plain words</b></summary>
+    <div class="prose" style="display:grid;gap:8px;margin-top:8px">
+      <p><b>What goes in.</b> For each diary, 11 numbers: minutes of sleep, other personal care, work, education, household work, caregiving, shopping and services, eating, TV, other leisure and travel. For each one, the model looks at two things: did the person do it at all that day, and if so, for how long.</p>
+      <p><b>What the model assumes.</b> There are a fixed number of hidden ("latent") kinds of days. Within each kind, days vary around a typical pattern. The model finds the patterns, and for every diary, the probability that it belongs to each kind.</p>
+      <p><b>How many kinds?</b> More kinds always fit the data a little better, so fit alone cannot decide. Instead the diaries were split into two random halves and the model was fitted on each half separately. With nine kinds, both halves found the same nine days (they agreed on 85% of the pairings, a statistic called the adjusted Rand index). With seven, eight or ten kinds, the halves disagreed. Nine is the number that replicates.</p>
+      <p><b>What it cannot do.</b> A profile is a summary, not a law of nature: real days blur into each other (the two full work days overlap the most). The ATUS sees one day per person, so it cannot tell us which kinds of days the same person has across a week.</p>
+      <p>Full reports: <i>ATUS_Latent_Profiles_2003-2025.docx</i> and <i>ATUS_LPA_Who_2003-2025.docx</i> (Social Ecology Lab).</p>
+    </div>
+  </details>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/days.js"></script>
+```

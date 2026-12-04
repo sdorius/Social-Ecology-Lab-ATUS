@@ -1,0 +1,75 @@
+project:
+  type: website
+  resources:
+    - "assets/**"
+
+website:
+  title: "ATUS Explorer"
+  description: "How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University."
+  favicon: assets/brand/favicon.svg
+  site-url: https://sdorius.github.io/Social-Ecology-Lab-ATUS-EDA-Dashboard/
+  open-graph:
+    image: assets/brand/share.png
+    image-width: 1200
+    image-height: 630
+    image-alt: "ATUS Explorer: how Americans spend their 24 hours, 2003-2025. Social Ecology Lab, Iowa State University."
+  twitter-card:
+    card-style: summary_large_image
+    image: assets/brand/share.png
+  navbar:
+    background: light
+    left:
+      - text: Overview
+        href: index.qmd
+      - text: My day
+        href: mine.qmd
+      - text: Explore
+        menu:
+          - text: "Trends over time"
+            href: trends.qmd
+          - text: "Compare groups"
+            href: groups.qmd
+          - text: "Persona builder"
+            href: persona.qmd
+          - text: "Daily rhythm"
+            href: rhythm.qmd
+          - text: "States"
+            href: places.qmd
+          - text: "Activities and feelings"
+            href: activities.qmd
+      - text: Kinds of Days
+        menu:
+          - text: "The nine kinds of days"
+            href: days.qmd
+          - text: "Compare your day"
+            href: compare.qmd
+      - text: Learn
+        menu:
+          - text: "Curriculum"
+            href: learn.qmd
+          - text: "Use cases and exercises"
+            href: cases.qmd
+      - text: About
+        href: about.qmd
+  page-footer:
+    left: "Social Ecology Lab, Iowa State University"
+    center: "Social Demography • Field Epidemiology • Social Determinants"
+    right: "Data from the [American Time Use Survey](https://www.bls.gov/tus/), 2003-2025, conducted by the [U.S. Census Bureau](https://www.census.gov/) for the [U.S. Bureau of Labor Statistics](https://www.bls.gov/). Weighted aggregates from the public-use files; no individual records. Not produced or endorsed by BLS or the Census Bureau."
+
+format:
+  html:
+    theme: [cosmo, assets/css/theme.scss]
+    css: assets/css/explorer.css
+    page-layout: full
+    toc: false
+    title-block-style: none
+    smooth-scroll: false
+    anchor-sections: false
+    include-before-body: _masthead.html
+    include-in-header:
+      text: |
+        <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+        <meta name="theme-color" content="#243f60">
+        <meta name="description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">
+        <meta property="og:description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">
+        <meta name="twitter:description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">

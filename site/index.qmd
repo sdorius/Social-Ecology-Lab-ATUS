@@ -1,0 +1,100 @@
+---
+title: "Overview"
+---
+
+```{=html}
+<div class="sel" id="overview">
+  <div class="intro">
+    <span class="eyebrow">American Time Use Survey · 2003–2025 · 258,954 diaries</span>
+    <h1>How Americans spend their 24 hours</h1>
+    <p class="plain">Every year, thousands of Americans aged 15 and older tell the Bureau of Labor Statistics everything they did on one day, from 4 a.m. to 4 a.m. the next morning. This explorer turns 23 years of those diaries into averages you can slice by year, group, state, time of day and kind of day.</p>
+    <p class="tech">Weighted estimates (TUFNWGTP; TU20FWGT in 2020) from the BLS ATUS 2003–2025 multi-year public-use files, civilian noninstitutional population aged 15+. Standard errors use the 160 successive-difference replicate weights. Estimates were checked against BLS published Table 1 (200 of 203 values match to 0.01 hour).</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Hover over (or tap) any chart for exact numbers. Use the <b>Explore</b> menu above to slice the data yourself, or start with the guided <a href="cases.html">use cases</a>.</span></p>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2 eqh">
+    <div class="panel">
+      <h2>An average day, then and now</h2>
+      <p class="cap">The 12 categories BLS publishes add up to exactly 24 hours. Hover over (or tap) a block for its time.</p>
+      <div><b class="share">2003</b><div id="bar03"></div></div>
+      <div><b class="share">2025</b><div id="bar25"></div></div>
+      <div class="key" id="barkey"></div>
+    </div>
+    <div class="panel">
+      <h2>What changed most, 2003 to 2025?</h2>
+      <p class="cap">Average minutes per day for everyone aged 15+, largest changes among the spotlight activities and who people spend time with.</p>
+      <div id="changes"></div>
+    </div>
+  </div>
+  <div class="say" id="story"></div>
+
+  <div class="panel prose" id="wheregoes">
+    <h2>Where does the day go?</h2>
+    <p>Think back to yesterday. How much time did you spend in class, at work, getting around, taking care of someone, or doing something just because you wanted to? Now imagine your shift runs an hour late. What gives: sleep, dinner, studying, or time with friends?</p>
+    <p>The <b>American Time Use Survey (ATUS)</b> has asked people across the United States how they spent their day every year since 2003. Each participant, aged 15 or older, walks an interviewer through one day, from 4 a.m. to 4 a.m. the next morning. The diary records one main activity at a time. If you cooked dinner while keeping an eye on a five-year-old, cooking is the main activity, and the survey asks separately whether a child was in your care. Put thousands of diaries together and you can see patterns that are hard to spot in any one person's day, such as the rush-hour peaks on <a href="rhythm.html">Daily rhythm</a> or the nine typical days on <a href="days.html">Kinds of Days</a>.</p>
+    <p><b>Everyone gets 24 hours. How much of that time can you decide for yourself?</b> Class schedules, work shifts, commutes, caregiving and household responsibilities all shape what's possible. In 2025, women averaged about 48 minutes of housework (cleaning, laundry and similar chores) a day and men about 18 minutes (<a href="trends.html?m=hhwork&mode=mean&dim=sex">see the trend</a>). Where people work has changed, too: on days they worked, 35% of employed people did at least some of their work at home in 2025, up from 24% in 2019 (<a href="https://www.bls.gov/news.release/atus.htm" target="_blank" rel="noopener">BLS</a>). The shift toward working from home was larger for college graduates (Cowan 2024).</p>
+    <p>These patterns matter for health. People who work longer hours tend to sleep less (Basner, Spaeth and Dinges 2014), and work schedules shape when there's time to exercise, see friends or simply unwind. When you see a gap in the dashboard, ask what might explain it. Do the groups have different responsibilities, different opportunities or different preferences? A chart helps you spot the pattern and decide what to investigate next.</p>
+    <p class="hint"><span><span class="lead">Try it:</span>Pick an activity on <a href="trends.html">Trends over time</a> and ask three questions. <b>How many people did it? How long did they spend on it? Who is included in the average?</b> The <b>Measure</b> menu answers each one. In 2025, about 23% of people took part in sports, exercise or recreation on an average day (<a href="trends.html?m=exercise&mode=pt&dim=all">Percent who did it</a>). Averaged over everyone aged 15 and older, that is about <b>20 minutes</b> a day (<a href="trends.html?m=exercise&mode=mean&dim=all">Average minutes per day (everyone)</a>). Among people who took part that day, it is about <b>88 minutes</b> (<a href="trends.html?m=exercise&mode=doers&dim=all">Average minutes among those who did it</a>). Now set <b>Split by</b> to <b>Type of day</b> (<a href="trends.html?m=exercise&mode=pt&dim=day">try it</a>). Does the weekday-weekend gap come from more people doing the activity, more time among those who do it, or both?</span></p>
+    <p class="cap"><b>A note on trend lines.</b> No diaries were collected from mid-March to early May 2020, so the 2020 estimates cover about 10 months and are shaded on the trend charts; BLS itself published only May-December estimates for 2020. In 2025, interviews stopped during the federal government shutdown, so there are no diaries for September 30 through November 11; BLS weighted the diaries from November 12 to December 30 to represent the whole fourth quarter (<a href="https://www.bls.gov/news.release/atus.htm" target="_blank" rel="noopener">BLS 2025 news release</a>).</p>
+  </div>
+
+  <h2>Start exploring</h2>
+  <div class="cards">
+    <a class="card" href="trends.html"><span class="tag">Explore</span><h3>Trends over time</h3><p>Follow any of 35 activities from 2003 to 2025, split by sex, age, race, income, region and more, with confidence bands.</p><span class="go">See trends →</span></a>
+    <a class="card" href="groups.html"><span class="tag">Explore</span><h3>Compare groups</h3><p>A heat map of every activity by every group, and the gap between two groups over time.</p><span class="go">Compare →</span></a>
+    <a class="card" href="persona.html"><span class="tag">Explore</span><h3>Persona builder</h3><p>Pick race, sex, income, region and age to build a profile, and see how that persona's day compares with everyone's.</p><span class="go">Build a persona →</span></a>
+    <a class="card" href="rhythm.html"><span class="tag">Explore</span><h3>Daily rhythm</h3><p>What people are doing at each quarter hour of the day, and how the rhythm differs between groups and years.</p><span class="go">See the day unfold →</span></a>
+    <a class="card" href="places.html"><span class="tag">Explore</span><h3>States</h3><p>Map and rank the states on any activity, and see how they changed after 2020.</p><span class="go">Map it →</span></a>
+    <a class="card" href="activities.html"><span class="tag">Explore</span><h3>Activities and feelings</h3><p>Browse all 400+ activity codes, and see how happy, tired or stressed people felt doing them.</p><span class="go">Browse activities →</span></a>
+    <a class="card" href="days.html"><span class="tag i">Model</span><h3>Kinds of days</h3><p>Nine typical days found by latent profile analysis. Who has each kind of day, and which one is yours?</p><span class="go">Meet the nine days →</span></a>
+    <a class="card" href="learn.html"><span class="tag b">Learn</span><h3>Curriculum</h3><p>Six modules on the survey, on exploratory analysis and on this tool, with videos, readings and self-checks.</p><span class="go">Start learning →</span></a>
+    <a class="card" href="cases.html"><span class="tag b">Learn</span><h3>Use cases and exercises</h3><p>Research questions that walk you through every feature, from beginner to advanced, with answers from the data.</p><span class="go">Try a use case →</span></a>
+  </div>
+
+  <div class="grid2 eqh">
+    <div class="panel prose">
+      <h2>Watch and explore</h2>
+      <ul>
+        <li><b>See a day unfold.</b> Nathan Yau's animated graphic uses 2014 ATUS diaries to show how activities rise and fall over the course of a day: <a href="https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/" target="_blank" rel="noopener">A Day in the Life of Americans</a> (FlowingData). Compare it with <a href="rhythm.html">Daily rhythm</a> here.</li>
+        <li><b>See how researchers study social life.</b> A webinar on what diaries can and can't tell us about who people spend time with: <a href="https://www.youtube.com/watch?v=Sdbj8tzlc00" target="_blank" rel="noopener">Using American Time Use Survey (ATUS) to study Americans' social lives: opportunities and limitations</a> (YouTube).</li>
+        <li><b>Connect time use and health.</b> A University of Maryland time use webinar (spring 2026): <a href="https://umd.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=daff9848-2c48-4ce3-a495-b42f015c23e1" target="_blank" rel="noopener">Using the ATUS Time Diary and Eating and Health Module to Study Time Use and Health</a> (Panopto; may ask you to sign in).</li>
+      </ul>
+      <p class="cap">More tutorials: <a href="https://www.ipums.org/support/tutorials" target="_blank" rel="noopener">IPUMS</a>. The <a href="learn.html">Curriculum</a> has more videos and readings.</p>
+    </div>
+    <div class="panel prose">
+      <h2>Quick-start reading list</h2>
+      <p>Start with <b>Hamermesh, Frazis and Stewart</b> for how the survey works, <b>Bianchi and colleagues</b> for how unpaid work is divided, and <b>Caren</b> for a recent example of what you can discover by looking at <i>when</i> an activity happens.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <table class="t">
+      <thead><tr><th>Read</th><th>What it helps you understand</th></tr></thead>
+      <tbody>
+        <tr><td>Hamermesh, D. S., H. Frazis and J. Stewart (2005). <a href="https://doi.org/10.1257/0895330053148029" target="_blank" rel="noopener">Data watch: The American Time Use Survey</a>. <i>Journal of Economic Perspectives</i> 19(1).</td><td>How a one-day diary becomes a national estimate.</td></tr>
+        <tr><td>Becker, G. S. (1965). <a href="https://doi.org/10.2307/2228949" target="_blank" rel="noopener">A theory of the allocation of time</a>. <i>The Economic Journal</i> 75(299).</td><td>Why the cost of an activity includes what you could have done with that time.</td></tr>
+        <tr><td>Bianchi, S. M., M. A. Milkie, L. C. Sayer and J. P. Robinson (2000). <a href="https://doi.org/10.1093/sf/79.1.191" target="_blank" rel="noopener">Is anyone doing the housework? Trends in the gender division of household labor</a>. <i>Social Forces</i> 79(1).</td><td>How the gender gap in U.S. housework narrowed as women did less and men did more.</td></tr>
+        <tr><td>Mattingly, M. J. and L. C. Sayer (2006). <a href="https://doi.org/10.1111/j.1741-3737.2006.00242.x" target="_blank" rel="noopener">Under pressure: Gender differences in the relationship between free time and feeling rushed</a>. <i>Journal of Marriage and Family</i> 68(1).</td><td>Why having more free time can still leave people feeling rushed.</td></tr>
+        <tr><td>Aguiar, M. and E. Hurst (2007). <a href="https://academic.oup.com/qje/article-abstract/122/3/969/1879557" target="_blank" rel="noopener">Measuring trends in leisure: The allocation of time over five decades</a>. <i>Quarterly Journal of Economics</i> 122(3).</td><td>How paid work, unpaid work and leisure shifted between 1965 and 2003, and why the definition of leisure matters.</td></tr>
+        <tr><td>Basner, M., A. M. Spaeth and D. F. Dinges (2014). <a href="https://pubmed.ncbi.nlm.nih.gov/25325472/" target="_blank" rel="noopener">Sociodemographic characteristics and waking activities and their role in the timing and duration of sleep</a>. <i>Sleep</i> 37(12).</td><td>How work, travel and early start times relate to shorter sleep.</td></tr>
+        <tr><td>Cowan, B. W. (2024). <a href="https://link.springer.com/article/10.1007/s00148-024-01036-5" target="_blank" rel="noopener">Time use, college attainment, and the working-from-home revolution</a>. <i>Journal of Population Economics</i>.</td><td>Who gained the most time from working at home, and how commuting and family time shifted with it.</td></tr>
+        <tr><td>Caren, N. (2026). <a href="https://journals.sagepub.com/doi/10.1177/23780231261478215" target="_blank" rel="noopener">The end of Friday nights with friends</a>. <i>Socius</i>.</td><td>How the Friday-night peak in time spent with friends faded in U.S. diaries from 2003 to 2024.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2 eqh" id="updated">
+    <div class="panel prose">
+      <h2>Last updated</h2>
+      <p><b>December 3, 2026.</b> Data: BLS American Time Use Survey multi-year public-use files, June 2026 release (diary years 2003-2025). The 2026 diaries will be added after BLS releases them, usually in late June of the following year.</p>
+      <p class="cap">What changed and how the estimates are made: <a href="about.html">About the data and methods</a>.</p>
+    </div>
+    <div class="panel prose">
+      <h2>Contact</h2>
+      <p>Questions, corrections, or ideas for teaching with the explorer? Contact the <a href="https://faculty.sites.iastate.edu/sdorius/social-ecology-lab" target="_blank" rel="noopener">Social Ecology Lab at Iowa State University</a>.</p>
+      <p class="cap">When you report a problem, please include the page link (use <b>Copy link to this view</b> where a page has it) and what you expected to see.</p>
+    </div>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/overview.js"></script>
+```

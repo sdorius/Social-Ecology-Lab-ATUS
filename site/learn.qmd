@@ -1,0 +1,189 @@
+---
+title: "Curriculum"
+---
+
+```{=html}
+<div class="sel prose" id="learn">
+  <div class="intro">
+    <span class="eyebrow">Learn · For college students</span>
+    <h1>Learning with the ATUS Explorer</h1>
+    <p><b>Before module 1:</b> fill in your own weekday and Saturday on <a href="mine.html">My day</a>. Keep your results in mind as you work through the modules: the survey asked thousands of people to do the same thing.</p>
+    <p>Seven short modules, about 20–30 minutes each. Modules 1–3 cover the <b>data</b>: what the American Time Use Survey is and how to trust its numbers. Modules 4–6 cover the <b>tool</b>: what exploratory and descriptive analysis is, and how to use each page of this dashboard. Module 7 puts it together: how to turn curiosity into a finding. Each module ends with self-check questions; the answers are calculated from the same data as the dashboard. Then try the <a href="cases.html">use cases</a>.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Click a module title to open it. Each ends with self-check questions: guess first, then click a question to reveal the answer.</span></p>
+  <div class="progress" id="prog"></div>
+
+  <details class="module" data-m="1">
+    <summary><span class="mnum">1</span><div><h2>What is the American Time Use Survey?</h2><small>The data · 20 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> explain who is surveyed, how a time diary works, and what the survey can and cannot tell us.</p>
+      <p>The ATUS is run for the Bureau of Labor Statistics (BLS) by the Census Bureau, every month since 2003. People are chosen from households that have just finished the Current Population Survey (the survey behind the monthly unemployment rate). One person aged 15 or older per household is interviewed by phone and asked to walk through <b>yesterday</b>, from 4 a.m. to 4 a.m.: what they did, when it started and stopped, where they were, and who was with them. Interviewers code each activity with a six-digit code.</p>
+      <p>Because each person reports a single day, the ATUS describes <b>days</b> in the life of the population. Averaged over many people, days of the week and seasons, those days tell us how the nation spends its time. They cannot tell us what a single person does over a typical week.</p>
+      <ul>
+        <li><b>Who:</b> the civilian, noninstitutional population aged 15+ (not people in prisons, nursing homes or the military living on base).</li>
+        <li><b>How many:</b> 258,954 diaries from 2003 to 2025, from about 20,700 in 2003 to about 6,100 in 2025.</li>
+        <li><b>Every day counts:</b> half of all diaries are about weekend days, so weekends are not under-represented once weights are applied.</li>
+      </ul>
+      <h3>Watch and read</h3>
+      <div class="res">
+        <a href="https://www.bls.gov/tus/overview.htm" target="_blank" rel="noopener"><span class="kind">Read · BLS</span><b>ATUS overview</b><small>What the survey measures and why. 5 minutes.</small></a>
+        <a href="https://www.bls.gov/tus/questions-and-answers.htm" target="_blank" rel="noopener"><span class="kind">Read · BLS</span><b>Questions and answers</b><small>Short answers to common questions about the ATUS.</small></a>
+        <a href="https://www.bls.gov/tus/other-documentation/atussummary.pdf" target="_blank" rel="noopener"><span class="kind">Read · BLS (PDF)</span><b>ATUS fact sheet</b><small>Two pages: uses of the data and how it is collected.</small></a>
+        <a href="https://www.youtube.com/watch?v=vws6ZE1em8g" target="_blank" rel="noopener"><span class="kind">Watch · YouTube</span><b>How does your day compare to the average American?</b><small>Short video built on ATUS numbers (third party; check figures against BLS).</small></a>
+        <a href="https://www.youtube.com/watch?v=v-7fHI1T4-U" target="_blank" rel="noopener"><span class="kind">Watch · YouTube</span><b>Data briefing: American Time Use Survey (2025)</b><small>What the ATUS contains and why it matters (third party).</small></a>
+        <a href="https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/" target="_blank" rel="noopener"><span class="kind">Explore · FlowingData</span><b>A Day in the Life of Americans</b><small>A famous animated simulation of 1,000 Americans' days, built from ATUS microdata.</small></a>
+      </div>
+      <div class="check" id="q1"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="2">
+    <summary><span class="mnum">2</span><div><h2>Inside the data: activities, people and feelings</h2><small>The data · 25 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> name the main parts of the ATUS files and find any activity code in the lexicon.</p>
+      <ul>
+        <li><b>The activity lexicon.</b> Every activity is coded in three tiers: 18 broad categories (for example 12 = socializing, relaxing and leisure), about 110 subcategories (1203 = relaxing and leisure) and over 400 detailed codes (120303 = watching TV). See them all on <a href="activities.html">Activities and feelings</a>.</li>
+        <li><b>BLS published categories.</b> BLS regroups the codes into 12 major categories that always add up to 24 hours. Travel is assigned to the activity it serves (driving to work counts as work-related).</li>
+        <li><b>Who and where.</b> For most activities the diary records who was present (alone, family, friends, coworkers) and where it happened. Who-with is not collected for sleeping, grooming and personal activities.</li>
+        <li><b>People.</b> Age, sex, race and Hispanic origin, education, income, employment, children, marital status and state come from the interview and from the person's last Current Population Survey interview, 2–5 months before the diary.</li>
+        <li><b>Feelings.</b> In 2010, 2012, 2013 and 2021 a Well-Being Module asked how happy, sad, tired, stressed and in pain people felt during three random activities of their day.</li>
+      </ul>
+      <p><b>Two ways to average.</b> "Minutes per day" in this dashboard averages over <i>everyone</i>, including people who did not do the activity that day. "Percent doing it" is the share who did it at all. Divide the first by the second and you get minutes among the people who did it. All three are available on <a href="trends.html">Trends</a>.</p>
+      <h3>Watch and read</h3>
+      <div class="res">
+        <a href="https://www.bls.gov/tus/lexicons/lexiconnoex0325.pdf" target="_blank" rel="noopener"><span class="kind">Reference · BLS (PDF)</span><b>Activity coding lexicon, 2003–2025</b><small>Every code and its definition.</small></a>
+        <a href="https://www.bls.gov/tus/atususersguide.pdf" target="_blank" rel="noopener"><span class="kind">Reference · BLS (PDF)</span><b>ATUS User's Guide</b><small>The full guide to the files. Chapters 1–3 are a good start.</small></a>
+        <a href="https://www.bls.gov/opub/hom/atus/concepts.htm" target="_blank" rel="noopener"><span class="kind">Read · BLS</span><b>Handbook of Methods: concepts</b><small>Primary and secondary activities, the diary day, definitions.</small></a>
+        <a href="https://www.bls.gov/tus/charts.htm" target="_blank" rel="noopener"><span class="kind">Explore · BLS</span><b>BLS ATUS charts</b><small>The official charts for the latest year.</small></a>
+        <a href="https://www.atusdata.org/atus/" target="_blank" rel="noopener"><span class="kind">Data · IPUMS</span><b>IPUMS ATUS extract builder</b><small>Free, harmonized ATUS microdata for your own projects (registration required).</small></a>
+        <a href="https://assets.ipums.org/_files/exercises/ipums-atus-exercise-r-1.pdf" target="_blank" rel="noopener"><span class="kind">Exercise · IPUMS (PDF)</span><b>IPUMS ATUS exercise in R</b><small>Next step after this dashboard: analyze the microdata yourself.</small></a>
+      </div>
+      <div class="check" id="q2"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="3">
+    <summary><span class="mnum">3</span><div><h2>Weights, samples and uncertainty</h2><small>The data · 30 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> explain why estimates are weighted, read a confidence interval, and judge when a group is too small.</p>
+      <p><b>Weights.</b> Not everyone had the same chance of being interviewed, and some groups answer less often. Each diary carries a weight: roughly, how many Americans it stands for. Weekend days are sampled more heavily and weighted down. Every number here is weighted.</p>
+      <p><b>Uncertainty.</b> A different sample would give slightly different numbers. The shaded bands and whiskers on the charts are <b>95% confidence intervals</b>. BLS supplies 160 "replicate weights": the estimate is recalculated 160 times with slightly different weights, and the spread of those answers gives the standard error. When two intervals barely overlap, the difference may well be real; when they overlap a lot, it may be chance.</p>
+      <p><b>Sample size.</b> Smaller groups mean wider intervals. Pooling years helps; that is why <a href="places.html">States</a> uses periods, and why the <a href="persona.html">Persona builder</a> warns you when a persona has fewer than 100 diaries and hides it below 30.</p>
+      <p><b>Response.</b> Fewer people agree to take part now than in the early years (see the chart). Weights correct for who responds, as far as the survey knows their characteristics, but falling response is a reason for some caution.</p>
+      <div id="resp"></div>
+      <p><b>2020.</b> Interviewing stopped from mid-March to early May 2020, and 2020 uses its own weights. The charts shade 2020 for this reason.</p>
+      <h3>Watch and read</h3>
+      <div class="res">
+        <a href="https://www.bls.gov/tus/other-documentation/howto.htm" target="_blank" rel="noopener"><span class="kind">Read · BLS</span><b>How to use ATUS weights and compute estimates</b><small>BLS's own instructions, including standard errors.</small></a>
+        <a href="https://www.bls.gov/opub/hom/atus/" target="_blank" rel="noopener"><span class="kind">Read · BLS</span><b>Handbook of Methods: ATUS</b><small>Sample design, weighting and estimation.</small></a>
+        <a href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr" target="_blank" rel="noopener"><span class="kind">Watch · Crash Course</span><b>Crash Course Statistics (playlist)</b><small>See "Sampling Methods and Bias with Surveys" (#10) and "Confidence Intervals" (#20).</small></a>
+        <a href="https://www.youtube.com/watch?v=R4yfNi_8Kqw" target="_blank" rel="noopener"><span class="kind">Watch · Crash Course</span><b>Measures of Spread (#4)</b><small>Why spread matters as much as the average.</small></a>
+      </div>
+      <div class="check" id="q3"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="4">
+    <summary><span class="mnum">4</span><div><h2>Exploratory and descriptive analysis</h2><small>The tool · 25 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> say what exploratory and descriptive analysis are, and avoid the most common mistakes in reading group differences.</p>
+      <p><b>Descriptive analysis</b> answers "what is?": how much, how often, for whom, and how it changed. <b>Exploratory analysis</b> is the open-ended search for patterns that raises better questions: you look at the data from many angles before you have a hypothesis. A dashboard like this one is built for both. It is not built for <b>causal</b> claims ("X causes Y"), which need a research design.</p>
+      <ul>
+        <li><b>Compare like with like.</b> Check that two numbers use the same measure, years and population.</li>
+        <li><b>Mind the zeros.</b> An average of 20 minutes may mean everyone spends 20 minutes, or 10% spend over three hours.</li>
+        <li><b>Composition.</b> A national change can come from people changing their behavior or from the population changing (more older people, for example). Split by age to check.</li>
+        <li><b>Confounding.</b> Richer people may have less leisure because they work more, not because of income. Look at work status too.</li>
+        <li><b>Groups are not individuals.</b> An average for a group does not describe any one member. Personas are summaries, not stereotypes.</li>
+        <li><b>Chance.</b> With 51 states or 35 activities, a few differences will look "significant" by chance alone.</li>
+      </ul>
+      <h3>Watch and read</h3>
+      <div class="res">
+        <a href="https://www.youtube.com/watch?v=sxQaBpKfDRk" target="_blank" rel="noopener"><span class="kind">Watch · Crash Course</span><b>What Is Statistics (#1)</b><small>Why we describe data, and the limits of what it says.</small></a>
+        <a href="https://thecrashcourse.com/topic/statistics/" target="_blank" rel="noopener"><span class="kind">Watch · Crash Course</span><b>Crash Course Statistics: all episodes</b><small>Mean, median and mode (#3); correlation and causation episodes.</small></a>
+        <a href="https://stats.libretexts.org/Bookshelves/Applied_Statistics/Biostatistics_-_Open_Learning_Textbook/Unit_1%3A_Exploratory_Data_Analysis" target="_blank" rel="noopener"><span class="kind">Read · LibreTexts</span><b>Unit 1: Exploratory Data Analysis</b><small>Free open textbook unit with short videos.</small></a>
+        <a href="https://online.stat.psu.edu/stat857/node/4" target="_blank" rel="noopener"><span class="kind">Read · Penn State</span><b>Lesson: Exploratory Data Analysis</b><small>A concise university lesson on EDA.</small></a>
+        <a href="https://www.jmp.com/en/online-statistics-course/exploratory-data-analysis" target="_blank" rel="noopener"><span class="kind">Course · JMP (free)</span><b>Statistical Thinking: Exploratory Data Analysis</b><small>Free online module with videos.</small></a>
+      </div>
+      <div class="check" id="q4"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="5">
+    <summary><span class="mnum">5</span><div><h2>Touring this dashboard</h2><small>The tool · 30 minutes, hands-on</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> use every page, read each kind of chart, and share or download what you find.</p>
+      <table class="t">
+        <tr><th>Page</th><th>Use it to ask…</th><th>Key controls</th></tr>
+        <tr><td><a href="trends.html">Trends</a></td><td>How has an activity changed since 2003, and for whom?</td><td>Activity, measure (minutes, % doing, minutes among doers), split by, Level vs Change since 2003</td></tr>
+        <tr><td><a href="groups.html">Compare groups</a></td><td>Which groups differ most from average? Is a gap closing?</td><td>Click any heat-map cell to see that gap over time</td></tr>
+        <tr><td><a href="persona.html">Persona builder</a></td><td>How do people like X spend their day, compared with Y?</td><td>Five filters, Compare with, reliability badge, "What stands out"</td></tr>
+        <tr><td><a href="rhythm.html">Daily rhythm</a></td><td>When in the day do things happen?</td><td>Two groups or years, follow one activity, time-of-day slider</td></tr>
+        <tr><td><a href="places.html">States</a></td><td>Where do people spend more or less time on something?</td><td>Map, ranking, change after 2020, click a state for its profile</td></tr>
+        <tr><td><a href="activities.html">Activities and feelings</a></td><td>What exactly is in a category? How did people feel doing it?</td><td>Drill down, search, feeling and module year</td></tr>
+        <tr><td><a href="days.html">Kinds of days</a></td><td>What typical days are there, and who has them?</td><td>Click a profile card; characteristic; "Which kind of day was yours?"</td></tr>
+      </table>
+      <ul>
+        <li><b>Plain / Technical</b> (top right) switches between plain-language explanations and the statistical details: standard errors, sample sizes, variable names.</li>
+        <li><b>Hover</b> over any chart element for exact numbers. <b>Click</b> state tiles, ranked rows, heat-map cells and profile cards.</li>
+        <li><b>Copy link to this view</b> saves every choice in the web address, so you can paste a view into an assignment or send it to a classmate.</li>
+        <li><b>Download</b> buttons under tables give you a CSV for a spreadsheet, R or Stata.</li>
+        <li><b>Captions</b> under each chart (NOTES and SOURCE) say exactly what is measured. Read them before you interpret.</li>
+      </ul>
+      <p><b>Hands-on tour:</b> do use cases B1–B4 on the <a href="cases.html">use cases page</a>; each takes about five minutes and covers a different page.</p>
+      <div class="check" id="q5"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="6">
+    <summary><span class="mnum">6</span><div><h2>Kinds of days: a first look at latent profile analysis</h2><small>The tool · 20 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> explain in plain words what a latent profile is, and why it describes days rather than people.</p>
+      <p>Most of this dashboard averages one activity at a time. <b>Latent profile analysis</b> looks at all activities at once and asks: are there a few typical shapes of a day? It assumes each day belongs to one of several hidden ("latent") types, and finds the types that best explain the data. Every diary then gets a probability of belonging to each type, for example 80% "work-focused day" and 20% "full work day, out and about".</p>
+      <ul>
+        <li><b>How many types?</b> A model with more types always fits a little better. The analysis split the diaries into two random halves; with nine types, both halves found the same nine days. That replication is why there are nine.</li>
+        <li><b>Days, not people.</b> One person can have different kinds of days. "Older people have more TV days at home" describes the days older people report.</li>
+        <li><b>Raw vs adjusted.</b> Bottom-income families have more TV days at home, but they are also older and less often employed. The "adjusted" view holds those other traits constant to see what difference remains.</li>
+      </ul>
+      <p>Open <a href="days.html">Kinds of days</a>, read the nine cards, then try "Which kind of day was yours?" with your own yesterday.</p>
+      <div class="check" id="q6"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="7">
+    <summary><span class="mnum">7</span><div><h2>From curiosity to insight</h2><small>Putting it together · 30 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> turn a vague interest into a clear question, check it with the data, and write it up honestly.</p>
+      <ol>
+        <li><b>Notice.</b> Start with something you are curious about: "Do young people really spend all their time alone?"</li>
+        <li><b>Sharpen.</b> Make it measurable: <i>which</i> activity, <i>which</i> measure, <i>which</i> groups, <i>which</i> years. "Has time alone changed for 15–24-year-olds since 2003, compared with older adults?"</li>
+        <li><b>Look.</b> Find the view that answers it (here: Trends, Time alone, split by age).</li>
+        <li><b>Check.</b> Are the intervals separate? Is the group large enough? Did 2020 break the series? Could composition or another trait explain it?</li>
+        <li><b>Explain.</b> Offer possible reasons, labeled as possibilities, not findings.</li>
+        <li><b>Share.</b> Write one sentence with the number, its uncertainty and its source, and paste the view's link.</li>
+      </ol>
+      <p><b>A good finding sentence:</b> "Americans aged 15–24 spent about X hours a day alone in 2025, up from Y in 2003; the difference is far larger than its margin of error (ATUS, Social Ecology Lab ATUS Explorer)."</p>
+      <p><b>Ethics.</b> Group averages can reinforce stereotypes if reported carelessly. Say what the data measure, note the variation within groups, and avoid implying that a group's average is a trait of its members.</p>
+      <div class="check" id="q7"></div>
+    </div>
+  </details>
+
+  <h2>Glossary</h2>
+  <dl class="glossary" id="gloss">
+    <dt>Diary day</dt><dd>The 24 hours from 4 a.m. on the day before the interview to 4 a.m. on the interview day.</dd>
+    <dt>Primary activity</dt><dd>The main thing a person was doing. Secondary activities (for example, eating while watching TV) are not recorded, except child care.</dd>
+    <dt>Average minutes per day</dt><dd>Total minutes divided by everyone in the group, including those who did not do the activity.</dd>
+    <dt>Percent doing it</dt><dd>The share of people who did the activity at least once on the diary day.</dd>
+    <dt>Weight</dt><dd>The number of people a diary represents; corrects for unequal chances of selection and response.</dd>
+    <dt>Replicate weights</dt><dd>160 alternative sets of weights used to compute standard errors that reflect the survey design.</dd>
+    <dt>95% confidence interval</dt><dd>A range that would contain the true population value in 95 of 100 repeated samples.</dd>
+    <dt>Income quarter</dt><dd>A family's position in that year's income distribution (bottom, second, third, top quarter), so income groups stay comparable over time despite inflation.</dd>
+    <dt>Latent profile</dt><dd>A hidden type, found by a statistical model, that groups similar cases. Here, nine kinds of days.</dd>
+    <dt>Posterior probability</dt><dd>The model's probability that a given diary belongs to a given profile.</dd>
+    <dt>Adjusted share</dt><dd>A group's share predicted from a model that holds other characteristics constant. Descriptive, not causal.</dd>
+    <dt>Composition effect</dt><dd>A change in an overall average that comes from a change in who is in the population, not from a change in behavior.</dd>
+  </dl>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/learn.js"></script>
+```

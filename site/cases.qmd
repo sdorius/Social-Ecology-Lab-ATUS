@@ -1,0 +1,39 @@
+---
+title: "Use cases and exercises"
+---
+
+```{=html}
+<div class="sel" id="cases">
+  <div class="intro">
+    <span class="eyebrow">Learn · Research questions to explore</span>
+    <h1>Use cases: learn by investigating</h1>
+    <p>Each use case starts with a real question about American life. The steps take you to the right page with the right settings; you read the chart, answer the question, then check your answer (calculated from the data). Beginner cases teach one page each. Intermediate cases combine pages and ask you to judge uncertainty. Advanced cases ask you to rule out alternative explanations and write up a finding. Work through them in order, or jump to what interests you.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Each step's link opens the right page with the settings already chosen. Answer the question there, then come back and click <b>Check your answer</b>.</span></p>
+  <div class="progress" id="prog"></div>
+  <div class="ctl"><div class="seg" id="level" role="group" aria-label="Level"></div><div class="seg" id="feat" role="group" aria-label="Page"></div></div>
+  <h2 class="sr-only">Use cases</h2>
+  <div class="grid2" id="list"></div>
+
+  <h2>Design your own investigation</h2>
+  <div class="panel prose">
+    <p>Once you have done a few use cases, write your own. Fill in this worksheet (it stays in your browser), then use <b>Copy link to this view</b> on each page you use and paste the links in.</p>
+    <div class="stack" id="ws">
+      <label>1. What are you curious about?<input type="text" data-ws="curious" placeholder="e.g. Do parents of young children get less sleep?"></label>
+      <label>2. The measurable question (activity, measure, groups, years)<input type="text" data-ws="question"></label>
+      <label>3. Which page and settings answer it? (paste the link)<input type="text" data-ws="link"></label>
+      <label>4. What did you find? One sentence with numbers and uncertainty<input type="text" data-ws="finding"></label>
+      <label>5. What else could explain it? How could you check?<input type="text" data-ws="alt"></label>
+      <label>6. What would you need beyond this dashboard?<input type="text" data-ws="next"></label>
+    </div>
+    <div class="ctl"><button class="btn" id="wsdl" type="button">Download my worksheet (text)</button><button class="btn" id="wsclear" type="button">Clear</button></div>
+  </div>
+  <div class="panel soft prose">
+    <h3>For instructors</h3>
+    <p>Every use case links to a view with its settings in the address, so students start from the same chart. Answers are calculated from the published estimates, so they update if the data are rebuilt. Suggested sequence for a 75-minute lab: Curriculum modules 1 and 5 (20 minutes), B1–B4 in pairs (25 minutes), one intermediate case per group with a two-minute report-out (30 minutes). A1–A4 work as short homework write-ups; ask for the finding sentence, the link, and one alternative explanation.</p>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/cases.js"></script>
+```

@@ -1,0 +1,36 @@
+---
+title: "Trends over time"
+---
+
+```{=html}
+<div class="sel" id="trends">
+  <div class="intro">
+    <span class="eyebrow">Explore · 2003–2025</span>
+    <h1>Trends over time</h1>
+    <p class="plain">Pick an activity, choose how to measure it, and split the line by a group. The shaded band around each line shows the range the true value probably falls in (a 95% confidence interval). When bands overlap a lot, the difference may be chance.</p>
+    <p class="tech">Weighted means by diary year; 95% intervals are ±1.96 SDR standard errors (160 replicates; 2020 replicates from the pandemic file). "Minutes among doers" is the ratio of the two published means and has no interval here. 2020 is shaded: 10 months, no diaries 18 March–9 May, TU20FWGT weights.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Try it:</span>Pick an activity, a measure and a way to split it above the chart, then tick or untick groups to add or remove lines. Hover over (or tap) the chart for each year's value and interval. Lines squeezed together? Press <b>Differences that make a difference</b> to zoom the axis in.</span></p>
+  <div class="ctl">
+    <label for="m">Activity<select id="m"></select></label>
+    <label for="mode">Measure<select id="mode"></select></label>
+    <label for="dim">Split by<select id="dim"></select></label>
+    <div class="seg" id="view" role="group" aria-label="Scale"></div>
+    <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
+  </div>
+  <div class="checks" id="groups" aria-label="Groups to show"></div>
+  <div class="panel">
+    <h2 id="title"></h2>
+    <div class="withkey"><div class="chart" id="chart"></div><div class="key vkey" id="key"></div></div>
+    <p class="cap" id="cap"></p>
+  </div>
+  <div class="say" id="say"></div>
+  <details class="panel soft">
+    <summary><b>Table of values</b> <span class="cap">(every year and group shown above)</span></summary>
+    <div class="scroll" id="table"></div>
+    <button class="btn" id="dl" type="button">Download this table (CSV)</button>
+  </details>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/trends.js"></script>
+```

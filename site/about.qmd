@@ -1,0 +1,95 @@
+---
+title: "About the data and methods"
+---
+
+```{=html}
+<div class="sel" id="about">
+  <div class="intro">
+    <span class="eyebrow">About · Data, methods and codebook</span>
+    <h1>About the ATUS Explorer</h1>
+    <p>The ATUS Explorer is a Social Ecology Lab tool for exploring and describing how Americans aged 15 and older spend their days, using every diary in the American Time Use Survey from 2003 through 2025. It shows weighted summary estimates only. It contains no individual records.</p>
+  </div>
+
+  <div class="grid2 eqh">
+    <div class="panel prose">
+      <h2>The data</h2>
+      <p>The <a href="https://www.bls.gov/tus/" target="_blank" rel="noopener">American Time Use Survey</a> is run by the U.S. Census Bureau for the Bureau of Labor Statistics. One person aged 15+ from each sampled household, drawn from households finishing the Current Population Survey (CPS), reports everything they did over one day, from 4 a.m. to 4 a.m., by telephone.</p>
+      <ul>
+        <li><b>Files:</b> BLS ATUS 2003-2025 multi-year public-use files (June 2026 release): respondent, roster, activity, who-with, activity summary, replicate weights and ATUS-CPS files; the 2020 pandemic replicate weights; the Well-Being Module files for 2010, 2012, 2013 and 2021.</li>
+        <li><b>Diaries:</b> <span id="ndiary">…</span> in total, from 20,720 in 2003 to 6,146 in 2025.</li>
+        <li><b>Activity codes:</b> the 2003-2025 ATUS coding lexicon (three tiers, six digits).</li>
+        <li><b>Background traits</b> (income, region, marital status, citizenship, disability) come from the respondent's final CPS interview, two to five months before the diary.</li>
+      </ul>
+      <h3>From a household to an estimate</h3>
+      <ol class="flow" aria-label="How a diary becomes an estimate">
+        <li><b>1. CPS household</b><span>Households finish eight months in the Current Population Survey (Census Bureau).</span></li>
+        <li><b>2. One person chosen</b><span>Two to five months later, one person aged 15+ is selected at random.</span></li>
+        <li><b>3. Phone interview</b><span>They walk an interviewer through yesterday, 4 a.m. to 4 a.m.</span></li>
+        <li><b>4. Activities coded</b><span>Each activity gets a six-digit code from the BLS lexicon.</span></li>
+        <li><b>5. Weighted estimate</b><span>Weights make the diaries represent every day of the year and everyone 15+.</span></li>
+      </ol>
+    </div>
+    <div class="panel prose">
+      <h2>How the estimates are made</h2>
+      <ul>
+        <li><b>Weights.</b> Every estimate uses the ATUS final weight (TUFNWGTP), or TU20FWGT for 2020. Weighted, the diaries represent the average day of the year for the population aged 15+, with weekdays and weekend days in their true proportions.</li>
+        <li><b>Uncertainty.</b> Standard errors use the 160 successive-difference replicate weights: SE = √(4/160 · Σ(θ<sub>r</sub> − θ)²). The 2020 replicates come from the BLS pandemic file. Intervals shown are ±1.96 SE.</li>
+        <li><b>Three ways to measure.</b> Average minutes per day (everyone, including zeros), the share doing the activity at all, and average minutes among those who did it.</li>
+        <li><b>Published categories.</b> The twelve major categories follow the BLS bridge (User's Guide, Appendix H): travel goes with its purpose, and the twelve sum to 24 hours in every diary.</li>
+        <li><b>Persona builder.</b> Cells come from additive weighted sums over race × sex × income quarter × region × age × period. Their intervals are approximate: a simple-random-sampling variance, divided by Kish's effective sample size and scaled by the median design effect for each measure. Cells with fewer than 30 diaries are suppressed.</li>
+        <li><b>Small groups and privacy.</b> Only weighted totals and averages leave the analysis files; no diary or person record is published. For the Daily rhythm profile builder and Compare your day, which add up fine cells (age band × sex × race and Hispanic origin × school enrollment × type of day), no cell rests on fewer than 10 diaries: smaller cells are pooled across race and Hispanic origin and, if still small, across school enrollment (340 diaries). A pooled cell counts in any profile that does not pick a race (or school), so race-specific profiles leave out a few diaries. Seventy diaries (0.03%) in combinations that stayed under 10 after pooling are left out of these two features only. Profiles built from fewer than 30 diaries are not shown, and 30-99 carry a caution.</li>
+        <li><b>Kinds of days.</b> A nine-class latent profile model of the diary day (two parts per activity: any time, and log minutes if any, for eleven activities), fitted by weighted EM with each year weighted equally. Nine classes were chosen because they replicated across random half-samples (adjusted Rand index 0.85), better than 7, 8 or 10 classes. A Mplus cross-check agreed.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2 eqh">
+    <div class="panel prose">
+      <h2>Validation</h2>
+      <p>The build reproduces BLS news-release Table 1 (average hours per day for everyone aged 15+, by major activity and subcategory) for 2006, 2010, 2015, 2019, 2022 and 2025, plus the May-December 2019 and 2020 comparison. <b id="vmatch">Nearly all published values match to 0.01 hour</b>; the few others differ only because they sit on a rounding boundary. For example, personal care including sleep in 2025 is 588 minutes (9.80 hours), as BLS reports.</p>
+      <h3>Our estimates against BLS published values</h3>
+      <div id="valid"></div>
+      <p class="cap" id="vcap"></p>
+    </div>
+    <div class="panel prose">
+      <h2>Read with care</h2>
+      <ul>
+        <li><b>2020</b> covers ten months: no diaries were collected from 18 March to 9 May 2020. It is shaded on trend charts.</li>
+        <li><b>Response</b> fell from 55% (2005 sample) to about 25% (2025). Weights adjust for who responds, but not perfectly.</li>
+        <li><b>Series breaks:</b> metro definitions (2004), occupation and industry codes (2011, 2014, 2020, 2025), who-with for work time (2010+), eldercare (2011+), age topcode (80 in 2003-04, 85 from 2005), earnings topcode (June 2024).</li>
+        <li><b>Income</b> is reported in nominal brackets; the dashboard uses the quarter of the income distribution within each year so groups compare over time.</li>
+        <li><b>Small groups.</b> Single states and many personas need pooled years. States show periods (2003-19, 2021-25, all years), not single years.</li>
+        <li><b>One day per person.</b> The diary describes days across the population, not any one person's usual week.</li>
+      </ul>
+      <h3>Diaries per year: the sample has shrunk</h3>
+      <div id="nyear"></div>
+      <p class="cap">Hover over (or tap) a column for the count. 2020 (gray) lost about seven weeks of interviews.</p>
+    </div>
+  </div>
+
+  <h2>Measures used on this site</h2>
+  <div class="panel"><div class="ctl"><input type="search" id="mq" placeholder="Search measures" aria-label="Search measures"></div><div class="scroll" id="meas"></div></div>
+
+  <h2>Codebook: background and demographic variables</h2>
+  <p class="say">These are the respondent-level variables behind the group filters, drawn from the BLS dictionaries with coverage and weighted distributions computed from the 2003-2025 file. Choose a variable to see its definition, who was asked, missing data and its values.</p>
+  <div class="side">
+    <div class="panel"><div class="ctl"><input type="search" id="cq" placeholder="Search variables" aria-label="Search variables"></div><div class="scroll" id="cblist" style="max-height:560px;overflow-y:auto"></div></div>
+    <div class="panel" id="cbdetail"></div>
+  </div>
+
+  <div class="grid2 eqh">
+    <div class="panel prose">
+      <h2>How to cite</h2>
+      <p id="cite"></p>
+      <p>Please also cite the source: U.S. Bureau of Labor Statistics, <i>American Time Use Survey 2003-2025 Multi-Year Microdata Files</i>.</p>
+    </div>
+    <div class="panel prose">
+      <h2>Who made this</h2>
+      <p>Built by the Social Ecology Lab at Iowa State University, which studies social demography, field epidemiology and the social determinants of health. Estimates are computed in Stata 19 from the public-use files (<code>code/15_dashboard_data.do</code>) and drawn in the browser with plain JavaScript. The site loads no tracking or outside libraries.</p>
+    </div>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/about.js"></script>
+```
