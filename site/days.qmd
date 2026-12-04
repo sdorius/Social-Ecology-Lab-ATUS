@@ -51,6 +51,7 @@ title: "Kinds of days"
   <h2>Explore the profiles by time use</h2>
   <div class="panel" data-fig="The nine kinds of days by time use">
     <div class="ctl"><div class="seg" id="tmode" role="group" aria-label="Measure"></div></div>
+    <p class="hint"><span><span class="lead">Try it:</span>Switch between <b>Hours per day</b> and <b>% of days with any</b>. Hours shows how much of each kind of day goes to an activity, while % of days with any shows how many of those days include it at all, which separates activities nearly every day has (eating, grooming) from ones that define a kind of day (paid work, school, travel); read down a column to see which kinds of days stand out.</span></p>
     <div class="scroll" id="theat"></div>
     <p class="cap">Darker cells: more time (or more often) than in the other profiles, colored within each column. Hover (or tap) for exact values.</p>
   </div>
@@ -61,6 +62,7 @@ title: "Kinds of days"
       <label for="gdim">Characteristic<select id="gdim"></select></label>
       <div class="seg" id="gmode" role="group" aria-label="View"></div>
     </div>
+    <p class="hint"><span><span class="lead">Try it:</span>Pick a <b>Characteristic</b> such as age, employment or children at home, then switch the view. <b>Mix of days in each group</b> shows how each group's days divide among the nine kinds, <b>Over- and under-represented</b> shows which kinds of days a group has more or less often than everyone, and <b>Adjusted for other traits</b> (where offered) holds age, work, income and family the same, so you can see whether a gap belongs to the group itself or to who is in it.</span></p>
     <div id="gplain" class="cap"></div>
     <div id="gchart"></div>
     <div class="key" id="gkey"></div>
@@ -69,6 +71,7 @@ title: "Kinds of days"
   <div class="grid2">
     <div class="panel" data-fig="Kinds of days by state">
       <div class="ctl"><label for="sprof">States: share of days that are<select id="sprof"></select></label><div class="seg" id="sadj" role="group" aria-label="Adjustment"></div></div>
+      <p class="hint"><span><span class="lead">Try it:</span>Choose a kind of day, then compare <b>As observed</b> with <b>Adjusted</b>. As observed shows where that kind of day is most common; Adjusted gives every state the nation's mix of age, work, income and family, so a state that still stands out differs because of place, not just because of who lives there.</span></p>
       <div id="smap"></div>
       <p class="cap" id="scap"></p>
     </div>
