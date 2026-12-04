@@ -18,13 +18,13 @@ title: "Compare groups"
     <label for="mode">Measure<select id="mode"></select></label>
     <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
-  <div class="panel">
+  <div class="panel" data-fig>
     <h2 id="htitle"></h2>
     <div class="scroll" id="heat"></div>
     <div class="key" id="hkey"></div>
     <p class="cap" id="hcap"></p>
   </div>
-  <div class="panel">
+  <div class="panel" data-fig>
     <h2>The gap between two groups over time</h2>
     <div class="ctl">
       <label for="ga">Group A<select id="ga"></select></label>

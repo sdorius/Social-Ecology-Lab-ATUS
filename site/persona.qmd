@@ -27,21 +27,21 @@ title: "Persona builder"
         <div class="panel" id="ca"></div>
         <div class="panel" id="cb"></div>
       </div>
-      <div class="panel">
+      <div class="panel" data-fig>
         <h2>Their 24 hours</h2>
         <div><b class="share" id="la"></b><div id="barA"></div></div>
         <div><b class="share" id="lb"></b><div id="barB"></div></div>
         <div class="key" id="barkey"></div>
       </div>
       <div class="say" id="stand"></div>
-      <div class="panel">
+      <div class="panel" data-fig>
         <div class="ctl" style="justify-content:space-between"><h2 id="atitle">Activity by activity</h2><div class="seg" id="mode" role="group" aria-label="Measure"></div></div>
         <div class="key"><span><i style="background:var(--navy)"></i>Persona A</span><span><i style="background:var(--gold)"></i>Comparison (gold tick)</span></div>
         <div id="acts"></div>
       </div>
       <div class="grid2">
-        <div class="panel"><h2>Who they spend time with</h2><div id="who"></div><p class="cap">Nonwork waking time; categories overlap (time with family and friends counts in both).</p></div>
-        <div class="panel"><h2>Their kinds of days</h2><div id="lpa"></div><p class="cap">Share of this persona's diary days that fall into each of the nine <a href="days.html">kinds of days</a> (posterior probabilities).</p></div>
+        <div class="panel" data-fig><h2>Who they spend time with</h2><div id="who"></div><p class="cap">Nonwork waking time; categories overlap (time with family and friends counts in both).</p></div>
+        <div class="panel" data-fig><h2>Their kinds of days</h2><div id="lpa"></div><p class="cap">Share of this persona's diary days that fall into each of the nine <a href="days.html">kinds of days</a> (posterior probabilities).</p></div>
       </div>
       <details class="panel soft"><summary><b>Full table with intervals</b></summary><div class="scroll" id="table"></div><button class="btn" id="dl" type="button">Download (CSV)</button></details>
       <p class="cap" id="cap"></p>

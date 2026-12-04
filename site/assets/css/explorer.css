@@ -326,3 +326,19 @@ details.ans p, details.ans div { margin-top: 6px; font-size: 14px; }
 [data-kb] { cursor: pointer; }
 @media (hover: none) { [data-tip] { cursor: pointer; } }
 .sel svg [data-tip] { -webkit-tap-highlight-color: transparent; }
+
+/* Download PNG button under each figure, and the off-screen copy it draws */
+[data-fig] { position: relative; }
+.figbar { display: flex; justify-content: flex-end; margin-top: 6px; }
+.figdl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid var(--navy); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.figdl::before { content: ""; width: 12px; height: 12px; flex: none; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v9M4 6.5 8 10.5 12 6.5M2 14h12' fill='none' stroke='%23243f60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.figdl:hover { background: var(--tip); }
+.figdl:disabled { opacity: .7; cursor: progress; }
+.figexport { gap: 0; }
+.figexport > * + * { margin-top: 10px; }
+.figexport .figctx { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.figexport .figtitle { margin: 2px 0 0; font-size: 19px; }
+.figexport .figshow { margin: 4px 0 0; font-size: 13px; color: var(--ink); }
+.figexport .figbody > [class~="panel"] { border: 0; padding: 0; box-shadow: none; }
+.figexport .fignotes { margin-top: 12px; }
+.figexport .figcredit { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }

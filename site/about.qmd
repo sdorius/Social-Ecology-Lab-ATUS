@@ -47,9 +47,11 @@ title: "About the data and methods"
     <div class="panel prose">
       <h2>Validation</h2>
       <p>The build reproduces BLS news-release Table 1 (average hours per day for everyone aged 15+, by major activity and subcategory) for 2006, 2010, 2015, 2019, 2022 and 2025, plus the May-December 2019 and 2020 comparison. <b id="vmatch">Nearly all published values match to 0.01 hour</b>; the few others differ only because they sit on a rounding boundary. For example, personal care including sleep in 2025 is 588 minutes (9.80 hours), as BLS reports.</p>
+      <div data-fig>
       <h3>Our estimates against BLS published values</h3>
       <div id="valid"></div>
       <p class="cap" id="vcap"></p>
+      </div>
     </div>
     <div class="panel prose">
       <h2>Read with care</h2>
@@ -61,9 +63,11 @@ title: "About the data and methods"
         <li><b>Small groups.</b> Single states and many personas need pooled years. States show periods (2003-19, 2021-25, all years), not single years.</li>
         <li><b>One day per person.</b> The diary describes days across the population, not any one person's usual week.</li>
       </ul>
+      <div data-fig>
       <h3>Diaries per year: the sample has shrunk</h3>
       <div id="nyear"></div>
       <p class="cap">Hover over (or tap) a column for the count. 2020 (gray) lost about seven weeks of interviews.</p>
+      </div>
     </div>
   </div>
 

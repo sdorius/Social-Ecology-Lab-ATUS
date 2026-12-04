@@ -115,3 +115,17 @@ live address. To update: render the site, commit and push `main`, then from
 `git add -A`, commit, `git remote add origin <repo>`, `git push -f origin gh-pages`).
 A full render may delete `site/_site/.git`, so re-creating it each time is simplest.
 Commits use `sdorius@users.noreply.github.com`.
+
+## Download PNG (every figure)
+
+Any element marked `data-fig` gets a **Download PNG** button (added by `figButtons()` in
+`core.js`). The PNG holds the title (the figure's first heading, or the `data-fig` text when
+given, with the heading kept as a subtitle), a "Showing:" line with the menus, segmented
+buttons and sliders inside the figure (plus any listed in `data-fig-show="#id,#id"`), the
+figure as drawn, its notes and source (inside the figure, else in its panel, else the page's
+`#cap`, else the standard source line), and a credit line with the page link and date.
+`data-fig-context="#id"` adds a line above the title; `data-fig-add="#id"` appends an
+element such as a shared legend. Controls, tips, "Show the numbers" tables and hover
+instructions are left out. The copy is laid out off screen, its computed styles inlined,
+and drawn through an SVG foreignObject at 2x. Safari refuses to export that canvas, so it
+saves the same picture as an SVG file instead. To add a figure, put `data-fig` on its box.

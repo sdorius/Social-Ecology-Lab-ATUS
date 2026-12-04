@@ -613,7 +613,149 @@ window.SEL = (() => {
     document.addEventListener("sel-zoom", () => fn());
   }
 
-  document.addEventListener("DOMContentLoaded", () => { tooltips(); keyboard(); viewSwitch(); zoomSwitch(); wayfinding(); });
+  /* ---- Download a figure as PNG ----
+     Every element marked data-fig gets a "Download PNG" button. The PNG holds the title
+     (the figure's first heading, else data-fig's value), the current selections, the
+     figure as shown, its notes and source, and a credit line. data-fig-context="#id"
+     adds that element's text above the title; data-fig-add="#id" appends an element
+     (such as a shared legend) below the figure. The copy is laid out off screen, its
+     computed styles inlined, and drawn through an SVG foreignObject. Browsers that
+     refuse to export that canvas (Safari) get the same picture as an SVG file. */
+  const FIG_CSS = ["display", "box-sizing", "width", "height", "min-width", "min-height", "margin-top", "margin-right", "margin-bottom", "margin-left",
+    "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top", "border-right", "border-bottom", "border-left",
+    "border-radius", "border-collapse", "border-spacing", "background-color", "background-image", "box-shadow", "color", "opacity",
+    "font-family", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-align", "text-transform",
+    "text-decoration-line", "vertical-align", "white-space", "word-break", "overflow-wrap", "text-overflow", "overflow-x", "overflow-y",
+    "position", "top", "left", "right", "bottom", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
+    "justify-content", "align-items", "align-self", "gap", "row-gap", "column-gap", "grid-template-columns", "grid-template-rows",
+    "grid-column", "grid-row", "list-style-type", "table-layout", "visibility", "transform", "transform-origin", "z-index", "writing-mode", "text-orientation"];
+  const FIG_SVG = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linecap", "stroke-linejoin",
+    "opacity", "font-family", "font-size", "font-weight", "font-style", "text-anchor", "dominant-baseline", "paint-order", "display", "visibility"];
+  let figFont = null;
+  const fontData = () => figFont || (figFont = fetch(new URL("../fonts/merriweather-latin.woff2", document.querySelector('script[src*="core.js"]').src))
+    .then((r) => r.blob()).then((b) => new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b); }))
+    .catch(() => ""));
+  const figText = (el) => (el ? (el.innerText || el.textContent).replace(/\s+/g, " ").trim() : "");
+  /* what the reader picked: labelled menus, pressed segmented buttons and sliders inside the figure,
+     plus any listed in data-fig-show="#id,#id" (controls that sit outside it) */
+  function figChoices(fig) {
+    const roots = [fig, ...(fig.dataset.figShow || "").split(",").filter(Boolean).map((s) => document.querySelector(s.trim())).filter(Boolean)];
+    const seen = new Set(), out = [];
+    roots.forEach((r) => (r.matches("select, .seg, input[type=range]") ? [r] : [...r.querySelectorAll("select, .seg, input[type=range]")]).forEach((c) => {
+      if (seen.has(c) || c.closest(".figbar,details,[hidden]") || c.offsetParent === null) return;
+      seen.add(c);
+      if (c.matches("select")) {
+        const o = c.options[c.selectedIndex]; if (!o) return;
+        const lab = c.labels && c.labels[0] ? figText(c.labels[0]).replace(figText(c), "").replace(/\s+/g, " ").trim() : (c.getAttribute("aria-label") || "");
+        out.push(lab ? `${lab}: ${o.text}` : o.text);
+      } else if (c.matches(".seg")) {
+        const b = c.querySelector('[aria-pressed="true"]'); if (!b) return;
+        const lab = c.getAttribute("aria-label");
+        out.push(lab ? `${lab}: ${figText(b)}` : figText(b));
+      } else {
+        const lab = c.labels && c.labels[0] ? figText(c.labels[0]) : ""; if (lab) out.push(lab);
+      }
+    }));
+    return out;
+  }
+  function figInline(src, dst) {
+    const cs = getComputedStyle(src), svg = src instanceof SVGElement;
+    const props = svg ? FIG_SVG : FIG_CSS;
+    dst.setAttribute("style", props.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(";"));
+    for (let i = 0; i < src.children.length; i++) figInline(src.children[i], dst.children[i]);
+  }
+  async function figExport(fig, btn) {
+    const old = btn.textContent; btn.textContent = "Preparing…"; btn.disabled = true;
+    const host = document.createElement("div");
+    try {
+      const W = Math.max(560, Math.min(1400, Math.ceil(fig.getBoundingClientRect().width)));
+      const heads = [...fig.querySelectorAll("h1,h2,h3,h4")].filter((h) => figText(h) && h.offsetParent !== null && !h.classList.contains("sr-only"));
+      /* data-fig text is the title when given; the figure's own first heading then stays as a subtitle */
+      const title = fig.dataset.fig || (heads.length ? figText(heads[0]) : figText(document.querySelector("main h1")));
+      const ctx = fig.dataset.figContext ? figText(document.querySelector(fig.dataset.figContext)).replace(/^(\d+)(?=[A-Za-z])/, "$1. ") : "";
+      const choices = figChoices(fig);
+      const body = fig.cloneNode(true);
+      if (heads.length && !fig.dataset.fig) { const i = [...fig.querySelectorAll("h1,h2,h3,h4")].indexOf(heads[0]); body.querySelectorAll("h1,h2,h3,h4")[i].remove(); }
+      body.querySelectorAll(".figbar, .ctl, select, input, button, .seg, details, .hint, .say, .sr-only, [hidden], .pbuild").forEach((e) => e.remove());
+      body.removeAttribute("data-fig");
+      body.querySelectorAll("p.cap, div.cap").forEach((p) => { p.innerHTML = p.innerHTML.replace(/[^.]*\b(Hover|Click|tap)\b[^.]*\.\s*/g, ""); if (!figText(p)) p.remove(); });
+      const adds = (fig.dataset.figAdd || "").split(",").filter(Boolean).map((s) => document.querySelector(s.trim())).filter(Boolean).map((e) => e.cloneNode(true));
+      /* notes and source: inside the figure, else in its panel, else the page caption, else the standard source */
+      const hasSrc = /SOURCE:/.test(figText(body));
+      let notes = "";
+      if (!hasSrc) {
+        const panel = fig.closest(".panel") || fig;
+        const near = [...panel.querySelectorAll(".cap")].find((c) => /SOURCE:/.test(c.textContent) && !fig.contains(c));
+        const page = document.getElementById("cap");
+        notes = near ? near.innerHTML : page && /SOURCE:/.test(page.textContent) ? page.innerHTML : `<b>SOURCE:</b> ${SOURCE}`;
+      }
+      const url = window.location.href.replace(/^https?:\/\//, "").split("#")[0];
+      const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      host.className = "sel figexport";
+      host.style.cssText = `position:absolute;left:-20000px;top:0;width:${W}px;max-width:none;display:block;background:#fff;padding:22px 24px 18px`;
+      host.innerHTML = `${ctx ? `<p class="figctx">${esc(ctx)}</p>` : ""}<h2 class="figtitle">${esc(title)}</h2>${choices.length ? `<p class="figshow">Showing: ${esc(choices.join(" · "))}</p>` : ""}<div class="figbody"></div><div class="figadds"></div>${notes ? `<p class="cap fignotes">${notes}</p>` : ""}<p class="figcredit">ATUS Explorer, Social Ecology Lab, Iowa State University · ${esc(url)} · Downloaded ${esc(today)}</p>`;
+      host.querySelector(".figbody").appendChild(body);
+      adds.forEach((a) => host.querySelector(".figadds").appendChild(a));
+      host.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+      document.body.appendChild(host);
+      host.querySelectorAll(".scroll, [style*='max-height'], [style*='overflow']").forEach((e) => { e.style.maxHeight = "none"; e.style.overflow = "visible"; });
+      /* widen to fit anything that spills past the box (wide tables), then measure the height */
+      const hl = host.getBoundingClientRect().left;
+      let right = 0;
+      host.querySelectorAll(".figbody *").forEach((e) => { const r = e.getBoundingClientRect(); if (r.width) right = Math.max(right, r.right - hl); });
+      const Wf = Math.ceil(Math.max(W, host.scrollWidth, right + 24));
+      host.style.width = `${Wf}px`;
+      const H = Math.ceil(host.scrollHeight);
+      const copy = host.cloneNode(true);
+      figInline(host, copy);
+      copy.style.position = "static"; copy.style.left = "0"; copy.style.margin = "0";
+      const font = await fontData();
+      const xml = new XMLSerializer().serializeToString(copy);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${Wf}" height="${H}" viewBox="0 0 ${Wf} ${H}"><style>${font ? `@font-face{font-family:Merriweather;font-weight:300 900;src:url(${font}) format("woff2");}` : ""}</style><foreignObject x="0" y="0" width="${Wf}" height="${H}">${xml}</foreignObject></svg>`;
+      /* file name: the title, plus the figure's own heading or first choice when the title is a fixed one, so side-by-side figures differ */
+      const extra = fig.dataset.fig ? (heads.length ? figText(heads[0]) : choices.length ? choices[0].split(": ").pop() : "") : "";
+      const name = `${title || "atus-chart"} ${extra}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "atus-chart";
+      const save = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+      const img = new Image();
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      await img.decode().catch(() => new Promise((ok, no) => { img.onload = ok; img.onerror = no; }));
+      await new Promise((r) => setTimeout(r, 60));
+      const scale = 2, cv = document.createElement("canvas");
+      cv.width = Wf * scale; cv.height = H * scale;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(img, 0, 0, cv.width, cv.height);
+      try {
+        const blob = await new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error("empty"))), "image/png"));
+        save(blob, "png");
+      } catch (e) {
+        save(new Blob([svg], { type: "image/svg+xml" }), "svg");
+      }
+      btn.textContent = "Downloaded";
+    } catch (e) {
+      console.error(e); btn.textContent = "Download failed";
+    } finally {
+      host.remove(); btn.disabled = false;
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    }
+  }
+  function figButtons() {
+    const add = () => document.querySelectorAll("main [data-fig]").forEach((fig) => {
+      const last = fig.lastElementChild;
+      if (last && last.classList.contains("figbar")) return;
+      fig.querySelectorAll(":scope > .figbar").forEach((b) => b.remove());
+      const bar = document.createElement("div");
+      bar.className = "figbar";
+      bar.innerHTML = `<button type="button" class="figdl" aria-label="Download this chart as a PNG image, with its title, notes and source">Download PNG</button>`;
+      bar.firstChild.addEventListener("click", (e) => figExport(fig, e.currentTarget));
+      fig.appendChild(bar);
+    });
+    let q = null;
+    new MutationObserver(() => { if (!q) q = setTimeout(() => { q = null; add(); }, 80); }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+    add();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { tooltips(); keyboard(); viewSwitch(); zoomSwitch(); wayfinding(); figButtons(); });
 
   return {
     $, esc, fmt, int, hm, lc, caption, SOURCE, csv, fail, base, trends, PERIODS, YEARS, MODES, valText,

@@ -24,24 +24,24 @@ title: "Kinds of days"
     <div class="ctl" style="justify-content:space-between"><h2 id="ptitle"></h2><button class="btn" id="share" type="button">Copy link to this view</button></div>
     <p id="pdesc"></p>
     <div class="grid2">
-      <div><h3>Hours per day, against the average day</h3><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>
-      <div><h3>How the day unfolds</h3><div class="ctl"><div class="seg" id="psmooth" role="group" aria-label="Smoothing"></div></div><div id="ptempo"></div><div class="key" id="tkey"></div><p class="cap" id="ptcap"></p></div>
+      <div data-fig data-fig-context="#ptitle"><h3>Hours per day, against the average day</h3><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h3>How the day unfolds</h3><div class="ctl"><div class="seg" id="psmooth" role="group" aria-label="Smoothing"></div></div><div id="ptempo"></div><div class="key" id="tkey"></div><p class="cap" id="ptcap"></p></div>
     </div>
     <div class="grid2">
-      <div><h3>Who has these days</h3><div id="pwho"></div></div>
-      <div><h3>Share of all days, 2003-2025</h3><div id="ptrend"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h3>Who has these days</h3><div id="pwho"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h3>Share of all days, 2003-2025</h3><div id="ptrend"></div></div>
     </div>
     <h3>Sleep: when these days start and end</h3>
-    <div id="psleep"></div>
+    <div id="psleep" data-fig="Sleep: when these days start and end" data-fig-context="#ptitle"></div>
     <div class="grid2">
-      <div><h4>Wake-up and bedtimes through the day</h4><div class="key"><span><i style="background:var(--gold)"></i>Waking up</span><span><i style="background:var(--navy)"></i>Going to sleep</span><span>Dashed: all days</span></div><div id="psleepd"></div></div>
-      <div><h4>The waking day, all nine kinds of days</h4><div class="key"><span><i style="background:#fff;border:2px solid var(--gold);border-radius:50%"></i>Average wake-up</span><span><i style="background:#fff;border:2px solid var(--navy);border-radius:50%"></i>Average bedtime</span><span>Click a row to switch</span></div><div id="pwindow"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h4>Wake-up and bedtimes through the day</h4><div class="key"><span><i style="background:var(--gold)"></i>Waking up</span><span><i style="background:var(--navy)"></i>Going to sleep</span><span>Dashed: all days</span></div><div id="psleepd"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h4>The waking day, all nine kinds of days</h4><div class="key"><span><i style="background:#fff;border:2px solid var(--gold);border-radius:50%"></i>Average wake-up</span><span><i style="background:#fff;border:2px solid var(--navy);border-radius:50%"></i>Average bedtime</span><span>Click a row to switch</span></div><div id="pwindow"></div></div>
     </div>
     <p class="cap" id="pslcap"></p>
   </div>
 
   <h2>All nine over time</h2>
-  <div class="panel">
+  <div class="panel" data-fig="All nine kinds of days over time">
     <p class="plain cap">The mix of days barely moved for 17 years, then 2020 shifted it: fewer out-and-about work days, more work-focused days with little travel (consistent with working from home) and more days spent at home.</p>
     <div class="key" id="ykey"></div>
     <div id="years"></div>
@@ -49,14 +49,14 @@ title: "Kinds of days"
   </div>
 
   <h2>Explore the profiles by time use</h2>
-  <div class="panel">
+  <div class="panel" data-fig="The nine kinds of days by time use">
     <div class="ctl"><div class="seg" id="tmode" role="group" aria-label="Measure"></div></div>
     <div class="scroll" id="theat"></div>
     <p class="cap">Darker cells: more time (or more often) than in the other profiles, colored within each column. Hover (or tap) for exact values.</p>
   </div>
 
   <h2>Explore the profiles by people and places</h2>
-  <div class="panel">
+  <div class="panel" data-fig="The nine kinds of days by people and places">
     <div class="ctl">
       <label for="gdim">Characteristic<select id="gdim"></select></label>
       <div class="seg" id="gmode" role="group" aria-label="View"></div>
@@ -67,7 +67,7 @@ title: "Kinds of days"
     <p class="cap" id="gcap"></p>
   </div>
   <div class="grid2">
-    <div class="panel">
+    <div class="panel" data-fig="Kinds of days by state">
       <div class="ctl"><label for="sprof">States: share of days that are<select id="sprof"></select></label><div class="seg" id="sadj" role="group" aria-label="Adjustment"></div></div>
       <div id="smap"></div>
       <p class="cap" id="scap"></p>

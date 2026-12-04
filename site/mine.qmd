@@ -24,7 +24,7 @@ title: "My day"
     <div class="ctl"><div class="seg" id="which" role="group" aria-label="Which day"></div><span class="cap" id="filled"></span></div>
     <div class="brushes" id="brushes" role="group" aria-label="Categories"></div>
     <div class="grid2 mdgrid">
-      <div class="painter" id="painter" aria-label="Half-hour blocks of your day"></div>
+      <div class="painter" id="painter" data-fig="Your diary day" data-fig-show="#which" aria-label="Half-hour blocks of your day"></div>
       <div>
         <h3>Quick fill</h3>
         <div class="ctl" id="quick"></div>
@@ -34,7 +34,7 @@ title: "My day"
         </div>
         <div class="ctl" style="margin-top:8px"><button class="btn" id="copy" type="button">Copy weekday to Saturday</button><button class="btn" id="clear" type="button">Clear this day</button><button class="btn" id="dl" type="button">Download my diary (CSV)</button></div>
         <h3>Your hours</h3>
-        <div id="hours"></div>
+        <div id="hours" data-fig="Your hours" data-fig-show="#which"></div>
       </div>
     </div>
   </div>

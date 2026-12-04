@@ -17,7 +17,7 @@ title: "Activities and feelings"
     <label for="sort">Order<select id="sort"><option value="mean">Most minutes first</option><option value="pt">Most common first</option><option value="code">Code order</option></select></label>
     <label for="q">Search<input id="q" type="text" placeholder="e.g. laundry, video games, church" size="28"></label>
   </div>
-  <div class="panel">
+  <div class="panel" data-fig>
     <div id="crumbs" class="share"></div>
     <h2 id="ltitle"></h2>
     <div id="lex"></div>
@@ -36,8 +36,8 @@ title: "Activities and feelings"
     <label for="flev">Activities<select id="flev"><option value="1">Broad categories</option><option value="2">Subcategories</option></select></label>
   </div>
   <div class="grid2">
-    <div class="panel"><h3 id="ftitle"></h3><div id="feelrank" style="max-height:620px;overflow-y:auto"></div></div>
-    <div class="panel"><h3>Happiness against stress, each dot an activity</h3><div id="scatter"></div><p class="cap">Up and to the left: happy and calm. Down and to the right: stressful and less happy. Dot size reflects how many episodes were rated.</p></div>
+    <div class="panel" data-fig><h3 id="ftitle"></h3><div id="feelrank" style="max-height:620px;overflow-y:auto"></div></div>
+    <div class="panel" data-fig><h3>Happiness against stress, each dot an activity</h3><div id="scatter"></div><p class="cap">Up and to the left: happy and calm. Down and to the right: stressful and less happy. Dot size reflects how many episodes were rated.</p></div>
   </div>
   <p class="cap" id="fcap"></p>
 </div>

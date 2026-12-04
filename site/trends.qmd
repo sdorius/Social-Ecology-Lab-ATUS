@@ -19,7 +19,7 @@ title: "Trends over time"
     <button class="btn zoombtn" data-zoom type="button" aria-pressed="false" title="Zoom chart axes in to the range of the data">Differences that make a difference</button><button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
   <div class="checks" id="groups" aria-label="Groups to show"></div>
-  <div class="panel">
+  <div class="panel" data-fig>
     <h2 id="title"></h2>
     <div class="withkey"><div class="chart" id="chart"></div><div class="key vkey" id="key"></div></div>
     <p class="cap" id="cap"></p>

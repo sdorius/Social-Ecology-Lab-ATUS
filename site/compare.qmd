@@ -24,8 +24,8 @@ title: "Compare your day"
       <div class="cap" id="cmpn"></div>
       <div class="say" id="typical"></div>
       <div class="grid2">
-        <div><h3>Hours per day: you and them</h3><div class="key"><span><i style="background:var(--navy)"></i>You (bar color = category)</span><span><i style="background:var(--gold)"></i>Them (gold tick)</span></div><div id="cbars"></div></div>
-        <div><h3>When: your day above, theirs below</h3><div id="mystrip"></div><div id="ctempo"></div><div class="key" id="ckey"></div></div>
+        <div data-fig><h3>Hours per day: you and them</h3><div class="key"><span><i style="background:var(--navy)"></i>You (bar color = category)</span><span><i style="background:var(--gold)"></i>Them (gold tick)</span></div><div id="cbars"></div></div>
+        <div data-fig><h3>When: your day above, theirs below</h3><div id="mystrip"></div><div id="ctempo"></div><div class="key" id="ckey"></div></div>
       </div>
       <div id="odd"></div>
       <div class="ctl" id="golinks"></div>

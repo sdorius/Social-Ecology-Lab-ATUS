@@ -18,10 +18,10 @@ title: "States"
     <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
   <div class="grid2">
-    <div class="panel"><h2 id="mtitle"></h2><div id="map"></div><p class="cap" id="mcap"></p></div>
-    <div class="panel"><h2>Ranked, with 95% intervals</h2><div id="rank" style="max-height:640px;overflow-y:auto"></div></div>
+    <div class="panel" data-fig><h2 id="mtitle"></h2><div id="map"></div><p class="cap" id="mcap"></p></div>
+    <div class="panel" data-fig><h2>Ranked, with 95% intervals</h2><div id="rank" style="max-height:640px;overflow-y:auto"></div></div>
   </div>
-  <div class="panel">
+  <div class="panel" data-fig>
     <div class="ctl"><label for="state">State profile<select id="state"></select></label></div>
     <h2 id="ptitle"></h2>
     <div class="scroll" id="profile"></div>
