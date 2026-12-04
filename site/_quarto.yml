@@ -7,7 +7,7 @@ website:
   title: "ATUS Explorer"
   description: "How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University."
   favicon: assets/brand/favicon.svg
-  site-url: https://sdorius.github.io/Social-Ecology-Lab-ATUS-EDA-Dashboard/
+  site-url: https://sdorius.github.io/Social-Ecology-Lab-ATUS/
   open-graph:
     image: assets/brand/share.png
     image-width: 1200
