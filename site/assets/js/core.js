@@ -234,7 +234,7 @@ window.SEL = (() => {
       s += `<text class="m" x="${x(b)}" y="${T + 11}" font-size="10" text-anchor="middle">2020</text>`;
     }
     for (let v = rg.lo; v <= rg.hi + 1e-9; v += rg.st) {
-      s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="m" x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end">${fmt(v, rg.st < 1 ? 1 : 0)}</text>`;
+      s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="m" x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end">${fmt(v, rg.st < 0.1 - 1e-9 ? 2 : rg.st < 1 ? 1 : 0)}</text>`;
     }
     const xf = opts.xfmt || ((v) => v);
     (opts.xticks || xs.filter((v) => !(xs.length > 12 && v % 2 === 0 && v !== xs[xs.length - 1]))).forEach((v) => {
@@ -288,7 +288,7 @@ window.SEL = (() => {
     const x = (v) => lab + (W - lab - right) * (v - rg.lo) / (rg.hi - rg.lo);
     let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(opts.title || "Ranked chart")}">`;
     if (zoom && rg.lo > 0) { s = s.replace(`height="${H}"`, `height="${H + 20}"`); s += zoomNote(lab, H + 2); }
-    for (let v = rg.lo; v <= rg.hi + 1e-9; v += rg.st) s += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H - 20}"/><text class="m" x="${x(v)}" y="${H - 6}" font-size="10.5" text-anchor="middle">${fmt(v, rg.st < 1 ? 1 : 0)}</text>`;
+    for (let v = rg.lo; v <= rg.hi + 1e-9; v += rg.st) s += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H - 20}"/><text class="m" x="${x(v)}" y="${H - 6}" font-size="10.5" text-anchor="middle">${fmt(v, rg.st < 0.1 - 1e-9 ? 2 : rg.st < 1 ? 1 : 0)}</text>`;
     if (opts.ref != null) s += `<line class="ref" x1="${x(opts.ref)}" x2="${x(opts.ref)}" y1="${top}" y2="${H - 20}"/>`;
     rows.forEach((r, i) => {
       const yy = top + rh * i + rh / 2;
@@ -314,7 +314,7 @@ window.SEL = (() => {
     const rg = zoom ? zoomRange(Math.min(...zv), Math.max(...zv)) : niceRange(0, mx);
     const x = (v) => lab + (W - lab - right) * (v - (zoom ? rg.lo : 0)) / (rg.hi - (zoom ? rg.lo : 0));
     let s = `<svg width="${W}" height="${H + (zoom ? 20 : 0)}" role="img" aria-label="${esc(opts.title || "Bar chart")}">`;
-    for (let v = zoom ? rg.lo : 0; v <= rg.hi + 1e-9; v += rg.st) s += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H - 18}"/><text class="m" x="${x(v)}" y="${H - 5}" font-size="10.5" text-anchor="middle">${fmt(v, rg.st < 1 ? 1 : 0)}</text>`;
+    for (let v = zoom ? rg.lo : 0; v <= rg.hi + 1e-9; v += rg.st) s += `<line class="ax" x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H - 18}"/><text class="m" x="${x(v)}" y="${H - 5}" font-size="10.5" text-anchor="middle">${fmt(v, rg.st < 0.1 - 1e-9 ? 2 : rg.st < 1 ? 1 : 0)}</text>`;
     if (zoom && rg.lo > 0) s += zoomNote(lab, H + 2);
     rows.forEach((r, i) => {
       const yy = top + rh * i;
@@ -463,7 +463,7 @@ window.SEL = (() => {
   const PAGES = [
     ["index.html", "Overview"], ["mine.html", "My day"], ["trends.html", "Trends over time"], ["groups.html", "Compare groups"],
     ["persona.html", "Persona builder"], ["rhythm.html", "Daily rhythm"], ["places.html", "States"], ["activities.html", "Activities and feelings"],
-    ["days.html", "The nine kinds of days"], ["compare.html", "Compare your day"], ["learn.html", "Curriculum"], ["cases.html", "Use cases"], ["about.html", "About the data"],
+    ["days.html", "The nine kinds of days"], ["compare.html", "Compare your day"], ["wellbeing.html", "Well-being"], ["learn.html", "Curriculum"], ["cases.html", "Use cases"], ["about.html", "About the data"],
   ];
   function wayfinding() {
     const here = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();

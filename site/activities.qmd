@@ -27,7 +27,7 @@ title: "Activities and feelings"
 
   <h2>How did people feel?</h2>
   <div class="intro">
-    <p class="plain">In 2010, 2012, 2013 and 2021, the ATUS Well-Being Module asked people how they felt during three randomly chosen activities of their diary day: how happy, sad, tired, stressed and in pain (0 = not at all, 6 = very), and how meaningful the activity was. Sleep, grooming and personal activities were not rated.</p>
+    <p class="plain">In 2010, 2012, 2013 and 2021, the ATUS Well-Being Module asked people how they felt during three randomly chosen activities of their diary day: how happy, sad, tired, stressed and in pain (0 = not at all, 6 = very), and how meaningful the activity was. Sleep, grooming and personal activities were not rated. For every measure of well-being by activity, company, place, group, kind of day and state, see the <a href="wellbeing.html">Well-being</a> page.</p>
     <p class="tech">Episode-level means weighted with the WB activity weight (WUFNACTWTC for 2010–13; WUFNACTWT for 2021); 95% intervals from the 160 WB replicate weights. Activities with fewer than 50 rated episodes are dropped.</p>
   </div>
   <div class="ctl">

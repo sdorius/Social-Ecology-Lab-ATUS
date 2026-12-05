@@ -1,0 +1,124 @@
+---
+title: "Well-being"
+---
+
+```{=html}
+<div class="sel" id="wellbeing">
+  <div class="intro">
+    <span class="eyebrow">Explore · Subjective well-being · 2010, 2012, 2013, 2021</span>
+    <h1>How do people feel about their days, and their lives?</h1>
+    <p class="plain">In four years, the survey went one step further: after the diary, people rated how they felt during three activities from their day (happy, sad, stressed, tired, in pain, and how meaningful it was), and some years also rated their life as a whole. Pick a measure below and every chart on this page switches to it, so you can see how that feeling varies by activity, by who people are, by the kind of day they had and by where they live.</p>
+    <p class="tech">ATUS Well-Being Module, 2010, 2012, 2013 and March-December 2021: 41,467 respondents and 122,500 rated activities (sleep, grooming and private activities were not rated). Feelings during activities use the time weight (WUFNACTWTC 2010-13, WUFNACTWT 2021, times WRTELIG) for activities, company, place and hour, and the person-day weight for groups, kinds of days and states. Life-level items use WUFINLWGT. The Cantril ladder was asked from 2012. Standard errors from the 160 SDR replicate weights.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Start here:</span>Choose a <b>measure of well-being</b>. Every chart below follows it: feelings during activities (such as happiness or stress) or judgments about life overall (such as the 0-10 life ladder). Some views only exist for one kind; the page tells you when.</span></p>
+
+  <div class="wbbar" id="wbbar">
+    <label for="wbm">Measure of well-being<select id="wbm"></select></label>
+    <button class="btn" id="share" type="button">Copy link to this view</button>
+  </div>
+  <div class="panel soft" id="mdesc"></div>
+
+  <div class="grid2 eqh">
+    <div class="panel">
+      <h2>At a glance</h2>
+      <div class="stiles" id="glance"></div>
+    </div>
+    <div class="panel">
+      <h2>What stands out</h2>
+      <ul class="wbins" id="insights"></ul>
+    </div>
+  </div>
+
+  <h2>By activity</h2>
+  <div class="panel" data-fig>
+    <h3 id="atitle"></h3>
+    <div class="ctl"><div class="seg" id="aper" role="group" aria-label="Years"></div></div>
+    <p class="hint"><span><span class="lead">Try it:</span>Each dot is the average rating during a minute of that activity, with its 95% interval. Switch <b>Years</b> to compare 2010-13 with 2021 and see which activities changed; the gold line marks the average across all rated time, so activities to its right feel better (or worse, for negative feelings) than a typical minute.</span></p>
+    <div id="acts"></div>
+    <p class="cap" id="acap"></p>
+  </div>
+
+  <h2>Who you're with, where and when</h2>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3 id="ctitle">Company</h3>
+      <div id="comp"></div>
+      <p class="cap" id="ccap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3 id="ltitle">Place</h3>
+      <div id="place"></div>
+      <p class="cap" id="lcap"></p>
+    </div>
+  </div>
+  <div class="panel" data-fig>
+    <h3 id="htitle">Time of day</h3>
+    <p class="hint"><span><span class="lead">Try it:</span>The two lines compare weekdays with weekends at each clock hour. Look for when the gap opens: for stress it is the working day, for tiredness the late evening.</span></p>
+    <div class="key" id="hkey"></div>
+    <div id="hour"></div>
+    <p class="cap" id="hcap"></p>
+  </div>
+
+  <h2>Build a profile</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Profile A</h3>
+      <div class="ctl wbprof" id="pa"></div>
+    </div>
+    <div class="panel">
+      <h3>Profile B</h3>
+      <div class="ctl wbprof" id="pb"></div>
+    </div>
+  </div>
+  <div class="panel" data-fig="Build a profile" data-fig-add="#pdesc">
+    <p class="hint"><span><span class="lead">Try it:</span>Describe two kinds of people with the menus above (leave a menu on <b>Any</b> to include everyone). The chart compares their average on the chosen measure with everyone's. Change one menu at a time to see which trait moves the number, and check the intervals: wide bars mean few people fit the description.</span></p>
+    <div id="prof"></div>
+    <p class="cap" id="pdesc"></p>
+    <div class="say" id="psay"></div>
+  </div>
+
+  <h2>Across groups and over time</h2>
+  <div class="panel" data-fig>
+    <h3 id="gtitle"></h3>
+    <div class="ctl">
+      <label for="gdim">Group by<select id="gdim"></select></label>
+      <div class="seg" id="gper" role="group" aria-label="Years"></div>
+    </div>
+    <p class="hint"><span><span class="lead">Try it:</span>Pick a way to group people, then switch <b>Years</b>. <b>Change</b> shows 2021 minus 2010-13 for each group with its interval, so you can see whether the pandemic-era year moved some groups more than others.</span></p>
+    <div id="groups"></div>
+    <p class="cap" id="gcap"></p>
+  </div>
+
+  <h2>The nine kinds of days</h2>
+  <div class="panel" data-fig>
+    <h3 id="ktitle"></h3>
+    <p class="hint"><span><span class="lead">Try it:</span>Each diary belongs to one of the <a href="days.html">nine kinds of days</a> (weighted by how well it fits). Compare the kinds: do work days feel more meaningful but more stressful than days at home? Switch the measure at the top to see the trade-off.</span></p>
+    <div id="kinds"></div>
+    <p class="cap" id="kcap"></p>
+  </div>
+
+  <h2>Where people live</h2>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3 id="mtitle"></h3>
+      <div class="ctl"><div class="seg" id="adj" role="group" aria-label="Adjustment"></div></div>
+      <p class="hint"><span><span class="lead">Try it:</span>Compare <b>As observed</b> with <b>Adjusted</b>. Adjusted gives every state the same mix of age, sex, race, education, income, work and family, so what remains is closer to the state itself than to who lives there. Most state differences are small and within their intervals; read the ranking with that in mind.</span></p>
+      <div id="map"></div>
+      <p class="cap" id="mcap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3>States ranked, with 95% intervals</h3>
+      <div id="rank" style="max-height:640px;overflow-y:auto"></div>
+    </div>
+  </div>
+  <div class="panel" data-fig>
+    <h3 id="rtitle">Regions and divisions</h3>
+    <div id="regions"></div>
+  </div>
+
+  <p class="cap" id="cap"></p>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/wellbeing.js"></script>
+```

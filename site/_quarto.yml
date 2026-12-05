@@ -43,6 +43,8 @@ website:
             href: days.qmd
           - text: "Compare your day"
             href: compare.qmd
+      - text: Well-being
+        href: wellbeing.qmd
       - text: Learn
         menu:
           - text: "Curriculum"

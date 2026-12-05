@@ -23,6 +23,8 @@ Plain/Technical switch comes from the NSDUH dashboard.
    (age band × sex × race and Hispanic origin × school enrollment × type of day) for the Daily rhythm
    profile builder (`rcell.csv`, `rcell_slots.csv`, about 2.5 MB). The browser adds cells weighted by `sw`.
    And `15d_dashboard_about.do` (seconds; needs 05): the BLS Table 1 comparison for the About page (`validation.csv`).
+   And `15e_dashboard_wellbeing.do` (about 3 minutes; needs 16 and the 12 fit): the Well-being page files
+   (`wb_est.csv`, `wb_chg.csv`, `wb_kind.csv`, `wb_cells.csv`).
 3. Render:
 
 ```powershell
@@ -54,6 +56,7 @@ serves `_site/`, not the source files.
 | Activities and feelings | `activities.qmd`, `activities.js` | Lexicon drill-down (tier 1-3) and Well-Being Module ratings |
 | Kinds of Days | `days.qmd`, `days.js` | The K=9 latent profiles in plain language: by time use, by people and places (raw and adjusted), states, a "which day was yours?" quiz |
 | Compare your day (Kinds of Days menu) | `compare.qmd`, `compare.js`, `myday-common.js` | The My day diary beside "people like you" or any group: hours, timing (strip over tempogram), typicality, least typical stretches. Sends students to My day if no diary is saved |
+| Well-being | `wellbeing.qmd`, `wellbeing.js` | One page-wide measure (7 feelings during activities, 5 life-level items) drives: glance tiles and computed insights; activity, company, place, hour; a two-profile builder; groups by period and change; the nine kinds of days; state map (as observed or adjusted), ranking, regions |
 | Curriculum | `learn.qmd`, `learn.js` | Seven modules for college students, with videos, readings and self-checks computed from the data |
 | Use cases | `cases.qmd`, `cases.js` | 14 guided investigations (beginner, intermediate, advanced) with deep links and computed answers; worksheet |
 | About | `about.qmd`, `about.js` | Sources, methods, validation, measure definitions, codebook browser |
@@ -73,6 +76,9 @@ Every view stores its settings in the address, so "Copy link to this view" repro
 | `lpa_*.csv` | Profile descriptions, trends, group mixes (raw and adjusted), states, model parameters for the quiz |
 | `codebook_*.csv`, `response.csv` | Codebook for background variables; response rates by sample year |
 | `validation.csv` | Our estimate beside each BLS published Table 1 value (from 05; rows with weight `tufnwgtp` are a sensitivity check and are not plotted) |
+| `wb_est.csv`, `wb_chg.csv` | Well-Being Module estimates with SDR SEs (from 16 via 15e): `src` pd = person-day feelings, rs = respondent items, tb = time-based feelings; groups, periods (`pg_*` = period × group, level = period·100 + group), states, regions, activities (`ap` = activity·10 + period), company, place, hour (`hw` = clock hour·10 + weekend). Change = 2021 minus 2010-13 |
+| `wb_kind.csv` | Each well-being measure by kind of day (posterior-weighted, SDR SEs, effective n). Feelings use the activity file with the person-day weight |
+| `wb_cells.csv` | Profile-builder cells (sex × age × race × employment × children × income band): v, vy, vy2, vv, n per measure (weights in millions). Feelings: v = sum of a person's activity weights, so cells add up to the national value |
 
 ## Rules
 
@@ -80,6 +86,7 @@ Every view stores its settings in the address, so "Copy link to this view" repro
 - Weights: TUFNWGTP, TU20FWGT in 2020. SEs from the 160 SDR replicates; 2020 replicates from the pandemic file.
 - Persona cells under 30 diaries are dropped; 30-99 are flagged. Persona SEs are approximate (SRS ÷ Kish n_eff × median design effect).
 - Daily rhythm and Compare cells (`rcell*.csv`, from 15c): no cell under 10 diaries. Small cells are pooled across race (r = 0), then school (u = 0); 70 diaries still in cells under 10 are dropped from these files only (262 pooled across race, 78 of them across school too). Built profiles under 30 diaries are hidden, 30-99 flagged.
+- Well-being cells (`wb_cells.csv`, from 15e): no cell under 10 people; pooled across race (r = 0), then income (i = 0), then children (k = 0); 89 people still in small cells are dropped from this file only. Built profiles under 30 people are hidden. SEs approximate (SRS × national design effect).
 - States show pooled periods only. 2020 is shaded on every trend chart.
 - Numbers in the Learn and Use-case answers are computed from the CSVs at page load, so they update after a rebuild. The prose around them (and the Kinds of Days descriptions in `core.js` `PROFILES`) is hand-written for K=9: edit it if the profile model is refit.
 - Footer and captions follow lab conventions: "NOTES: … SOURCE: …".
