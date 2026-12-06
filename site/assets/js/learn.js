@@ -2,10 +2,20 @@
 (async () => {
   "use strict";
   const S = window.SEL;
-  let B, T, RESP, LX, PR;
-  try { [B, T, RESP, LX, PR] = await Promise.all([S.base(), S.trends(), S.csv("response"), S.csv("lexicon"), S.csv("lpa_profiles")]); } catch (e) { S.fail(e); return; }
+  let B, T, RESP, LX, PR, WB;
+  try { [B, T, RESP, LX, PR, WB] = await Promise.all([S.base(), S.trends(), S.csv("response"), S.csv("lexicon"), S.csv("lpa_profiles"), S.csv("wb_est")]); } catch (e) { S.fail(e); return; }
   const c = (k, t, did = 1, g = 1) => ((((T[k] || {})[did] || {})[g]) || {})[t];
   const lx = (lev, code) => LX.find((r) => r.lev === lev && r.code === code && r.per === 0 && r.sex === 0);
+  /* well-being estimates (wb_est.csv from 15e) */
+  const WI = {};
+  WB.forEach((r) => { WI[`${r.src}|${r.gvar}|${r.level}|${r.outcome}`] = r; });
+  const w = (s, g, l, o) => WI[`${s}|${g}|${l}|${o}`];
+  const wlab = (s, g, l) => String((WB.find((r) => r.src === s && r.gvar === g && r.level === l) || {}).levlab || "").replace(/ \(formerly North Central\)/, "");
+  const wdiff = (a, b) => a && b && Math.abs(a.est - b.est) > 1.96 * Math.sqrt(a.se ** 2 + b.se ** 2);
+  const wci = (r, d = 2) => `${S.fmt(r.est, d)} (95% CI ${S.fmt(r.est - 1.96 * r.se, d)} to ${S.fmt(r.est + 1.96 * r.se, d)})`;
+  const people = (g, l) => (w("rs", g, l, "rested") || {}).n;
+  const stRank = (src, o, minN) => Object.keys(S.STATES).map((f) => ({ f: Number(f), r: w(src, "state", Number(f), o), n: people("state", Number(f)) })).filter((x) => x.r && x.n >= (minN || 0)).sort((a, b) => b.r.est - a.r.est);
+  const sname = (x) => S.STATES[x.f].name;
 
   /* each check: questions with a reveal; answers from the data */
   const Q = {
@@ -43,12 +53,65 @@
       { q: "Turn this into a measurable question: 'Are students stressed?'", a: "For example: 'Among activities rated in the Well-Being Module, how stressful is education compared with other activities, and did it change between 2010-13 and 2021?' (Activities and feelings page)." },
       { q: "Write a finding sentence about sleep using the Trends page.", a: `For example: "Americans aged 15+ slept ${S.hm(c("sleep", 2025).mean)} on an average day in 2025, compared with ${S.hm(c("sleep", 2003).mean)} in 2003 (95% intervals do not overlap; BLS ATUS via the Social Ecology Lab ATUS Explorer)."` },
     ],
+    q8: [
+      { q: "On an average rated activity, how happy were Americans (0-6), and what share of rated activities were unpleasant (the U-index)?", a: `Happiness averaged ${wci(w("pd", "all", 1, "happy"))}. The strongest bad feeling outweighed happiness in ${S.fmt(w("pd", "all", 1, "uidx").est, 1)}% of rated activities: roughly one moment in six. <a href="wellbeing.html?m=uidx">See the U-index</a>.` },
+      { q: "Which would you expect to change more from hour to hour: how happy someone feels, or where they put themselves on the 0-10 life ladder? Why does that matter?", a: "Momentary feelings change from hour to hour with what you are doing; the ladder is a judgment about your life that changes slowly. They answer different questions, and as module 11 shows, they can relate to income and education in different ways." },
+      { q: "Why compare groups and activities rather than individual people's ratings?", a: "People use rating scales differently: some always answer at the ends. Averages over many people and many activities cancel out much of that answer style; one person's 6 might be another's 4." },
+    ],
+    q9: [
+      { q: "Among states with at least 1,000 rated activities, which is the most stressed after adjustment, and which the least?", a: (() => { const r = Object.keys(S.STATES).map((f) => ({ f: Number(f), r: w("pd", "state", Number(f), "stress_adj") })).filter((x) => x.r && x.r.n >= 1000).sort((a, b) => b.r.est - a.r.est); const t = r[0], b = r[r.length - 1]; return `Most stressed: ${sname(t)}, ${wci(t.r)}. Least: ${sname(b)}, ${wci(b.r)}. The national average is ${S.fmt(w("pd", "all", 1, "stress").est, 2)}. <a href="wellbeing.html?m=stress&adj=1">Check the map</a>.`; })() },
+      { q: "Which state tops the life-ladder ranking, and how many people is that based on? Which state tops it among states with at least 500 respondents?", a: (() => { const all = stRank("rs", "cantril"), big = stRank("rs", "cantril", 500); const a = all[0], b = big[0]; return `${sname(a)} tops the ranking at ${wci(a.r)}, but on only ${S.int(a.r.n)} people, so its interval is wide. Among larger states, ${sname(b)} leads at ${wci(b.r)} (${S.int(b.r.n)} people). The extremes of a ranking are often the smallest samples. <a href="wellbeing.html?m=cantril">See the ranking</a>.`; })() },
+      { q: "Is Minnesota's life-ladder score really higher than the nation's? What about Iowa's?", a: (() => { const u = w("rs", "all", 1, "cantril"), mn = w("rs", "state", 27, "cantril"), ia = w("rs", "state", 19, "cantril"); return `Minnesota: ${wci(mn)} against the U.S. ${S.fmt(u.est, 2)}, ${wdiff(mn, u) ? "a difference larger than its margin of error" : "within the margin of error"}. Iowa: ${wci(ia)}, ${wdiff(ia, u) ? "different beyond the margin of error" : "within the margin of error, although lower"}; Iowa rests on only ${S.int(ia.n)} people who answered the ladder.`; })() },
+    ],
+    q10: [
+      { q: "Work is stressful. If you swap an hour of work for TV, what happens to stress, happiness and meaning? Is there a better swap?", a: (() => { const a = (k, o) => w("tb", "acat", k, o).est; const opts = [13, 19, 20, 17, 12].map((k) => ({ k, l: wlab("tb", "acat", k), m: a(k, "meaning"), h: a(k, "happy"), s: a(k, "stress") })).sort((p, q) => q.m + q.h - p.m - p.h); return `Work: stress ${S.fmt(a(1, "stress"), 2)}, happy ${S.fmt(a(1, "happy"), 2)}, meaning ${S.fmt(a(1, "meaning"), 2)}. TV: stress ${S.fmt(a(14, "stress"), 2)}, happy ${S.fmt(a(14, "happy"), 2)}, meaning ${S.fmt(a(14, "meaning"), 2)}: much less stress, a little more happiness, but less meaning. ${opts[0].l} (stress ${S.fmt(opts[0].s, 2)}, happy ${S.fmt(opts[0].h, 2)}, meaning ${S.fmt(opts[0].m, 2)}) and ${opts[1].l.toLowerCase()} (stress ${S.fmt(opts[1].s, 2)}, happy ${S.fmt(opts[1].h, 2)}, meaning ${S.fmt(opts[1].m, 2)}) lower stress as much and raise both happiness and meaning.`; })() },
+      { q: "Which place has the highest average happiness, and which the lowest? Where does the commute fall?", a: (() => { const r = [...Array(13).keys()].map((i) => ({ l: wlab("tb", "loc", i + 1), r: w("tb", "loc", i + 1, "happy") })).filter((x) => x.r && x.r.n >= 300).sort((a, b) => b.r.est - a.r.est); const cm = w("tb", "acat", 2, "happy"), cmm = w("tb", "acat", 2, "meaning"); return `Highest: ${r[0].l.toLowerCase()} (${S.fmt(r[0].r.est, 2)}); lowest: ${r[r.length - 1].l.toLowerCase()} (${S.fmt(r[r.length - 1].r.est, 2)}). Commuting as an activity rates ${S.fmt(cm.est, 2)} for happiness and ${S.fmt(cmm.est, 2)} for meaning, among the lowest of all activities. <a href="wellbeing.html?m=happy">See places</a>.`; })() },
+      { q: "Who are people happiest with, and with whom are they least happy?", a: (() => { const L = { c_alone: "alone", c_spouse: "with a spouse or partner", c_kid: "with their own children", c_family: "with other family", c_friend: "with friends", c_cowork: "with coworkers, clients or customers", c_other: "with other people" }; const r = Object.keys(L).map((g) => ({ g, r: w("tb", g, 1, "happy") })).sort((a, b) => b.r.est - a.r.est); return `Happiest ${L[r[0].g]} (${S.fmt(r[0].r.est, 2)}); least happy ${L[r[r.length - 1].g]} (${S.fmt(r[r.length - 1].r.est, 2)}) and ${L[r[r.length - 2].g]} (${S.fmt(r[r.length - 2].r.est, 2)}). Activities differ by company, too: time with coworkers is mostly work.`; })() },
+    ],
+    q11: [
+      { q: "How much higher is the life ladder in the top income group than in the bottom? And daily happiness?", a: (() => { const lo = w("rs", "incband", 1, "cantril"), hi = w("rs", "incband", 6, "cantril"), hl = w("pd", "incband", 1, "happy"), hh = w("pd", "incband", 6, "happy"); return `Life ladder: ${S.fmt(lo.est, 2)} (${wlab("rs", "incband", 1)}) against ${S.fmt(hi.est, 2)} (${wlab("rs", "incband", 6)}), a clear gap. Daily happiness: ${S.fmt(hl.est, 2)} against ${S.fmt(hh.est, 2)}: ${wdiff(hl, hh) ? (hh.est < hl.est ? "slightly lower at the top" : "slightly higher at the top") : "no real difference"}. Income goes with judging your life better, not with happier moments. <a href="wellbeing.html?m=cantril&gdim=incband">See it</a>.`; })() },
+      { q: "Do people with graduate degrees report more or less stress than high school graduates? More or less fair or poor health?", a: (() => { const s2 = w("pd", "ed25", 2, "stress"), s5 = w("pd", "ed25", 5, "stress"), h2 = w("rs", "ed25", 2, "fairpoor"), h5 = w("rs", "ed25", 5, "fairpoor"); return `Stress: ${S.fmt(s5.est, 2)} with a graduate degree against ${S.fmt(s2.est, 2)} for high school graduates (${wdiff(s2, s5) ? "a real difference" : "within chance"}). Fair or poor health: ${S.fmt(h5.est, 1)}% against ${S.fmt(h2.est, 1)}%. More education goes with better health and a better life rating but somewhat more daily stress. <a href="wellbeing.html?m=stress&gdim=ed25">See it</a>.`; })() },
+      { q: "Daily happiness is highest for people without a high school diploma. Give one composition explanation.", a: "Age: people without a diploma are, on average, much older (many finished school when diplomas were less common), and older adults report more happiness and less stress. Work also differs: graduate-degree holders are more often employed in long, demanding jobs. Compare the age groups on the same page to see the age gradient." },
+    ],
   };
   Object.entries(Q).forEach(([id, qs]) => {
     const el = S.$(id);
     if (!el) return;
     el.innerHTML = `<b>Check yourself</b>${qs.map((x) => `<details class="ans"><summary>${x.q}</summary><div>${x.a}</div></details>`).join("")}<label class="cap" style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" data-done="${id}"> I finished this module</label>`;
   });
+  /* well-being track tables */
+  const cell = (r, u, d = 2, pct = false) => (r ? `<td class="n"${u && wdiff(r, u) ? ' style="font-weight:700"' : ""} title="95% CI ${S.fmt(r.est - 1.96 * r.se, d)} to ${S.fmt(r.est + 1.96 * r.se, d)}">${S.fmt(r.est, d)}${pct ? "%" : ""}</td>` : '<td class="n">n/a</td>');
+  const MCOL = [["pd", "happy", "Happy", 2], ["pd", "meaning", "Meaningful", 2], ["pd", "stress", "Stressed", 2], ["pd", "uidx", "Unpleasant time", 1, true], ["rs", "cantril", "Life ladder (0-10)", 2], ["rs", "thrive", "Thriving", 1, true]];
+  const head = (first) => `<tr><th>${first}</th>${MCOL.map((m) => `<th class="n">${m[2]}</th>`).join("")}<th class="n">People</th></tr>`;
+  const mrow = (lab, g, l, bold) => `<tr${bold ? ' class="sel"' : ""}><td>${lab}</td>${MCOL.map(([s, o, , d, p]) => cell(w(s, g, l, o), g === "all" ? null : w(s, "all", 1, o), d, p)).join("")}<td class="n">${S.int(people(g, l))}</td></tr>`;
+  if (S.$("wbmid")) {
+    S.$("wbmid").innerHTML = `<div class="scroll"><table class="t">${head("Place")}
+      ${mrow("Iowa", "state", 19)}${mrow("Illinois", "state", 17)}${mrow("Minnesota", "state", 27)}${mrow("Wisconsin", "state", 55)}
+      ${mrow("West North Central (IA, MN, MO, KS, NE, ND, SD)", "div", 4)}${mrow("East North Central (IL, IN, MI, OH, WI)", "div", 3)}${mrow("United States", "all", 1, true)}</table></div>
+      <p class="cap">Feelings 0-6 averaged over rated activities; unpleasant time = % of rated activities; life ladder asked 2012-2021; thriving = ladder 9 or 10. Hover over a value for its 95% interval. Bold: different from the U.S. beyond the margin of error. Adjusted values and all other states: <a href="wellbeing.html?m=cantril&adj=1">Well-being, Where people live</a>.</p>`;
+  }
+  const fcol = [["happy", "Happy"], ["meaning", "Meaningful"], ["stress", "Stressed"]];
+  const frows = (rows, g, ref) => rows.map(([l, lab]) => `<tr><td>${lab || wlab("tb", g, l)}</td>${fcol.map(([o]) => cell(w("tb", g, l, o), ref ? w("tb", ref[0], ref[1], o) : null)).join("")}</tr>`).join("");
+  if (S.$("wbafter")) {
+    S.$("wbafter").innerHTML = `<div class="scroll"><table class="t"><tr><th>Activity</th>${fcol.map((c2) => `<th class="n">${c2[1]}</th>`).join("")}</tr>
+      ${frows([[1, "Working (for comparison)"], [14], [13], [19], [20], [12], [17], [15], [16]], "acat", ["all", 1])}</table></div>
+      <p class="cap">Average rating (0-6) during a minute of each activity, all four years. Bold: different from the average over all rated time beyond the margin of error. Higher is better for happy and meaningful, lower for stressed.</p>`;
+  }
+  if (S.$("wbplace")) {
+    S.$("wbplace").innerHTML = `<div class="scroll"><table class="t"><tr><th>Place</th>${fcol.map((c2) => `<th class="n">${c2[1]}</th>`).join("")}</tr>
+      ${frows([[5], [8], [3], [4], [9], [10], [6], [1], [11], [12], [7], [13], [2]], "loc", ["all", 1])}
+      <tr class="dom"><td colspan="4">For comparison: the commute (an activity)</td></tr>${frows([[2, "Commuting to and from work"]], "acat", ["all", 1])}</table></div>
+      <p class="cap">Average rating during activities at each place (travel grouped by mode). Bold: different from the all-activity average beyond the margin of error.</p>`;
+  }
+  if (S.$("wbses")) {
+    const SC = [["pd", "happy", "Happy", 2], ["pd", "stress", "Stressed", 2], ["rs", "cantril", "Life ladder", 2], ["rs", "suffer", "Struggling", 1, true], ["rs", "fairpoor", "Health fair or poor", 1, true]];
+    const sr = (g, l) => `<tr><td>${wlab("pd", g, l)}</td>${SC.map(([s, o, , d, p]) => cell(w(s, g, l, o), w(s, "all", 1, o), d, p)).join("")}</tr>`;
+    S.$("wbses").innerHTML = `<div class="scroll"><table class="t"><tr><th></th>${SC.map((m) => `<th class="n">${m[2]}</th>`).join("")}</tr>
+      <tr class="dom"><td colspan="6">Family income</td></tr>${[1, 2, 3, 4, 5, 6].map((l) => sr("incband", l)).join("")}
+      <tr class="dom"><td colspan="6">Education (people aged 25 and older)</td></tr>${[1, 2, 3, 4, 5].map((l) => sr("ed25", l)).join("")}
+      <tr class="sel"><td>United States</td>${SC.map(([s, o, , d, p]) => cell(w(s, "all", 1, o), null, d, p)).join("")}</tr></table></div>
+      <p class="cap">Struggling: life ladder 4 or below. Family income in nominal dollars from the CPS. Bold: different from the U.S. beyond the margin of error.</p>`;
+  }
   /* response rates */
   const rr = RESP.filter((r) => r.rr != null);
   S.lineChart(S.$("resp"), [{ name: "Response rate", color: S.NAVY, pts: rr.map((r) => ({ x: r.sampyear, y: r.rr, tip: `${S.fmt(r.rr, 1)}%` })) }], { xs: rr.map((r) => r.sampyear), ylab: "Response rate (%)", h: 220, zero: true, title: "ATUS response rate by sample year" });
@@ -59,7 +122,7 @@
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } };
   function prog() {
     const o = load(), n = Object.keys(Q).filter((k) => o[k]).length;
-    S.$("prog").innerHTML = `<b>Your progress:</b><div class="meter"><i style="width:${100 * n / 7}%;background:var(--navy)"></i></div><span>${n} of 7 modules</span>`;
+    S.$("prog").innerHTML = `<b>Your progress:</b><div class="meter"><i style="width:${100 * n / Object.keys(Q).length}%;background:var(--navy)"></i></div><span>${n} of ${Object.keys(Q).length} modules</span>`;
     document.querySelectorAll("[data-done]").forEach((x) => { x.checked = !!o[x.dataset.done]; });
   }
   document.addEventListener("change", (e) => { const x = e.target.closest("[data-done]"); if (!x) return; const o = load(); o[x.dataset.done] = x.checked; save(o); prog(); });

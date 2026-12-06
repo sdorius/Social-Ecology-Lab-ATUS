@@ -2,9 +2,9 @@
 (async () => {
   "use strict";
   const S = window.SEL;
-  let B, T, RH, FE, GR, AD, PS, YR;
+  let B, T, RH, FE, GR, AD, PS, YR, WB;
   try {
-    [B, T, RH, FE, GR, AD, PS, YR] = await Promise.all([S.base(), S.trends(), S.csv("rhythm"), S.csv("feelings"), S.csv("lpa_groups"), S.csv("lpa_adjusted"), S.csv("persona"), S.csv("lpa_year")]);
+    [B, T, RH, FE, GR, AD, PS, YR, WB] = await Promise.all([S.base(), S.trends(), S.csv("rhythm"), S.csv("feelings"), S.csv("lpa_groups"), S.csv("lpa_adjusted"), S.csv("persona"), S.csv("lpa_year"), S.csv("wb_est")]);
   } catch (e) { S.fail(e); return; }
   const c = (k, t, dim = "all", g = 1) => ((((T[k] || {})[B.D[dim].did] || {})[g]) || {})[t];
   const ci = (r, u = "") => `${S.fmt(r.mean - 1.96 * r.se, 0)}-${S.fmt(r.mean + 1.96 * r.se, 0)}${u}`;
@@ -13,6 +13,11 @@
   const peak = (rows, k, from = 0, to = 95) => rows.filter((r) => r.s >= from && r.s <= to).reduce((m, r) => (r[`sh${k}`] > m.v ? { v: r[`sh${k}`], s: r.s } : m), { v: -1, s: 0 });
   const pers = (per, race, sex, inc, reg, age) => PS.find((r) => r.per === per && r.race === race && r.sex === sex && r.inc === inc && r.reg === reg && r.age === age);
   const nm = (dim, g) => B.D[dim].groups.find((x) => x.g === g).label;
+  const WIX = {};
+  WB.forEach((r) => { WIX[`${r.src}|${r.gvar}|${r.level}|${r.outcome}`] = r; });
+  const wv = (s, g, l, o) => WIX[`${s}|${g}|${l}|${o}`];
+  const wl = (s, g, l) => String((WB.find((r) => r.src === s && r.gvar === g && r.level === l) || {}).levlab || "");
+  const wd = (a, b) => a && b && Math.abs(a.est - b.est) > 1.96 * Math.sqrt(a.se ** 2 + b.se ** 2);
 
   /* ---- facts for answers ---- */
   const sl03 = c("sleep", 2003), sl25 = c("sleep", 2025);
@@ -123,6 +128,42 @@
       q: "Write one finding sentence with a number, its uncertainty, the population and the years, plus the link to your view.",
       a: "Self-assessed. A strong answer: names both personas and the years; gives both values and whether the difference exceeds its margin of error; mentions the diary count; offers at least one alternative explanation (composition, confounding, measurement); and links the exact view.",
       think: "Swap with a classmate: can they reproduce your number from your link?" },
+    { id: "B5", level: "Beginner", feat: "Well-being", title: "Where are Americans most stressed, least happy, most satisfied?",
+      why: "Public health starts with place. Do states differ in how people feel, and how much?",
+      steps: [`Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and scroll to <i>Where people live</i>.`, "Read the map and the ranking. Hover over the top and bottom states to see their intervals and number of ratings.", `Repeat for <a href="wellbeing.html?m=happy">Happy</a> and the <a href="wellbeing.html?m=cantril">Life ladder</a>.`],
+      q: "Name the most and least stressed state, the happiest and least happy, and the state with the highest life ladder. How many of these extremes have intervals that overlap the national value?",
+      a: (() => { const one = (src, o) => { const r = Object.keys(S.STATES).map((f) => ({ f: Number(f), r: wv(src, "state", Number(f), o) })).filter((x) => x.r).sort((p, q) => q.r.est - p.r.est); return [r[0], r[r.length - 1]]; }; const s = one("pd", "stress"), h = one("pd", "happy"), c = one("rs", "cantril"); const u = (src, o) => wv(src, "all", 1, o); const ov = [[s[0], "pd", "stress"], [s[1], "pd", "stress"], [h[0], "pd", "happy"], [h[1], "pd", "happy"], [c[0], "rs", "cantril"]].filter(([x, src, o]) => !wd(x.r, u(src, o))).length; const L = (x, d = 2) => `${S.STATES[x.f].name} (${S.fmt(x.r.est, d)}, n = ${S.int(x.r.n)})`; return `Most stressed: ${L(s[0])}; least: ${L(s[1])}. Happiest: ${L(h[0])}; least happy: ${L(h[1])}. Highest life ladder: ${L(c[0])}. ${ov} of these five ${ov === 1 ? "has an interval that overlaps" : "have intervals that overlap"} the national value. Feelings are counted per rated activity (about three per person), the ladder per person, so small states rest on few people.`; })(),
+      think: "Why are the extremes of a ranking so often small states? What would happen to their rank with twice the sample?" },
+    { id: "I7", level: "Intermediate", feat: "Well-being", title: "Close to home: Iowa, Illinois and Minnesota",
+      why: "Many students come from the Upper Midwest. How does the region feel compared with the rest of the country?",
+      steps: [`Open <a href="learn.html?m=9">Curriculum module 9</a> and read the Upper Midwest table.`, `Then open <a href="wellbeing.html?m=cantril&adj=1">Well-being: Life ladder, adjusted</a> and find the four states in the ranking.`, "Switch between As observed and Adjusted: does a state's position change?"],
+      q: "Which of Iowa, Illinois and Minnesota differ from the nation beyond the margin of error, on which measures?",
+      a: (() => { const ms = [["pd", "happy", "happiness"], ["pd", "meaning", "meaning"], ["pd", "stress", "stress"], ["rs", "cantril", "life ladder"], ["rs", "thrive", "thriving"]]; const st = [[19, "Iowa"], [17, "Illinois"], [27, "Minnesota"]]; return st.map(([f, n]) => { const d = ms.filter(([s, o]) => wd(wv(s, "state", f, o), wv(s, "all", 1, o))).map(([s, o, l]) => `${l} ${wv(s, "state", f, o).est > wv(s, "all", 1, o).est ? "higher" : "lower"} (${S.fmt(wv(s, "state", f, o).est, o === "thrive" ? 1 : 2)} vs ${S.fmt(wv(s, "all", 1, o).est, o === "thrive" ? 1 : 2)})`); return `<b>${n}:</b> ${d.length ? d.join("; ") : "no measure differs beyond the margin of error"}.`; }).join(" ") + " Everything else is within chance of the national value."; })(),
+      think: "Iowa's sample is much smaller than Illinois'. If two states have the same true value, which is more likely to appear at an extreme of the ranking?" },
+    { id: "I8", level: "Intermediate", feat: "Well-being", title: "After work: TV, or something else?",
+      why: "Lower stress is not the same as more happiness. What is the best way to spend an evening?",
+      steps: [`Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and read <i>By activity</i>.`, "Switch the measure to Happy, then Meaningful, and follow Working, Watching TV, Socializing and Sports.", `Try <a href="bestday.html">Build your best day</a> with the Calm and the Joyful starting points.`],
+      q: "Compared with working, how do TV and sports or exercise rate on stress, happiness and meaning?",
+      a: (() => { const a = (k, o) => S.fmt(wv("tb", "acat", k, o).est, 2); return `Working: stress ${a(1, "stress")}, happy ${a(1, "happy")}, meaning ${a(1, "meaning")}. TV: stress ${a(14, "stress")}, happy ${a(14, "happy")}, meaning ${a(14, "meaning")}. Sports and exercise: stress ${a(19, "stress")}, happy ${a(19, "happy")}, meaning ${a(19, "meaning")}. TV removes the stress of work but adds little happiness and loses meaning; exercise (and socializing, ${a(13, "happy")} happy, ${a(13, "meaning")} meaning) removes the stress and adds both.`; })(),
+      think: "People who exercise after work may be healthier or have more free time to begin with. How would you design a study to find out whether exercise itself changes how the evening feels?" },
+    { id: "I9", level: "Intermediate", feat: "Well-being", title: "Places that feel good, places that don't",
+      why: "Hospitals, clinics and workplaces are places too. Where do people feel best and worst?",
+      steps: [`Open <a href="wellbeing.html?m=happy">Well-being: Happy</a> and read the <i>Place</i> chart.`, "Switch to Stressed and Meaningful.", "Compare the workplace and the commute with places of worship, the outdoors and the gym."],
+      q: "Which three places rate highest for happiness, and how do the workplace and public transit compare?",
+      a: (() => { const r = [...Array(13).keys()].map((i) => ({ l: wl("tb", "loc", i + 1), r: wv("tb", "loc", i + 1, "happy"), s: wv("tb", "loc", i + 1, "stress") })).filter((x) => x.r && x.r.n >= 300).sort((p, q) => q.r.est - p.r.est); const wp = wv("tb", "loc", 2, "happy"), bus = wv("tb", "loc", 13, "happy"); return `Highest: ${r.slice(0, 3).map((x) => `${x.l.toLowerCase()} (${S.fmt(x.r.est, 2)})`).join(", ")}. The workplace rates ${S.fmt(wp.est, 2)} for happiness with stress ${S.fmt(wv("tb", "loc", 2, "stress").est, 2)}, and bus, train or other transport ${S.fmt(bus.est, 2)}, both near the bottom.`; })(),
+      think: "People choose where to go, and the activity differs by place (worship, socializing, exercise). Is it the place or what people do there? How could a hospital use this kind of information for its staff or patients?" },
+    { id: "A5", level: "Advanced", feat: "Well-being", title: "Does money buy happiness? Income, school and two kinds of well-being",
+      why: "Many health careers mean long training and higher incomes. What does that tend to go with?",
+      steps: [`Open <a href="wellbeing.html?m=happy&gdim=incband">Well-being: Happy by family income</a> (Across groups and over time).`, "Switch the measure to Stressed, Life ladder, Struggling and Health fair or poor, keeping income.", "Change Group by to Education (25+) and repeat. Then group by Age."],
+      q: "Describe how income relates to daily happiness and to the life ladder, and how education relates to daily stress. What could explain the education pattern besides education itself?",
+      a: (() => { const lo = wv("rs", "incband", 1, "cantril"), hi = wv("rs", "incband", 6, "cantril"), hl = wv("pd", "incband", 1, "happy"), hh = wv("pd", "incband", 6, "happy"), s2 = wv("pd", "ed25", 2, "stress"), s5 = wv("pd", "ed25", 5, "stress"); return `Life ladder rises steadily with income, from ${S.fmt(lo.est, 2)} (under $25k) to ${S.fmt(hi.est, 2)} ($150k+), while daily happiness barely moves (${S.fmt(hl.est, 2)} to ${S.fmt(hh.est, 2)}). Stress is ${S.fmt(s5.est, 2)} for graduate-degree holders against ${S.fmt(s2.est, 2)} for high school graduates. Explanations other than schooling: age (less-educated groups are older, and older people report less stress), employment and demanding jobs, and income itself.`; })(),
+      think: "Write one sentence a pre-med advisor could honestly tell a student about income, education and well-being, without implying cause." },
+    { id: "A6", level: "Advanced", feat: "Build your best day", title: "Design your best day, then critique it",
+      why: "Turn the data into a plan for your own life, and judge how much the plan can be trusted.",
+      steps: [`Open <a href="bestday.html">Build your best day</a>. Set your circumstances (for example, age 15-34).`, "Spend the budget the way you would choose. Note what you gave up.", "Read what the closest real days look like: activities, hours, company, places and moves.", "Read the 'Read with care' box."],
+      q: "Write three habits suggested by your matched lifestyle and, for each, one reason the association might not hold for you.",
+      a: "Self-assessed. A strong answer names concrete habits from the charts (for example, more time with friends in the evening, exercise on more days a week, less TV after work), each with a number, and gives a specific alternative explanation for each: health, income, job flexibility, personality or answer style, or the fact that each person reported only one day.",
+      think: "The budget stops you from asking for a perfect day. Why is that a more realistic way to think about well-being than maximizing every feeling?" },
   ];
 
   const KEY = "sel-atus-cases";

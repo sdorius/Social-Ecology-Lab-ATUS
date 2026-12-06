@@ -8,7 +8,7 @@ title: "Curriculum"
     <span class="eyebrow">Learn · For college students</span>
     <h1>Learning with the ATUS Explorer</h1>
     <p><b>Before module 1:</b> fill in your own weekday and Saturday on <a href="mine.html">My day</a>. Keep your results in mind as you work through the modules: the survey asked thousands of people to do the same thing.</p>
-    <p>Seven short modules, about 20–30 minutes each. Modules 1–3 cover the <b>data</b>: what the American Time Use Survey is and how to trust its numbers. Modules 4–6 cover the <b>tool</b>: what exploratory and descriptive analysis is, and how to use each page of this dashboard. Module 7 puts it together: how to turn curiosity into a finding. Each module ends with self-check questions; the answers are calculated from the same data as the dashboard. Then try the <a href="cases.html">use cases</a>.</p>
+    <p>Eleven short modules, about 20–30 minutes each. Modules 1–3 cover the <b>data</b>: what the American Time Use Survey is and how to trust its numbers. Modules 4–6 cover the <b>tool</b>: what exploratory and descriptive analysis is, and how to use each page of this dashboard. Module 7 puts it together: how to turn curiosity into a finding. Modules 8–11 are a <b>well-being track</b>: how Americans feel, where, doing what, and how feelings relate to income and education. Each module ends with self-check questions; the answers are calculated from the same data as the dashboard. Then try the <a href="cases.html">use cases</a>.</p>
   </div>
   <p class="hint"><span><span class="lead">Try it:</span>Click a module title to open it. Each ends with self-check questions: guess first, then click a question to reveal the answer.</span></p>
   <div class="progress" id="prog"></div>
@@ -167,6 +167,75 @@ title: "Curriculum"
     </div>
   </details>
 
+  <h2 class="track">Well-being track: how Americans feel, and what that means for your choices</h2>
+  <p>Modules 8–11 use the <a href="wellbeing.html">Well-being</a> pages. They are written with future health professionals in mind (physicians, physician assistants, physical therapists, counselors, public health workers, imaging technologists, hospital administrators): people whose work is to understand, measure and improve how others feel, and who will make big choices of their own about schooling, income and how to spend their days.</p>
+
+  <details class="module" data-m="8">
+    <summary><span class="mnum">8</span><div><h2>Measuring how people feel</h2><small>Well-being · 20 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> explain how the survey measured feelings, tell the difference between how a moment feels and how a life is judged, and say what these numbers can and cannot show.</p>
+      <p>In 2010, 2012, 2013 and 2021, after the diary interview, the ATUS asked people about <b>three activities picked at random from their own day</b>: how happy, sad, stressed, tired and in pain they felt (0 = not at all, 6 = very), and how meaningful the activity was. Some years also asked about <b>life as a whole</b>: a ladder from 0 (worst possible life) to 10 (best possible life), whether they woke up rested, and how their health was.</p>
+      <ul>
+        <li><b>Experienced well-being</b> (feelings in the moment) and <b>evaluative well-being</b> (judging your life) are different. A parent of a toddler can have a stressful day and still rate their life highly. Keep this distinction: it returns in module 11.</li>
+        <li><b>The U-index</b> counts the share of activities in which the strongest bad feeling (sad, stressed or in pain) was rated above happiness: a simple count of unpleasant moments.</li>
+        <li><b>No anxiety question.</b> "Stressed" is the closest measure of worry and tension.</li>
+        <li><b>Answer style.</b> Some people use the ends of every scale. Compare groups and activities, not one person's numbers.</li>
+      </ul>
+      <div class="say"><b>Health-careers connection.</b> These are <i>patient-reported outcomes</i>, the same idea as the 0-10 pain scale in a clinic, depression and anxiety screeners, or quality-of-life measures used to judge treatments. Knowing how such ratings behave (ceilings, answer style, the gap between a moment and a life) will help you read clinical research and talk with patients.</div>
+      <p><b>Do this:</b> open <a href="wellbeing.html?m=happy">Well-being</a> and read <i>At a glance</i> for Happy. Switch the measure to <b>Unpleasant time (U-index)</b>, then to <b>Life ladder</b>. Read the question wording in the box under the menu each time.</p>
+      <div class="check" id="q8"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="9">
+    <summary><span class="mnum">9</span><div><h2>Where: the geography of well-being</h2><small>Well-being · 30 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> find the states with the most stress, the least happiness and the highest life ratings; tell a real difference from a small-sample fluke; and separate a place from the people who live there.</p>
+      <ol>
+        <li>Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and scroll to <i>Where people live</i>. Read the map, then the ranking with its intervals.</li>
+        <li>Switch to <b>Adjusted</b>. This gives every state the same mix of age, sex, race, education, income, work and family, so what is left is closer to the place itself.</li>
+        <li>Repeat for <a href="wellbeing.html?m=happy">Happy</a> and the <a href="wellbeing.html?m=cantril">Life ladder</a>.</li>
+      </ol>
+      <p><b>Watch the sample sizes.</b> The top and bottom of a state ranking are often the states with the fewest respondents, because small samples bounce around more. Before you call a state "the happiest", check its interval and its number of people (hover over its dot).</p>
+      <h3>Close to home: the Upper Midwest</h3>
+      <p>Many of you are from Iowa, Illinois, Minnesota or Wisconsin. Here is how they compare with the nation (all four survey years pooled). Bold values are different from the U.S. beyond the margin of error.</p>
+      <div id="wbmid"></div>
+      <div class="say"><b>Health-careers connection.</b> Public health and hospital planning start with a community health needs assessment: how a place compares, and whether the difference is real. The same reasoning (compare, check the interval, adjust for who lives there) applies to county health rankings and state surveillance data.</div>
+      <div class="check" id="q9"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="10">
+    <summary><span class="mnum">10</span><div><h2>How: activities, places and people</h2><small>Well-being · 30 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> tell activities that make people happy from activities that merely lower stress, and describe how places and company shape how a moment feels.</p>
+      <p><b>Not stressed is not the same as happy.</b> Work is one of the most stressful activities people rate. Switching from work to TV lowers stress a lot, but TV is also one of the least meaningful activities. Other ways to spend the evening lower stress just as much <i>and</i> raise happiness and meaning:</p>
+      <div id="wbafter"></div>
+      <p><b>Places and people matter too.</b> Open <a href="wellbeing.html?m=happy">Well-being</a> and read <i>Who you're with, where and when</i> for Happy, then for Stressed and Meaningful.</p>
+      <div id="wbplace"></div>
+      <div class="say"><b>Health-careers connection.</b> Counselors use <i>behavioral activation</i>, scheduling pleasant and meaningful activities, as an evidence-based treatment for depression. Physical therapists see that sports and exercise rank near the top for happiness and meaning. Hospital administrators may notice that time with coworkers and time at the workplace rate among the most stressful hours of the day.</div>
+      <p><b>Do this:</b> open <a href="bestday.html">Build your best day</a>. Try the <b>Calm</b> starting point, then <b>Joyful</b>. Compare the activities, places and company of the two lifestyles.</p>
+      <div class="check" id="q10"></div>
+    </div>
+  </details>
+
+  <details class="module" data-m="11">
+    <summary><span class="mnum">11</span><div><h2>What you choose: school, money and well-being</h2><small>Well-being · 30 minutes</small></div></summary>
+    <div class="body">
+      <p><b>You will be able to:</b> describe how income and education relate to daily feelings and to life ratings, and explain why these associations are not a promise about your own future.</p>
+      <ol>
+        <li>Open <a href="wellbeing.html?m=happy&gdim=incband">Well-being: Happy by family income</a> (section <i>Across groups and over time</i>).</li>
+        <li>Switch the measure to <b>Stressed</b>, then <b>Life ladder</b>, then <b>Struggling</b> and <b>Health fair or poor</b>, keeping income selected.</li>
+        <li>Change <i>Group by</i> to <b>Education (25+)</b> and repeat.</li>
+      </ol>
+      <div id="wbses"></div>
+      <p><b>Two kinds of well-being, two answers.</b> Higher income goes with a much better life rating, less struggling and better health, but hardly with how happy a typical moment feels. This echoes a long debate: Kahneman and Deaton (2010) found that day-to-day emotions level off at higher incomes while life evaluations keep rising; later work (Killingsworth, Kahneman and Mellers, 2023) found that the leveling off holds mainly for the least happy people.</p>
+      <p><b>Careful: composition.</b> People without a high school diploma are, on average, much older than people with graduate degrees, and older Americans report more happiness and less stress. So part of the education pattern is age. People with graduate degrees also work longer, more demanding jobs. The dashboard describes; it does not tell you what more school would do for you.</p>
+      <div class="say"><b>Health-careers connection.</b> Many of your careers need long training and bring higher incomes and demanding hours. The data suggest that income and education go with judging your life well and with better health, but not automatically with calmer days. How you spend the hours (module 10) matters for those.</div>
+      <div class="check" id="q11"></div>
+    </div>
+  </details>
+
   <h2>Glossary</h2>
   <dl class="glossary" id="gloss">
     <dt>Diary day</dt><dd>The 24 hours from 4 a.m. on the day before the interview to 4 a.m. on the interview day.</dd>
@@ -180,6 +249,9 @@ title: "Curriculum"
     <dt>Latent profile</dt><dd>A hidden type, found by a statistical model, that groups similar cases. Here, nine kinds of days.</dd>
     <dt>Posterior probability</dt><dd>The model's probability that a given diary belongs to a given profile.</dd>
     <dt>Adjusted share</dt><dd>A group's share predicted from a model that holds other characteristics constant. Descriptive, not causal.</dd>
+    <dt>Experienced well-being</dt><dd>How people feel during their activities (happy, stressed, sad, tired, in pain, meaningful), rated 0-6 in the Well-Being Module.</dd>
+    <dt>Evaluative well-being</dt><dd>How people judge their life as a whole, here the 0-10 life ladder (Cantril ladder).</dd>
+    <dt>U-index</dt><dd>The share of activities in which the strongest negative feeling was rated above happiness.</dd>
     <dt>Composition effect</dt><dd>A change in an overall average that comes from a change in who is in the population, not from a change in behavior.</dd>
   </dl>
   <p class="cap" id="cap"></p>

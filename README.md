@@ -59,8 +59,8 @@ serves `_site/`, not the source files.
 | Compare your day (Kinds of Days menu) | `compare.qmd`, `compare.js`, `myday-common.js` | The My day diary beside "people like you" or any group: hours, timing (strip over tempogram), typicality, least typical stretches. Sends students to My day if no diary is saved |
 | Well-being | `wellbeing.qmd`, `wellbeing.js` | One page-wide measure (7 feelings during activities, 5 life-level items) drives: glance tiles and computed insights; activity, company, place, hour; a two-profile builder; groups by period and change; the nine kinds of days; state map (as observed or adjusted), ranking, regions |
 | Build your best day (Well-being menu) | `bestday.qmd`, `bestday.js` | Six feeling sliders within a points budget (20 points per SD from the national mean; budget = 75th percentile of real days, 55 points), optional circumstances (employment × children × age band); matched to the nearest clusters of real days, whose diaries give time per activity, days a week, hour-by-hour shape, day of week, company, places and characteristic transitions |
-| Curriculum | `learn.qmd`, `learn.js` | Seven modules for college students, with videos, readings and self-checks computed from the data |
-| Use cases | `cases.qmd`, `cases.js` | 14 guided investigations (beginner, intermediate, advanced) with deep links and computed answers; worksheet |
+| Curriculum | `learn.qmd`, `learn.js` | Eleven modules for college students (8-11: well-being track for health-science students: measurement, geography with an Upper Midwest table, activities and places, income and education), with self-checks and tables computed from the data |
+| Use cases | `cases.qmd`, `cases.js` | 20 guided (B5, I7-I9, A5-A6 on well-being) investigations (beginner, intermediate, advanced) with deep links and computed answers; worksheet |
 | About | `about.qmd`, `about.js` | Sources, methods, validation, measure definitions, codebook browser |
 
 `assets/js/core.js` holds shared helpers (CSV loading, charts, colors, profile and state lookups, URL state).
