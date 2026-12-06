@@ -44,7 +44,11 @@ website:
           - text: "Compare your day"
             href: compare.qmd
       - text: Well-being
-        href: wellbeing.qmd
+        menu:
+          - text: "How people feel"
+            href: wellbeing.qmd
+          - text: "Build your best day"
+            href: bestday.qmd
       - text: Learn
         menu:
           - text: "Curriculum"

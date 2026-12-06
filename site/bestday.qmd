@@ -1,0 +1,109 @@
+---
+title: "Build your best day"
+---
+
+```{=html}
+<div class="sel" id="bestday">
+  <div class="intro">
+    <span class="eyebrow">Well-being · Build your best day · 2010, 2012, 2013, 2021</span>
+    <h1>Build your best day, then see how people who had it spent their time</h1>
+    <p class="plain">Decide how you would like a day to feel: how happy, how meaningful, how stressed, sad, tired or in pain. You can't have everything, because you have a fixed budget of points, just as real days involve trade-offs. Then the page finds real Americans whose days felt closest to yours and shows how they spent them: which activities, at what hours, on which days, how often, with whom, where and in what order.</p>
+    <p class="tech">ATUS Well-Being Module (41,293 respondents with all six ratings). Each person's day-level feeling is the activity-weighted average of their three rated activities, converted to a percentile in the better direction (50 = typical). Budget = 75th percentile of the summed percentile gains across the six feelings. People are grouped (k-means, within 12 groups of employment × children × age band) into 271 clusters of 60 or more; the target is matched to the nearest clusters (tricube distance weights) and their full diaries are summarized with the respondent weight (WUFINLWGT).</p>
+  </div>
+  <p class="hint"><span><span class="lead">Start here:</span>Pick a starting point (or move the sliders yourself), then scroll down. Every chart below describes the real days closest to the day you built, next to people in your circumstances in general.</span></p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>1. Your circumstances</h2>
+      <p class="cap" style="margin-top:0">Match only people in your situation, so the lifestyle shown is one you could live. Leave a menu on Any to include everyone.</p>
+      <div class="ctl bdctl" id="circ"></div>
+    </div>
+    <div class="panel">
+      <h2>Starting points</h2>
+      <p class="cap" style="margin-top:0">Each one spends the whole budget on a different priority. Then adjust the sliders.</p>
+      <div class="bdpresets" id="presets"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="builder">
+    <h2>2. How you would like your day to feel</h2>
+    <div class="bdbudget" id="budget" aria-live="polite"></div>
+    <div class="bdsliders" id="sliders"></div>
+    <p class="cap" id="bcap"></p>
+  </div>
+
+  <div class="bdsticky" id="sum" aria-live="polite"></div>
+
+  <h2>3. The days closest to yours</h2>
+  <div class="grid2 eqh">
+    <div class="panel" data-fig="Your day against the closest real days">
+      <h3>How those days felt</h3>
+      <div id="match"></div>
+      <p class="cap" id="mcap"></p>
+    </div>
+    <div class="panel">
+      <h3>Who lives this way</h3>
+      <div class="stiles" id="who"></div>
+      <div class="say" id="say"></div>
+    </div>
+  </div>
+
+  <h2>4. How they spent the day</h2>
+  <div class="panel" data-fig>
+    <h3>Time for each activity</h3>
+    <p class="hint"><span><span class="lead">Try it:</span>Bars show hours per day in the closest days; the gold tick marks people in your circumstances in general. Activities are sorted by the difference, so the top and bottom rows are what most sets this lifestyle apart. Change one slider and watch which rows move.</span></p>
+    <div id="time"></div>
+    <p class="cap" id="tcap"></p>
+  </div>
+  <div class="panel" data-fig>
+    <h3>How often</h3>
+    <div id="freq"></div>
+    <p class="cap" id="fcap"></p>
+  </div>
+  <div class="panel" data-fig data-fig-add="#hkey">
+    <h3>When: the shape of the day, hour by hour</h3>
+    <div class="key" id="hkey"></div>
+    <div id="hours"></div>
+    <div id="ribbon"></div>
+    <p class="cap" id="hcap"></p>
+  </div>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3>Which days of the week</h3>
+      <div id="dow"></div>
+      <p class="cap" id="dcap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3>With whom</h3>
+      <div id="with"></div>
+      <p class="cap" id="wcap"></p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3>Where (awake hours)</h3>
+      <div id="where"></div>
+      <p class="cap" id="lcap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3>In what order: moves that set these days apart</h3>
+      <div id="seq"></div>
+      <p class="cap" id="scap"></p>
+    </div>
+  </div>
+
+  <div class="panel prose">
+    <h2>Read with care</h2>
+    <ul>
+      <li><b>This describes, it does not prescribe.</b> People whose days felt this way differ in more than their schedules: health, money, relationships and temperament. Doing what they did will not guarantee feeling what they felt.</li>
+      <li><b>One day per person.</b> Each person kept a diary for a single day, so "how often" is the share of matched days that included an activity, a guide to a typical week rather than anyone's actual week.</li>
+      <li><b>Answer style.</b> Some people use the top and bottom of every scale. That is part of why the budget exists: about 5% of days are rated at the ceiling on all six feelings, more often by some people than others, whatever they did.</li>
+      <li><b>Three activities per person.</b> Feelings were asked about three activities picked at random from the day, not every minute of it; sleep, grooming and private activities were never rated.</li>
+    </ul>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/bestday.js"></script>
+```

@@ -25,6 +25,7 @@ Plain/Technical switch comes from the NSDUH dashboard.
    And `15d_dashboard_about.do` (seconds; needs 05): the BLS Table 1 comparison for the About page (`validation.csv`).
    And `15e_dashboard_wellbeing.do` (about 3 minutes; needs 16 and the 12 fit): the Well-being page files
    (`wb_est.csv`, `wb_chg.csv`, `wb_kind.csv`, `wb_cells.csv`).
+   And `15f_dashboard_perfect_life.do` (about a minute; needs 16): Build your best day files (`pl_*.csv`).
 3. Render:
 
 ```powershell
@@ -57,6 +58,7 @@ serves `_site/`, not the source files.
 | Kinds of Days | `days.qmd`, `days.js` | The K=9 latent profiles in plain language: by time use, by people and places (raw and adjusted), states, a "which day was yours?" quiz |
 | Compare your day (Kinds of Days menu) | `compare.qmd`, `compare.js`, `myday-common.js` | The My day diary beside "people like you" or any group: hours, timing (strip over tempogram), typicality, least typical stretches. Sends students to My day if no diary is saved |
 | Well-being | `wellbeing.qmd`, `wellbeing.js` | One page-wide measure (7 feelings during activities, 5 life-level items) drives: glance tiles and computed insights; activity, company, place, hour; a two-profile builder; groups by period and change; the nine kinds of days; state map (as observed or adjusted), ranking, regions |
+| Build your best day (Well-being menu) | `bestday.qmd`, `bestday.js` | Six feeling sliders within a points budget (20 points per SD from the national mean; budget = 75th percentile of real days, 55 points), optional circumstances (employment × children × age band); matched to the nearest clusters of real days, whose diaries give time per activity, days a week, hour-by-hour shape, day of week, company, places and characteristic transitions |
 | Curriculum | `learn.qmd`, `learn.js` | Seven modules for college students, with videos, readings and self-checks computed from the data |
 | Use cases | `cases.qmd`, `cases.js` | 14 guided investigations (beginner, intermediate, advanced) with deep links and computed answers; worksheet |
 | About | `about.qmd`, `about.js` | Sources, methods, validation, measure definitions, codebook browser |
@@ -79,6 +81,7 @@ Every view stores its settings in the address, so "Copy link to this view" repro
 | `wb_est.csv`, `wb_chg.csv` | Well-Being Module estimates with SDR SEs (from 16 via 15e): `src` pd = person-day feelings, rs = respondent items, tb = time-based feelings; groups, periods (`pg_*` = period × group, level = period·100 + group), states, regions, activities (`ap` = activity·10 + period), company, place, hour (`hw` = clock hour·10 + weekend). Change = 2021 minus 2010-13 |
 | `wb_kind.csv` | Each well-being measure by kind of day (posterior-weighted, SDR SEs, effective n). Feelings use the activity file with the person-day weight |
 | `wb_cells.csv` | Profile-builder cells (sex × age × race × employment × children × income band): v, vy, vy2, vv, n per measure (weights in millions). Feelings: v = sum of a person's activity weights, so cells add up to the national value |
+| `pl_meta.csv`, `pl_clus.csv`, `pl_hour.csv`, `pl_trans.csv`, `pl_pct.csv` | Build your best day (15f): budget, national means and SDs; 271 clusters (60+ people each, k-means within employment × children × age band) with mean feelings, life ladder, rested, day of week, minutes and % of days for 19 activity groups, company and place minutes; hourly shares (12 groups); moves between groups per 100 days (under 0.3 dropped). `pl_pct` (raw value to percentile) is not used by the page |
 
 ## Rules
 

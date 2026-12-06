@@ -362,3 +362,24 @@ details.ans p, details.ans div { margin-top: 6px; font-size: 14px; }
 .wbprof { gap: 8px 10px; }
 .wbprof label { flex: 1 1 150px; }
 @media (max-width: 600px) { .wbbar { padding: 7px 10px; } .wbbar .btn { display: none; } }
+
+/* Build your best day */
+.bdctl label { flex: 1 1 150px; }
+.bdpresets { display: flex; flex-wrap: wrap; gap: 8px; }
+.bdbudget { display: grid; gap: 6px; font-size: 14px; margin-bottom: 12px; }
+.bdmeter { height: 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.bdmeter i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--navy)); transition: width .15s; }
+.bdwarn { display: block; color: #9c4a33; font-weight: 700; }
+.bdsliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+@media (max-width: 760px) { .bdsliders { grid-template-columns: minmax(0, 1fr); } }
+.bdsl input[type=range] { width: 100%; accent-color: var(--navy); }
+.bdtop { display: flex; align-items: baseline; gap: 10px; }
+.bdtop label { font-weight: 700; font-size: 15px; }
+.bdtop output { font-size: 18px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.bdcost { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.bdcost.use { color: #9c4a33; } .bdcost.free { color: #2d6187; }
+.bdends { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.bdmed { color: var(--ink); }
+.bdsticky { position: sticky; top: 0; z-index: 20; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 6px; padding: 7px 12px; margin: 10px 0; font-size: 14px; box-shadow: 0 2px 6px rgba(36, 63, 96, .08); }
+.bdribbon { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 1px; }
+.bdribbon div { text-align: center; font-size: 11px; font-weight: 700; padding: 5px 0; border-radius: 2px; }
