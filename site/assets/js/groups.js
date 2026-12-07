@@ -12,7 +12,7 @@
     dom: DOMS.includes(S.param("dom")) ? S.param("dom") : "Spotlight activity",
     t: S.param("t") || "9000",
     mode: S.param("mode") === "pt" ? "pt" : "mean",
-    a: S.param("a") || "sex:2", b: S.param("b") || "sex:1", gm: B.M[S.param("gm")] ? S.param("gm") : "hhwork",
+    a: S.param("a") || "sex:1", b: S.param("b") || "sex:2", gm: B.M[S.param("gm")] ? S.param("gm") : "foodprep",
   };
   S.options(S.$("dim"), DIMS.map((d) => ({ v: d.dim, label: d.label })), st.dim);
   S.options(S.$("dom"), DOMS.map((d) => ({ v: d, label: d })), st.dom);

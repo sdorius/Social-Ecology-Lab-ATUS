@@ -35,7 +35,7 @@
       { q: "A persona has 45 diaries. What should you do?", a: "Treat it with caution: intervals will be wide. Remove a filter, or use 2003-2025 instead of a single period, to get above 100 diaries." },
     ],
     q4: [
-      { q: "Is this descriptive, exploratory or causal? 'Women spent more time on housework than men in 2025.'", a: "Descriptive: it states what is, without explaining why." },
+      { q: "Is this descriptive, exploratory or causal? 'Men spent twice as much time on food preparation in 2025 as in 2003.'", a: "Descriptive: it states what is, without explaining why." },
       { q: "TV time rose for the nation. Name one composition explanation and one behavioral explanation.", a: "Composition: the population got older, and older people watch more TV. Behavior: people within each age group changed how much they watch. Split by age on Trends to see which dominates." },
       { q: "People in the top income quarter have less leisure than those in the bottom quarter. Does income reduce leisure?", a: (() => { const a = c("p_leis", 9000, B.D.inc.did, 1), b = c("p_leis", 9000, B.D.inc.did, 4); return `Not necessarily. Leisure averaged ${S.hm(a.mean)} in the bottom quarter and ${S.hm(b.mean)} in the top (2003-2025), but top-income people are far more often employed. Work status confounds the comparison.`; })() },
     ],

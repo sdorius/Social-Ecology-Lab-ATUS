@@ -21,7 +21,7 @@
 
   /* ---- facts for answers ---- */
   const sl03 = c("sleep", 2003), sl25 = c("sleep", 2025);
-  const hwW = (t) => c("hhwork", t, "sex", 2), hwM = (t) => c("hhwork", t, "sex", 1);
+  const fpW = (t) => c("foodprep", t, "sex", 2), fpM = (t) => c("foodprep", t, "sex", 1);
   const all = rh("all", 1), wk19 = rh("year", 2019), wk23 = rh("year", 2023), wkday = rh("day", 1);
   const dinner = peak(all, 3, 48, 72), lunch = peak(all, 3, 28, 44);
   const at10 = (rows) => rows[24].sh4;
@@ -38,7 +38,7 @@
   const tvChg = c("tv", 2025).mean - c("tv", 2003).mean;
   const w03 = B.D.age.groups.map((g) => c("tv", 2003, "age", g.g).n), wsum = w03.reduce((t, v) => t + v, 0);
   const within = B.D.age.groups.reduce((t, g, i) => t + (c("tv", 2025, "age", g.g).mean - c("tv", 2003, "age", g.g).mean) * w03[i] / wsum, 0);
-  const pa = pers(2, 3, 2, 1, 3, 2), pb = pers(2, 2, 2, 4, 0, 2);
+  const pa = pers(2, 2, 2, 1, 3, 2), pb = pers(2, 3, 2, 4, 0, 2);
   const yr = (y) => YR.find((r) => r.year === y);
   const wf19 = yr(2019), wf = YR.filter((r) => r.year >= 2021);
   const wfAvg = (k) => wf.reduce((t, r) => t + r[`pp${k}`], 0) / wf.length;
@@ -50,15 +50,15 @@
       q: "How much did average sleep change from 2003 to 2025, and is the change bigger than chance?",
       a: `From ${S.hm(sl03.mean)} to ${S.hm(sl25.mean)}, a change of ${S.fmt(sl25.mean - sl03.mean, 0)} minutes. The 95% intervals (${ci(sl03)} and ${ci(sl25)} minutes) ${apart(sl03, sl25) ? "do not overlap much, so the change is larger than chance" : "overlap, so the change could be chance"}. Note 2020 stands out: with more people at home, sleep jumped.`,
       think: "What might explain more sleep: fewer commutes, more remote work, an older population? Which could you check on this site?" },
-    { id: "B2", level: "Beginner", feat: "Compare groups", title: "Who does the housework?",
-      why: "Women's paid work rose for decades. Did housework at home shift to men?",
-      steps: [`Open <a href="groups.html?dim=sex&dom=Spotlight%20activity&t=9000&a=sex:2&b=sex:1&gm=hhwork">Compare groups: by sex</a>.`, "In the heat map, find the Housework column.", "Scroll to <b>The gap between two groups over time</b>: A = Women, B = Men, activity = Housework.", "Read the right-hand chart: is the gap getting smaller?"],
-      q: "How large was the women-men gap in housework in 2003 and 2025? Is it closing?",
-      a: `Women spent ${S.fmt(hwW(2003).mean - hwM(2003).mean, 0)} more minutes a day than men on housework in 2003, and ${S.fmt(hwW(2025).mean - hwM(2025).mean, 0)} more in 2025 (women ${S.hm(hwW(2025).mean)}, men ${S.hm(hwM(2025).mean)}). Check the gap chart's interval to judge whether it really narrowed.`,
-      think: "Housework here is cleaning, laundry and similar (code 0201). Try Food preparation and Lawn and garden: which tasks are most gendered?" },
+    { id: "B2", level: "Beginner", feat: "Compare groups", title: "Men in the kitchen",
+      why: "Who cooks at home has been shifting. How much more time do men spend making meals than a generation ago?",
+      steps: [`Open <a href="groups.html?dim=sex&dom=Spotlight%20activity&t=9000&a=sex:1&b=sex:2&gm=foodprep">Compare groups: by sex</a>.`, "In the heat map, find the Food preparation and cleanup column.", "Scroll to <b>The gap between two groups over time</b>: A = Men, B = Women, activity = Food preparation and cleanup.", "Read both lines: which group changed more since 2003?"],
+      q: "How much time did men spend on food preparation in 2003 and in 2025, and what share of men cooked on a given day?",
+      a: `Men spent ${S.hm(fpM(2003).mean)} a day on food preparation and cleanup in 2003 and ${S.hm(fpM(2025).mean)} in 2025; the share of men who did any went from ${S.fmt(fpM(2003).pt, 0)}% to ${S.fmt(fpM(2025).pt, 0)}%. Women went from ${S.hm(fpW(2003).mean)} to ${S.hm(fpW(2025).mean)}, so the gap fell from ${S.fmt(fpW(2003).mean - fpM(2003).mean, 0)} to ${S.fmt(fpW(2025).mean - fpM(2025).mean, 0)} minutes.`,
+      think: "Try Housework (cleaning, laundry) and Caring for household children the same way. Which tasks are converging fastest, and what might explain the difference?" },
     { id: "B3", level: "Beginner", feat: "Persona builder", title: "A day in the life of a persona",
       why: "Averages for 'everyone' hide large differences. Build a persona and compare.",
-      steps: [`Open the <a href="persona.html?a=3.2.1.3.2&cmp=b&b=2.2.4.0.2&per=2">Persona builder</a> with persona A = Black women aged 25-64 in the bottom income quarter in the South, and B = White women aged 25-64 in the top income quarter, 2021-2025.`, "Check both reliability badges.", "Compare the two 24-hour bars and read <b>What stands out</b>.", "Now change one filter at a time (for example income only). Which filter changes the picture most?"],
+      steps: [`Open the <a href="persona.html?a=2.2.1.3.2&cmp=b&b=3.2.4.0.2&per=2">Persona builder</a> with persona A = White women aged 25-64 in the bottom income quarter in the South, and B = Black women aged 25-64 in the top income quarter, 2021-2025.`, "Check both reliability badges.", "Compare the two 24-hour bars and read <b>What stands out</b>.", "Now change one filter at a time (for example income only). Which filter changes the picture most?"],
       q: "Which persona spends more time working, and by how much? How many diaries support each?",
       a: pa && pb && pa.n >= 30 && pb.n >= 30 ? `Persona A works ${S.hm(pa.m_p_work)} a day on average and persona B ${S.hm(pb.m_p_work)} (all days, including days off). A rests on ${S.int(pa.n)} diaries, B on ${S.int(pb.n)}. Changing income alone shows how much of the gap follows income rather than race.` : "One of the personas has too few diaries in 2021-2025; switch to 2003-2025.",
       think: "A persona's average is not a person. What differences within each persona would you expect?" },
@@ -105,7 +105,7 @@
       a: `Happiest (broad categories with 300+ ratings): ${lc(happyRows[0].label)} (${S.fmt(happyRows[0].est_happy, 2)} of 6); least happy: ${lc(happyRows[happyRows.length - 1].label)} (${S.fmt(happyRows[happyRows.length - 1].est_happy, 2)}). Most stressful: ${lc(stressRows[0].label)} (${S.fmt(stressRows[0].est_stress, 2)}). Personal care here is mostly health-related self-care and private activities, because sleep and grooming were never rated; the next most stressful is ${lc(stressRows[1].label)} (${S.fmt(stressRows[1].est_stress, 2)}).`,
       think: "People choose their activities. Does an activity make people happy, or do happy people choose it?" },
     { id: "A1", level: "Advanced", feat: "Kinds of days", title: "Income and the TV day at home",
-      why: "Some kinds of days concentrate among disadvantaged groups. How much of that is income itself?",
+      why: "TV-at-home days are more common in some income groups than others. Is that income itself, or age, health and work status that travel with income?",
       steps: [`Open <a href="days.html?g=g_inc&p=7">Kinds of days</a>, characteristic = Family income.`, "Read the mix of days for the bottom and top quarters.", "Switch to <b>Adjusted for other traits</b>.", "Compare the share of TV-at-home days (profile 7) raw and adjusted."],
       q: "By how much does the bottom-top income gap in TV-at-home days shrink after adjustment?",
       a: gInc.length >= 4 && aInc.length >= 4 ? `Raw: ${S.fmt(gInc[0].row7, 1)}% of bottom-quarter days vs ${S.fmt(gInc[3].row7, 1)}% of top-quarter days (gap ${S.fmt(gInc[0].row7 - gInc[3].row7, 1)} points). Adjusted: ${S.fmt(aInc[0].a7, 1)}% vs ${S.fmt(aInc[3].a7, 1)}% (gap ${S.fmt(aInc[0].a7 - aInc[3].a7, 1)}). Much of the raw gap runs through age, work status and household; a smaller gap remains.` : "See the page.",

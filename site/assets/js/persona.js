@@ -19,9 +19,9 @@
   const parseP = (s) => { const o = { ...ANY }; if (s) s.split(".").forEach((v, i) => { o[F[i].k] = Number(v) || 0; }); return o; };
   const enc = (p) => F.map((f) => p[f.k]).join(".");
   const st = {
-    a: S.param("a") ? parseP(S.param("a")) : { race: 3, sex: 2, inc: 1, reg: 3, age: 2 },
+    a: S.param("a") ? parseP(S.param("a")) : { race: 2, sex: 2, inc: 1, reg: 3, age: 2 },
     cmp: S.param("cmp") === "b" ? "b" : "all",
-    b: S.param("b") ? parseP(S.param("b")) : { race: 2, sex: 2, inc: 4, reg: 0, age: 2 },
+    b: S.param("b") ? parseP(S.param("b")) : { race: 3, sex: 2, inc: 4, reg: 0, age: 2 },
     per: ["0", "1", "2"].includes(S.param("per")) ? Number(S.param("per")) : 0,
     mode: S.param("mode") === "pt" ? "pt" : "m",
   };
