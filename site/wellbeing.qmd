@@ -32,6 +32,7 @@ title: "Well-being"
   <h2>By activity</h2>
   <div class="panel" data-fig>
     <h3 id="atitle"></h3>
+    <details class="howto" id="hw-acts"><summary>How to read this chart</summary><div class="howto-body"></div></details>
     <div class="ctl"><div class="seg" id="aper" role="group" aria-label="Years"></div></div>
     <p class="hint"><span><span class="lead">Try it:</span>Each dot is the average rating during a minute of that activity, with its 95% interval. Switch <b>Years</b> to compare 2010-13 with 2021 and see which activities changed; the gold line marks the average across all rated time, so activities to its right feel better (or worse, for negative feelings) than a typical minute.</span></p>
     <div id="acts"></div>

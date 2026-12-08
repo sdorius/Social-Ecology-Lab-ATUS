@@ -24,12 +24,12 @@ title: "Kinds of days"
     <div class="ctl" style="justify-content:space-between"><h2 id="ptitle"></h2><button class="btn" id="share" type="button">Copy link to this view</button></div>
     <p id="pdesc"></p>
     <div class="grid2">
-      <div data-fig data-fig-context="#ptitle"><h3>Hours per day, against the average day</h3><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h3>Hours per day, against the average day <span class="unit">hours per day</span></h3><details class="howto" id="hw-hours"><summary>How to read this chart</summary><div class="howto-body"></div></details><div class="key"><span><i style="background:var(--c,#243f60)" id="pk"></i>This kind of day</span><span><i style="background:var(--gold)"></i>All days (gold tick)</span></div><div id="phours"></div></div>
       <div data-fig data-fig-context="#ptitle"><h3>How the day unfolds</h3><div class="ctl"><div class="seg" id="psmooth" role="group" aria-label="Smoothing"></div></div><div id="ptempo"></div><div class="key" id="tkey"></div><p class="cap" id="ptcap"></p></div>
     </div>
     <div class="grid2">
       <div data-fig data-fig-context="#ptitle"><h3>Who has these days</h3><div id="pwho"></div></div>
-      <div data-fig data-fig-context="#ptitle"><h3>Share of all days, 2003-2025</h3><div id="ptrend"></div></div>
+      <div data-fig data-fig-context="#ptitle"><h3>Share of all days, 2003-2025 <span class="unit">% of days</span></h3><div id="ptrend"></div></div>
     </div>
     <h3>Sleep: when these days start and end</h3>
     <div id="psleep" data-fig="Sleep: when these days start and end" data-fig-context="#ptitle"></div>

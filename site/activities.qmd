@@ -37,7 +37,7 @@ title: "Activities and feelings"
   </div>
   <div class="grid2">
     <div class="panel" data-fig><h3 id="ftitle"></h3><div id="feelrank" style="max-height:620px;overflow-y:auto"></div></div>
-    <div class="panel" data-fig><h3>Happiness against stress, each dot an activity</h3><div id="scatter"></div><p class="cap">Up and to the left: happy and calm. Down and to the right: stressful and less happy. Dot size reflects how many episodes were rated.</p></div>
+    <div class="panel" data-fig><h3>Happiness against stress, each dot an activity <span class="unit">average ratings, 0-6</span></h3><div id="scatter"></div><p class="cap">Up and to the left: happy and calm. Down and to the right: stressful and less happy. Dot size reflects how many episodes were rated.</p></div>
   </div>
   <p class="cap" id="fcap"></p>
 </div>

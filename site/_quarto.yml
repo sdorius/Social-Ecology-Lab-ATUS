@@ -22,7 +22,11 @@ website:
       - text: Overview
         href: index.qmd
       - text: My day
-        href: mine.qmd
+        menu:
+          - text: "Fill in my day"
+            href: mine.qmd
+          - text: "Compare your day"
+            href: compare.qmd
       - text: Explore
         menu:
           - text: "Trends over time"
@@ -37,25 +41,15 @@ website:
             href: places.qmd
           - text: "Activities and feelings"
             href: activities.qmd
-      - text: Kinds of Days
-        menu:
           - text: "The nine kinds of days"
             href: days.qmd
-          - text: "Compare your day"
-            href: compare.qmd
       - text: Well-being
-        menu:
-          - text: "How people feel"
-            href: wellbeing.qmd
-          # Build your best day turned off 2026-12-08; rename _bestday.qmd back to restore
-          # - text: "Build your best day"
-          #   href: bestday.qmd
-      - text: Learn
-        menu:
-          - text: "Curriculum"
-            href: learn.qmd
-          - text: "Use cases and exercises"
-            href: cases.qmd
+        href: wellbeing.qmd
+      # Build your best day turned off 2026-12-08; rename _bestday.qmd back and add it to the menu to restore
+      - text: Use cases
+        href: cases.qmd
+      - text: Curriculum
+        href: learn.qmd
       - text: About
         href: about.qmd
   page-footer:

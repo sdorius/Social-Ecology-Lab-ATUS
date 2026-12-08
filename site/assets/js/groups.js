@@ -48,6 +48,7 @@
     });
     S.$("heat").innerHTML = `${h}</table>`;
     S.$("htitle").textContent = `${({ "BLS major category": "BLS major categories", "Spotlight activity": "Spotlight activities", "Who you are with": "Time with others" })[st.dom] || st.dom} by ${d.label.toLowerCase()}, ${S.PERIODS[t] || t}`;
+    S.$("htitle").insertAdjacentHTML("beforeend", ` <span class="unit">${st.mode === "pt" ? "percentage points above or below everyone" : "minutes per day above or below everyone"}</span>`);
     S.$("hkey").innerHTML = `<span><i style="background:${S.DIVERGE[0]}"></i>Less than everyone</span><span><i style="background:${S.DIVERGE[3]};border:1px solid #ddd"></i>About average</span><span><i style="background:${S.DIVERGE[6]}"></i>More than everyone</span><span>Faded: within the range of chance</span>`;
     S.$("hcap").innerHTML = S.caption(`Numbers are ${st.mode === "pt" ? "percentage-point" : "minute"} differences from everyone aged 15+ in the same period; the first row gives everyone's value. ${d.dim === "educ" ? "Education rows cover ages 25+, but are compared with everyone aged 15+." : ""} Who-with measures exclude sleep, grooming and work time.`);
   }

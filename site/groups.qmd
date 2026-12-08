@@ -32,8 +32,8 @@ title: "Compare groups"
       <label for="gm">Activity<select id="gm"></select></label>
     </div>
     <div class="grid2">
-      <div><h3 id="g1t">Both groups</h3><div class="key" id="gkey"></div><div id="gl"></div></div>
-      <div><h3>A minus B, with 95% interval</h3><div id="gd"></div></div>
+      <div><h3 id="g1t">Both groups <span class="unit">minutes per day</span></h3><div class="key" id="gkey"></div><div id="gl"></div></div>
+      <div><h3>A minus B, with 95% interval <span class="unit">minutes per day</span></h3><div id="gd"></div></div>
     </div>
     <div class="say" id="gsay"></div>
     <p class="cap" id="gcap"></p>

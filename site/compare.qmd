@@ -5,7 +5,7 @@ title: "Compare your day"
 ```{=html}
 <div class="sel" id="compare">
   <div class="intro">
-    <span class="eyebrow">Kinds of Days · Your diary beside the survey</span>
+    <span class="eyebrow">My day · Your diary beside the survey</span>
     <h1>Compare your day</h1>
     <p class="plain">Set the weekday or Saturday you filled in on <a href="mine.html">My day</a> beside people like you, or beside any group in the survey: how many hours each of you spends on each kind of activity, when in the day it happens, and how typical your day is.</p>
     <p class="tech">Comparisons use the weighted quarter-hour activity shares (rcell and rhythm files), pooled 2003-2025. Matched groups combine age band × sex × race and Hispanic origin × school enrollment × type of day cells, weighted by their weight totals.</p>

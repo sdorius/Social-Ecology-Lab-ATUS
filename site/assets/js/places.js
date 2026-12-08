@@ -37,12 +37,24 @@
     const tip = (f) => { const e = E[f]; return e ? `${S.STATES[f].name}: ${chg && e.v > 0 ? "+" : ""}${S.fmt(e.v)}${unit()} (95% CI ${S.fmt(e.v - 1.96 * e.se)} to ${S.fmt(e.v + 1.96 * e.se)})\nUnited States: ${S.fmt(nat)}${unit()}\n${S.int(e.n)} diaries` : S.STATES[f].name; };
     S.tileMap(S.$("map"), vals, { diverge: chg, sel: st.s, tip, d: 0, title: meas.label });
     S.$("mtitle").textContent = `${meas.label}: ${st.mode === "pt" ? "percent doing it" : "minutes per day"}, ${chg ? "change after 2020" : S.PERIODS[st.t]}`;
+    S.$("runit").textContent = chg ? (st.mode === "pt" ? "change, percentage points" : "change, minutes per day") : (st.mode === "pt" ? "% doing it" : "minutes per day");
     S.$("mcap").innerHTML = chg ? "Rust: more time after 2020; blue: less. Colors are centered on zero, not on the national change." : "Darker blue: more time. Five equal-width color classes from the lowest to the highest state.";
     const rows = Object.keys(S.STATES).map((f) => ({ f: Number(f), e: E[f] })).filter((x) => x.e).sort((a, b) => b.e.v - a.e.v);
     S.dots(S.$("rank"), rows.map((x) => {
       const lo = x.e.v - 1.96 * x.e.se, hi = x.e.v + 1.96 * x.e.se, diff = lo > nat || hi < nat;
       return { id: x.f, label: S.STATES[x.f].name, v: x.e.v, lo, hi, sel: x.f === st.s, bold: x.f === st.s, color: diff ? (x.e.v > nat ? "#9c4a33" : "#2d6187") : "#8d979e", tip: tip(x.f), text: `${chg && x.e.v > 0 ? "+" : ""}${S.fmt(x.e.v, chg ? 1 : 0)}` };
     }), { lab: 150, ref: nat, zero: false, rh: 20, title: "States ranked" });
+    /* how to read: worked example from the highest and lowest states */
+    if (rows.length > 1) {
+      const hi = rows[0], lo = rows[rows.length - 1], u = st.mode === "pt" ? " percentage points" : " minutes";
+      const ov = (a, b) => a.e.v - 1.96 * a.e.se <= b.e.v + 1.96 * b.e.se && b.e.v - 1.96 * b.e.se <= a.e.v + 1.96 * a.e.se;
+      const near = rows.slice(1, 6).filter((x) => ov(hi, x)).length;
+      S.howto("hw-map", chg
+        ? `<p>Each square is a state, placed roughly where it sits on a map of the U.S. The color shows the <b>change</b> from 2003-2019 to 2021-2025: <b>rust</b> squares spent more time after 2020, <b>blue</b> squares less, and pale squares changed little.</p>
+          <p><b>Example:</b> ${S.esc(S.STATES[hi.f].name)} changed most upward (${hi.e.v > 0 ? "+" : ""}${S.fmt(hi.e.v)}${unit()}) and ${S.esc(S.STATES[lo.f].name)} most downward (${S.fmt(lo.e.v)}${unit()}). Many state changes are within their margin of error; check the interval lines in the ranking before calling a change real.</p>`
+        : `<p>Each square is a state, placed roughly where it sits on a map of the U.S. <b>Darker blue means ${st.mode === "pt" ? "a higher percent of people doing it on a given day" : "more minutes per day"}</b>. The five shades split the range from the lowest to the highest state into equal steps, so two neighboring shades can be only a few${u} apart.</p>
+          <p><b>Example:</b> ${S.esc(S.STATES[hi.f].name)} is highest (${S.fmt(hi.e.v, 0)}${unit()}) and ${S.esc(S.STATES[lo.f].name)} lowest (${S.fmt(lo.e.v, 0)}${unit()}), a gap of ${S.fmt(hi.e.v - lo.e.v, 0)}${u}. But ${near === 5 ? "all five" : near === 0 ? "none" : `${near}`} of the next five states ${near === 1 ? "has a 95% interval that overlaps" : "have 95% intervals that overlap"} ${S.esc(S.STATES[hi.f].name)}'s, so the survey cannot tell them apart. Use the ranking beside the map: where two states' lines overlap, treat them as about the same.</p>`);
+    }
     profile();
     S.$("cap").innerHTML = S.caption(`Pooled diaries in each period, all days of the week, people aged 15+. The dashed line in the ranking is the national value; colored dots have intervals that exclude it (rust above, blue below), which is a screen, not a formal test. With 51 states, two or three will look different by chance alone for any activity. ${S.esc(meas.def)}`);
     S.setParams({ m: st.m, mode: st.mode, t: st.t, s: st.s });

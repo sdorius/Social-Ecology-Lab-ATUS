@@ -5,7 +5,7 @@ title: "Curriculum"
 ```{=html}
 <div class="sel prose" id="learn">
   <div class="intro">
-    <span class="eyebrow">Learn · For college students</span>
+    <span class="eyebrow">Curriculum · For college students</span>
     <h1>Learning with the ATUS Explorer</h1>
     <p><b>Before module 1:</b> fill in your own weekday and Saturday on <a href="mine.html">My day</a>. Keep your results in mind as you work through the modules: the survey asked thousands of people to do the same thing.</p>
     <p>Eleven short modules, about 20–30 minutes each. Modules 1–3 cover the <b>data</b>: what the American Time Use Survey is and how to trust its numbers. Modules 4–6 cover the <b>tool</b>: what exploratory and descriptive analysis is, and how to use each page of this dashboard. Module 7 puts it together: how to turn curiosity into a finding. Modules 8–11 are a <b>well-being track</b>: how Americans feel, where, doing what, and how feelings relate to income and education. Each module ends with self-check questions; the answers are calculated from the same data as the dashboard. Then try the <a href="cases.html">use cases</a>.</p>

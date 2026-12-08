@@ -213,6 +213,8 @@ window.SEL = (() => {
     const open = el.querySelector(":scope > details.dtable")?.open ? " open" : "";
     return `<details class="dtable"${open}><summary>Show the numbers<span class="sr-only">: ${esc(label || "chart")}</span></summary><div class="scroll"><table class="t"><caption class="sr-only">${esc(label || "Values shown in the chart")}</caption><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ""} scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td class="n">${esc(c == null || c === "" ? "–" : c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div></details>`;
   }
+  /* "How to read this chart": a folded note (details.howto in the page) whose worked example the page refills as the view changes */
+  function howto(id, html) { const d = $(id); if (d) { d.hidden = !html; d.querySelector(".howto-body").innerHTML = html || ""; } }
   const ci = (p, d = 1) => (p.lo != null && p.hi != null ? `${fmt(p.y, d)} (${fmt(p.lo, d)} to ${fmt(p.hi, d)})` : fmt(p.y, d));
 
   /* ---------- line chart with interval bands ---------- */
@@ -461,9 +463,9 @@ window.SEL = (() => {
   /* ---------- wayfinding across pages ---------- */
   /* the order a new visitor might follow; Previous / Next links at the foot of each page */
   const PAGES = [
-    ["index.html", "Overview"], ["mine.html", "My day"], ["trends.html", "Trends over time"], ["groups.html", "Compare groups"],
+    ["index.html", "Overview"], ["mine.html", "My day"], ["compare.html", "Compare your day"], ["trends.html", "Trends over time"], ["groups.html", "Compare groups"],
     ["persona.html", "Persona builder"], ["rhythm.html", "Daily rhythm"], ["places.html", "States"], ["activities.html", "Activities and feelings"],
-    ["days.html", "The nine kinds of days"], ["compare.html", "Compare your day"], ["wellbeing.html", "Well-being"], ["learn.html", "Curriculum"], ["cases.html", "Use cases"], ["about.html", "About the data"],
+    ["days.html", "The nine kinds of days"], ["wellbeing.html", "Well-being"], ["cases.html", "Use cases"], ["learn.html", "Curriculum"], ["about.html", "About the data"],
   ];
   function wayfinding() {
     const here = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -487,7 +489,7 @@ window.SEL = (() => {
     const tip = document.createElement("div");
     tip.className = "menutip";
     tip.setAttribute("role", "note");
-    tip.innerHTML = `<span class="lead">Start here:</span> ${narrow ? "tap <b>Menu</b> to see every page of the explorer." : "every page is in this bar. <b>Explore</b>, <b>Kinds of Days</b> and <b>Learn</b> open lists of pages."} <button type="button" aria-label="Close this tip">×</button>`;
+    tip.innerHTML = `<span class="lead">Start here:</span> ${narrow ? "tap <b>Menu</b> to see every page of the explorer." : "every page is in this bar. <b>My day</b> and <b>Explore</b> open lists of pages; <b>Use cases</b> has guided questions to start with."} <button type="button" aria-label="Close this tip">×</button>`;
     document.body.appendChild(tip);
     /* if the screen changes so its target is hidden (phone rotated, window widened), drop the tip for now; it returns on the next page */
     const place = () => { if (target.offsetParent === null) { tip.remove(); window.removeEventListener("resize", place); return; } const r = target.getBoundingClientRect(); tip.style.top = `${r.bottom + window.scrollY + 10}px`; tip.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8))}px`; };
@@ -811,6 +813,13 @@ window.SEL = (() => {
       if (li) li.classList.toggle("feat-off", items.length > 0 && items.every(pOff));
     });
     document.querySelectorAll("main a.card, main .nextprev a").forEach((a) => a.classList.toggle("feat-off", pOff(a)));
+    /* any other link to a page that is off: buttons go, text links read as plain text */
+    if (!adm) document.querySelectorAll("main .sel a[href]").forEach((a) => {
+      if (a.matches(".card, .nextprev a")) return;
+      const off = pOff(a);
+      if (a.matches(".btn")) { a.classList.toggle("feat-off", off); return; }
+      if (off && !a.classList.contains("link-off")) { a.classList.add("link-off"); a.setAttribute("tabindex", "-1"); a.setAttribute("aria-disabled", "true"); }
+    });
     const main = document.querySelector("main .sel");
     if (!main) return;
     /* a section heading (and its hints) goes when everything under it is off */
@@ -856,6 +865,11 @@ window.SEL = (() => {
   tagFeatures();
   featReady.then(() => {
     applyFeatures();
+    /* page scripts add links and buttons later (use case steps, My day results): re-check them when a page is off */
+    if (!isAdmin() && [...FEAT.off].some((k) => k.startsWith("page:"))) {
+      let q = null;
+      new MutationObserver(() => { if (!q) q = setTimeout(() => { q = null; applyFeatures(); }, 120); }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+    }
     if (isAdmin() && HERE !== "admin.html") { const s = document.createElement("script"); s.src = new URL("js/admin.js", ASSETS).href; document.body.appendChild(s); }
   });
 
@@ -866,6 +880,6 @@ window.SEL = (() => {
     NAVY, GOLD, SERIES, CIVIDIS, DIVERGE, ACTS, BLS, PROFILES, STATES, dark, clock,
     niceRange, binColor, divColor, lineChart, dots, bars, dayBar, tempogram, smoothSlots, tileMap,
     param, setParams, seg, options, measureOptions, shareButton, download, isTech, isZoom, onResize,
-    PAGES, FEAT, featReady, isOff, isAdmin, applyFeatures, ADMIN_KEY, DRAFT_KEY, HERE,
+    PAGES, FEAT, featReady, isOff, isAdmin, applyFeatures, ADMIN_KEY, DRAFT_KEY, HERE, howto,
   };
 })();

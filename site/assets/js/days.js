@@ -145,6 +145,10 @@
     S.$("ptitle").innerHTML = `<span class="num" style="--c:${p.c}">${p.k}</span>${S.esc(p.name)}: ${S.fmt(r.share, 1)}% of all days`;
     S.$("pdesc").innerHTML = `${S.esc(p.plain)} <span class="tech cap">Average posterior probability of assignment (AvePP) ${S.fmt(r[`av${p.k}`], 2)}; ${S.int(r.n)} diaries assigned modally.</span>`;
     S.bars(S.$("phours"), ITEMS.map((it) => ({ label: it.label, v: r[it.k], ref: avg[it.k], color: p.c, text: `${S.fmt(r[it.k], 1)} h`, tip: `${it.label}: ${S.hm(r[it.k] * 60)} on these days (all days: ${S.hm(avg[it.k] * 60)})\n${S.fmt(r[`a_${it.k}`], 0)}% of these days include any` })), { lab: 170, rh: 22, title: "Hours per day" });
+    /* how to read: worked example from the activity that most sets this kind of day apart */
+    const big = ITEMS.slice().sort((a, b) => Math.abs(r[b.k] - avg[b.k]) - Math.abs(r[a.k] - avg[a.k]))[0];
+    S.howto("hw-hours", big ? `<p>Each bar is the average <b>hours per day</b> spent on an activity on days of this kind. The short <b style="color:#8a6d16">gold mark</b> on each row is the average across <b>all</b> days, so a bar that runs past its gold mark means more time than usual, and one that stops short means less.</p>
+      <p><b>Example:</b> on "${S.esc(p.name)}" days, people spend ${S.fmt(r[big.k], 1)} hours on ${S.esc(S.lc(big.label))}, against ${S.fmt(avg[big.k], 1)} hours on the average day, so the bar ${r[big.k] > avg[big.k] ? "runs well past" : "stops well short of"} its gold mark. That is the biggest difference for this kind of day.</p>` : "");
     S.tempogram(S.$("ptempo"), RK[p.k], { h: 250, smooth: st.sm, title: `Time of day, ${p.name}` });
     S.$("ptcap").textContent = st.sm ? `Shares smoothed with a Gaussian kernel (SD ${st.sm * 15} minutes) across neighboring quarter hours; at each moment they still add to 100%. Diaries record clock times, so many activities start on the hour, which makes the raw view step-shaped.` : "Raw shares for each 15-minute slot, as recorded.";
     S.setParams({ sm: st.sm === 2 ? null : st.sm });

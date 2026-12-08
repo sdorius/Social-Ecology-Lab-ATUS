@@ -100,6 +100,11 @@
     const big = slots.map((s) => ({ s, d: (A[s] ? A[s][`sh${k}`] : 0) - (Bv[s] ? Bv[s][`sh${k}`] : 0) })).sort((p, q) => Math.abs(q.d) - Math.abs(p.d))[0];
     S.$("say").innerHTML = `<b>${S.esc(act.label)}:</b> for A it peaks at ${S.clock(pa.s * 15)} (${S.fmt(pa.v)}% of people), for B at ${S.clock(pb.s * 15)} (${S.fmt(pb.v)}%). Across the whole day that adds up to about ${S.hm(tot(A))} for A and ${S.hm(tot(Bv))} for B. The two groups differ most at ${S.clock(big.s * 15)}, by ${S.fmt(Math.abs(big.d))} percentage points.`;
     moment();
+    /* how to read: worked example from group A at 10 a.m. (slot 24 = 10:00, since the diary day starts at 4 a.m.) */
+    const a10 = A[24];
+    S.howto("hw-rhythm", a10 ? `<p>Each chart runs from <b>4 a.m. on the left</b> to 4 a.m. the next morning on the right. At every moment the colored bands stack up to 100%: how tall a band is shows the <b>share of people</b> doing that activity at that moment, not how long anyone does it.</p>
+      <p><b>Example:</b> look straight up from 10 a.m. in chart A (${S.esc(name(st.a))}). The ${S.esc(S.ACTS[3].label)} band covers ${S.fmt(a10.sh4, 0)}% of the height and ${S.esc(S.ACTS[0].label)} ${S.fmt(a10.sh1, 0)}%: at 10 a.m., about ${S.fmt(a10.sh4, 0)} in every 100 people in that group are working and ${S.fmt(a10.sh1, 0)} are still asleep.</p>
+      <p>The line chart below follows <b>one</b> activity, so A and B are easy to compare; the slider panel at the bottom lists every activity at one moment.</p>` : "");
     S.setParams({ a: st.a, b: st.b, act: st.act, t: st.t, sm: st.sm === 2 ? null : st.sm });
   }
   /* what each side of the moment panel shows: rows, label, diaries */

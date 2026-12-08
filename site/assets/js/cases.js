@@ -123,11 +123,11 @@
       q: "Do college graduates exercise longer, or are they just more likely to exercise at all?",
       a: `2003-2025, graduate degree: ${S.fmt(ex(5).pt, 0)}% exercise on a given day, ${S.hm(ex(5).mean / (ex(5).pt / 100))} when they do. Less than high school: ${S.fmt(ex(1).pt, 0)}%, ${S.hm(ex(1).mean / (ex(1).pt / 100))} when they do. Most of the education gap is in whether people exercise at all, not in how long.`,
       think: "Why might the 'when they do' minutes be similar across groups? What kinds of exercise might differ?" },
-    { id: "A4", level: "Advanced", feat: "Persona builder", title: "Mini-study: write a finding",
+    { id: "A4", level: "Advanced", feat: "Daily rhythm", title: "Mini-study: write a finding",
       why: "Bring it together: a question, evidence, uncertainty, alternatives.",
-      steps: ["Pick two personas that differ in exactly one trait (for example sex) and keep the others the same.", "Make sure both have at least 100 diaries; if not, use 2003-2025 or remove a filter.", "Find the largest difference in What stands out, then check it on Trends or Compare groups for the broader group.", "Use the worksheet below to write your finding sentence and one alternative explanation."],
+      steps: [`Open <a href="rhythm.html">Daily rhythm</a> and, in the panel <b>What are people doing at …?</b>, pick <b>Build a profile</b> for both sides. Make the two profiles differ in exactly one trait (for example sex) and keep the others the same.`, "Check the diary count under each profile; if either is under 100, widen it (set a filter to Any).", "Pick an activity, find the hour with the largest gap between the profiles, then check the broader groups on Trends or Compare groups.", "Use the worksheet below to write your finding sentence and one alternative explanation."],
       q: "Write one finding sentence with a number, its uncertainty, the population and the years, plus the link to your view.",
-      a: "Self-assessed. A strong answer: names both personas and the years; gives both values and whether the difference exceeds its margin of error; mentions the diary count; offers at least one alternative explanation (composition, confounding, measurement); and links the exact view.",
+      a: "Self-assessed. A strong answer: names both profiles and the years; gives both values and whether the difference exceeds its margin of error; mentions the diary count; offers at least one alternative explanation (composition, confounding, measurement); and links the exact view.",
       think: "Swap with a classmate: can they reproduce your number from your link?" },
     { id: "B5", level: "Beginner", feat: "Well-being", title: "Where are Americans most stressed, least happy, most satisfied?",
       why: "Public health starts with place. Do states differ in how people feel, and how much?",
@@ -168,7 +168,10 @@
       think: "The budget stops you from asking for a perfect day. Why is that a more realistic way to think about well-being than maximizing every feeling?" }, */
   ];
   /* admin switches: visitors see only use cases that are on; a signed-in admin sees all, with switches */
-  const CASES = S.isAdmin() ? ALLCASES : ALLCASES.filter((x) => !S.isOff(`case:${x.id}`));
+  const FEATPAGE = { Trends: "trends.html", "Compare groups": "groups.html", "Persona builder": "persona.html", "Daily rhythm": "rhythm.html", States: "places.html", "Activities and feelings": "activities.html", "Kinds of days": "days.html", "Well-being": "wellbeing.html", "Build your best day": "bestday.html" };
+  /* a use case also goes when the page it teaches is turned off */
+  const caseOff = (x) => S.isOff(`case:${x.id}`) || (FEATPAGE[x.feat] && S.isOff(`page:${FEATPAGE[x.feat]}`));
+  const CASES = S.isAdmin() ? ALLCASES : ALLCASES.filter((x) => !caseOff(x));
 
   const KEY = "sel-atus-cases";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -178,6 +181,11 @@
   S.seg(S.$("level"), LV.map((v) => ({ v, label: v })), st.level, (v) => { st.level = v; list(); });
   S.seg(S.$("feat"), FT.map((v) => ({ v, label: v === "All" ? "All pages" : v })), st.feat, (v) => { st.feat = v; list(); });
   const tagc = { Beginner: "b", Intermediate: "i", Advanced: "a" };
+  /* cards start folded (title, why, question); remember which ones a student opened, and open one named in the address */
+  const OPEN = new Set();
+  let JUMP = null;
+  { const h = /^#case-(\w+)$/.exec(window.location.hash); if (h) { OPEN.add(h[1]); JUMP = h[1]; } }
+  document.addEventListener("toggle", (e) => { const d = e.target; if (d.matches && d.matches("details.casego")) { if (d.open) OPEN.add(d.dataset.open); else OPEN.delete(d.dataset.open); } }, true);
   function list() {
     const done = load();
     S.$("list").innerHTML = CASES.filter((x) => (st.level === "All" || x.level === st.level) && (st.feat === "All" || x.feat === st.feat)).map((x) => `
@@ -185,14 +193,17 @@
         <div class="ctl" style="justify-content:space-between"><span><span class="tag ${tagc[x.level]}">${x.id} · ${x.level}</span> <span class="tag">${S.esc(x.feat)}</span></span>${done[x.id] ? '<span class="tag b">Done ✓</span>' : ""}</div>
         <h3>${S.esc(x.title)}</h3>
         <p class="cap" style="font-size:14px">${x.why}</p>
-        <ol>${x.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
         <p class="q">Question: ${x.q}</p>
-        <details class="ans"><summary>Hint</summary><div>Look at the value <i>and</i> its interval or diary count before you answer. ${x.level !== "Beginner" ? "Ask what else differs between the groups." : ""}</div></details>
-        <details class="ans"><summary>Check your answer</summary><div>${x.a}</div></details>
-        <details class="ans"><summary>Think further</summary><div>${x.think}</div></details>
+        <details class="casego" data-open="${x.id}"${OPEN.has(x.id) ? " open" : ""}><summary><span class="go-closed">Start this use case (${x.steps.length} steps)</span><span class="go-open">Hide the steps</span></summary>
+          <ol>${x.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+          <details class="ans"><summary>Hint</summary><div>Look at the value <i>and</i> its interval or diary count before you answer. ${x.level !== "Beginner" ? "Ask what else differs between the groups." : ""}</div></details>
+          <details class="ans"><summary>Check your answer</summary><div>${x.a}</div></details>
+          <details class="ans"><summary>Think further</summary><div>${x.think}</div></details>
+        </details>
         <label class="cap" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-case="${x.id}" ${done[x.id] ? "checked" : ""}> I completed this use case</label>
       </article>`).join("");
     S.applyFeatures();
+    if (JUMP) { const el = document.getElementById(`case-${JUMP}`); JUMP = null; if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
     prog();
   }
   function prog() {

@@ -1,5 +1,9 @@
 {
-  "off": [],
-  "labels": {},
-  "updated": null
+  "off": [
+    "page:persona.html"
+  ],
+  "labels": {
+    "page:persona.html": "Page: Persona builder"
+  },
+  "updated": "2026-12-08"
 }

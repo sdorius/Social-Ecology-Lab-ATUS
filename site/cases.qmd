@@ -5,7 +5,7 @@ title: "Use cases and exercises"
 ```{=html}
 <div class="sel" id="cases">
   <div class="intro">
-    <span class="eyebrow">Learn · Research questions to explore</span>
+    <span class="eyebrow">Use cases · Research questions to explore</span>
     <h1>Use cases: learn by investigating</h1>
     <p>Each use case starts with a real question about American life. The steps take you to the right page with the right settings; you read the chart, answer the question, then check your answer (calculated from the data). Beginner cases teach one page each. Intermediate cases combine pages and ask you to judge uncertainty. Advanced cases ask you to rule out alternative explanations and write up a finding. Work through them in order, or jump to what interests you.</p>
   </div>

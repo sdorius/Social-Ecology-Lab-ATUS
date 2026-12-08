@@ -417,3 +417,27 @@ body.sel-admin { padding-bottom: 72px; }
 .sel .admlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .sel .admlist li { display: flex; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; }
 .sel .admlist .featsw { position: static; box-shadow: none; }
+body:not(.sel-admin) .sel a.link-off { color: inherit; text-decoration: none; pointer-events: none; cursor: default; }
+/* use case cards: steps folded behind a Start button */
+.sel .casego > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 14px; color: #fff; background: var(--navy); border-radius: 5px; padding: 7px 12px; }
+.sel .casego > summary::-webkit-details-marker { display: none; }
+.sel .casego > summary::after { content: "▸"; }
+.sel .casego[open] > summary { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.sel .casego[open] > summary::after { content: "▾"; }
+.sel .casego > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sel .casego .go-open, .sel .casego[open] .go-closed { display: none; }
+.sel .casego[open] .go-open { display: inline; }
+.sel .casego[open] { display: grid; gap: 9px; }
+.sel .casego > ol { margin-top: 10px; }
+/* "How to read this chart" notes (S.howto) */
+.sel details.howto { margin: 6px 0 10px; border-left: 4px solid var(--gold); background: #fbf7ea; border-radius: 0 6px 6px 0; font-size: 14px; }
+.sel details.howto > summary { cursor: pointer; padding: 6px 10px; font-weight: 700; color: var(--navy); }
+.sel details.howto > summary::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 7px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; }
+.sel details.howto > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sel details.howto .howto-body { padding: 0 12px 8px 12px; }
+.sel details.howto .howto-body p { margin: 0 0 6px; line-height: 1.45; }
+/* unit after a chart title */
+.sel .unit { font-size: 13px; font-weight: 600; color: var(--muted); font-family: system-ui, sans-serif; white-space: nowrap; }
+.sel .unit::before { content: "· "; }
+.sel .unit:empty { display: none; }
+.sel article.case { scroll-margin-top: 90px; }

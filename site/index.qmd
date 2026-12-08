@@ -23,14 +23,14 @@ title: "Overview"
 
   <div class="grid2 eqh">
     <div class="panel" data-fig>
-      <h2>An average day, then and now</h2>
+      <h2>An average day, then and now <span class="unit">hours per day</span></h2>
       <p class="cap">The 12 categories BLS publishes add up to exactly 24 hours. Hover over (or tap) a block for its time.</p>
       <div><b class="share">2003</b><div id="bar03"></div></div>
       <div><b class="share">2025</b><div id="bar25"></div></div>
       <div class="key" id="barkey"></div>
     </div>
     <div class="panel" data-fig>
-      <h2>What changed most, 2003 to 2025?</h2>
+      <h2>What changed most, 2003 to 2025? <span class="unit">minutes per day</span></h2>
       <p class="cap">Average minutes per day for everyone aged 15+, largest changes among the spotlight activities and who people spend time with.</p>
       <div id="changes"></div>
     </div>

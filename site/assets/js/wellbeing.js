@@ -74,6 +74,9 @@
   const f = (v, mm = m()) => (v == null ? "n/a" : `${S.fmt(v, mm.d)}${mm.unit}`);
   const fs = (v, mm = m()) => (v == null ? "n/a" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${S.fmt(Math.abs(v), mm.d)}${mm.unit === "%" ? " points" : ""}`);
   const nat = () => est(m().src, "all", 1, st.m);
+  /* unit shown after every chart title, so students always know what the numbers are */
+  const unitText = (chg, mm = m()) => (chg ? (mm.unit === "%" ? "change, percentage points" : `change in ${mm.key === "cantril" ? "ladder steps" : "rating points"}`) : S.lc(mm.scale));
+  const ttl = (id, chg, text) => { S.$(id).innerHTML = `${S.esc(text)} <span class="unit">${S.esc(unitText(chg))}</span>`; };
   /* better / worse than a reference, with interval screen */
   const judge = (v, se, ref, mm = m()) => {
     if (v == null || se == null) return SAME;
@@ -209,8 +212,8 @@
   /* ---------- activities ---------- */
   function activities() {
     const mm = m();
-    S.$("atitle").textContent = `${mm.label}, by activity${st.aper === "chg" ? ": change from 2010-13 to 2021" : st.aper === "all" ? "" : `, ${st.aper === "1" ? "2010-13" : "2021"}`}`;
-    if (isLife(mm)) { S.$("acts").innerHTML = lifeMsg("separate activities"); S.$("acap").innerHTML = ""; S.$("aper").hidden = true; return; }
+    ttl("atitle", st.aper === "chg", `${mm.label}, by activity${st.aper === "chg" ? ": change from 2010-13 to 2021" : st.aper === "all" ? "" : `, ${st.aper === "1" ? "2010-13" : "2021"}`}`);
+    if (isLife(mm)) { S.$("acts").innerHTML = lifeMsg("separate activities"); S.$("acap").innerHTML = ""; S.$("aper").hidden = true; S.howto("hw-acts", ""); return; }
     S.$("aper").hidden = false;
     const L = labs("tb", "acat"), all = est("tb", "all", 1, st.m);
     let rows;
@@ -219,6 +222,13 @@
     else rows = [...L.keys()].map((l) => dot(L.get(l), est("tb", "ap", l * 10 + Number(st.aper), st.m), all.est));
     rows = rows.filter((r) => r.v != null).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
     S.dots(S.$("acts"), rows, { lab: 220, ref: st.aper === "chg" ? 0 : all.est, zero: st.aper === "chg" || mm.unit === "%", d: mm.d, title: S.$("atitle").textContent });
+    /* how to read: worked example from the top row */
+    const t0 = rows[0], tl = rows[rows.length - 1], scale = mm.unit === "%" ? "percent of rated activities" : "average rating from 0 (not at all) to 6 (very)";
+    S.howto("hw-acts", !t0 ? "" : st.aper === "chg"
+      ? `<p>Each row is an activity. The <b>dot</b> is how much ${S.esc(mm.noun)} changed between 2010-13 and 2021 for that activity, and the <b>line through it</b> is its 95% interval, the range the true change very likely falls in. The vertical line marks no change: a row whose line crosses it may not have changed at all.</p>
+        <p><b>Example:</b> ${S.esc(t0.label)} changed by ${S.esc(t0.text)} (interval ${fs(t0.lo)} to ${fs(t0.hi)}).</p>`
+      : `<p>Each row is an activity, sorted from best to worst for ${S.esc(mm.noun)}. The <b>dot</b> is the ${scale} while people were doing it; the <b>line through the dot</b> is its 95% interval, the range the true value very likely falls in. The <b>dashed line</b> is the average over all rated activities (${f(all.est)}). Blue dots are clearly better than that average, rust dots clearly worse, gray dots not clearly different.</p>
+        <p><b>Example:</b> the top row, ${S.esc(t0.label)}, is ${S.esc(t0.text)} (interval ${f(t0.lo)} to ${f(t0.hi)}); the bottom row, ${S.esc(tl.label)}, is ${S.esc(tl.text)}. Hover over or tap any dot for its exact numbers.</p>`);
     S.$("acap").innerHTML = S.caption(`${st.aper === "chg" ? "Each dot is the change in the time-weighted average from 2010-13 to 2021, with its 95% interval; the line marks no change." : `Time-weighted averages: each rated activity counts by its length, so the value is the average for a minute of that activity. The line marks the average over all rated time (${f(all.est)}).`} Sorted best to worst. ${colorNote(st.aper === "chg" ? "no change" : "the all-activity average")}`, SRC);
   }
 
@@ -232,16 +242,16 @@
       return;
     }
     const all = est("tb", "all", 1, st.m).est;
-    S.$("ctitle").textContent = `${mm.label}, by who people were with`;
+    ttl("ctitle", false, `${mm.label}, by who people were with`);
     const crow = COMP.map(([g, l]) => dot(l, est("tb", g, 1, st.m), all));
     crow.push(dot("Interacting with someone", est("tb", "inter", 1, st.m), all), dot("Not interacting", est("tb", "inter", 2, st.m), all));
     S.dots(S.$("comp"), crow.filter((r) => r.v != null).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v)), { lab: 200, ref: all, zero: mm.unit === "%", d: mm.d, title: S.$("ctitle").textContent });
     S.$("ccap").innerHTML = S.caption(`Time-weighted averages for activities done with each kind of person (anyone present, so an activity can count in several rows). Interaction is the respondent's own report. The line is the all-activity average. ${colorNote("that average")}`, SRC);
-    S.$("ltitle").textContent = `${mm.label}, by place`;
+    ttl("ltitle", false, `${mm.label}, by place`);
     const L = labs("tb", "loc");
     S.dots(S.$("place"), [...L.keys()].map((l) => dot(clean(L.get(l)), est("tb", "loc", l, st.m), all)).filter((r) => r.v != null).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v)), { lab: 200, ref: all, zero: mm.unit === "%", d: mm.d, title: S.$("ltitle").textContent });
     S.$("lcap").innerHTML = S.caption(`Time-weighted averages by where the activity took place; travel is grouped by mode. ${colorNote("the all-activity average")}`, SRC);
-    S.$("htitle").textContent = `${mm.label}, by time of day`;
+    ttl("htitle", false, `${mm.label}, by time of day`);
     const ser = [[0, "Weekdays", S.NAVY], [1, "Weekends and holidays", S.GOLD]].map(([w, name, color]) => ({ name, color, pts: Array.from({ length: 24 }, (_, i) => (i + 4) % 24).map((h, i) => {
       const r = est("tb", "hw", h * 10 + w, st.m);
       return r && r.n >= 40 ? { x: i, y: r.est, lo: r.est - 1.96 * r.se, hi: r.est + 1.96 * r.se, tip: `${f(r.est)} (±${S.fmt(1.96 * r.se, mm.d)})` } : { x: i, y: null };
@@ -292,7 +302,7 @@
   /* ---------- groups ---------- */
   function groups() {
     const mm = m(), g = st.gdim, gl = GD.find(([k]) => k === g)[1], L = labs(mm.src, g);
-    S.$("gtitle").textContent = `${mm.label}, by ${gl.toLowerCase().replace("hispanic", "Hispanic")}${st.gper === "chg" ? ": change from 2010-13 to 2021" : st.gper === "all" ? "" : `, ${st.gper === "1" ? (mm.from2012 ? "2012-13" : "2010-13") : "2021"}`}`;
+    ttl("gtitle", st.gper === "chg", `${mm.label}, by ${gl.toLowerCase().replace("hispanic", "Hispanic")}${st.gper === "chg" ? ": change from 2010-13 to 2021" : st.gper === "all" ? "" : `, ${st.gper === "1" ? (mm.from2012 ? "2012-13" : "2010-13") : "2021"}`}`);
     const ref = st.gper === "chg" ? 0 : st.gper === "all" ? nat().est : est(mm.src, "period", Number(st.gper), st.m).est;
     const rows = [...L.keys()].map((l) => {
       const lab = clean(L.get(l));
@@ -308,7 +318,7 @@
   /* ---------- nine kinds of days ---------- */
   function kinds() {
     const mm = m(), all = nat().est;
-    S.$("ktitle").textContent = `${mm.label}, by the kind of day people had`;
+    ttl("ktitle", false, `${mm.label}, by the kind of day people had`);
     const rows = K.filter((r) => r.outcome === st.m).map((r) => {
       const p = S.PROFILES[r.k - 1];
       return { label: p.name, v: r.est, lo: r.est - 1.96 * r.se, hi: r.est + 1.96 * r.se, color: p.c, text: f(r.est),
@@ -326,13 +336,13 @@
     const all = est(mm.src, "all", 1, o).est;
     const vals = {}, R = {};
     Object.keys(S.STATES).forEach((fp) => { const r = est(mm.src, "state", Number(fp), o); R[fp] = r; vals[fp] = r ? r.est : null; });
-    S.$("mtitle").textContent = `${mm.label}, by state${adj ? " (adjusted for who lives there)" : ""}`;
+    ttl("mtitle", false, `${mm.label}, by state${adj ? " (adjusted for who lives there)" : ""}`);
     const tip = (fp) => { const r = R[fp]; return r ? `${S.STATES[fp].name}: ${f(r.est)} (95% interval ${f(r.est - 1.96 * r.se)} to ${f(r.est + 1.96 * r.se)})\nUnited States: ${f(all)}\n${S.int(r.n)} ${isLife(mm) ? "people" : "rated activities"}` : S.STATES[fp].name; };
     S.tileMap(S.$("map"), vals, { tip, d: mm.d, title: S.$("mtitle").textContent, vname: mm.label });
     S.$("mcap").innerHTML = `${canAdj ? "" : "Adjusted values are available for happy, meaningful, stressed and the life ladder. "}Darker: a higher value${mm.up ? " (better)" : " (worse)"}. Six equal-width color classes from the lowest to the highest state; four years pooled, so small states rest on a few hundred people.`;
     const rows = Object.keys(S.STATES).filter((fp) => R[fp]).map((fp) => ({ ...dot(S.STATES[fp].name, R[fp], all), id: Number(fp) })).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
     S.dots(S.$("rank"), rows, { lab: 150, ref: all, zero: false, rh: 20, d: mm.d, title: `States ranked: ${mm.label}` });
-    S.$("rtitle").textContent = `${mm.label}, by region and division${adj ? " (adjusted)" : ""}`;
+    ttl("rtitle", false, `${mm.label}, by region and division${adj ? " (adjusted)" : ""}`);
     const rr = [];
     [...labs(mm.src, "reg").keys()].forEach((l) => rr.push(dot(clean(labs(mm.src, "reg").get(l)), est(mm.src, "reg", l, o), all, { bold: true })));
     [...labs(mm.src, "div").keys()].forEach((l) => rr.push(dot(`· ${labs(mm.src, "div").get(l)}`, est(mm.src, "div", l, o), all)));

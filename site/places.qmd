@@ -18,8 +18,8 @@ title: "States"
     <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
   <div class="grid2">
-    <div class="panel" data-fig><h2 id="mtitle"></h2><div id="map"></div><p class="cap" id="mcap"></p></div>
-    <div class="panel" data-fig><h2>Ranked, with 95% intervals</h2><div id="rank" style="max-height:640px;overflow-y:auto"></div></div>
+    <div class="panel" data-fig><h2 id="mtitle"></h2><details class="howto" id="hw-map"><summary>How to read this chart</summary><div class="howto-body"></div></details><div id="map"></div><p class="cap" id="mcap"></p></div>
+    <div class="panel" data-fig><h2>Ranked, with 95% intervals <span class="unit" id="runit"></span></h2><div id="rank" style="max-height:640px;overflow-y:auto"></div></div>
   </div>
   <div class="panel" data-fig>
     <div class="ctl"><label for="state">State profile<select id="state"></select></label></div>
