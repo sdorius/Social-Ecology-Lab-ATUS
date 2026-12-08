@@ -68,6 +68,9 @@
     adj: S.param("adj") === "1" ? "1" : "0",
     pa: S.param("pa") || "x1", pb: S.param("pb") || "x2",
   };
+  /* tabs; an older link with gdim, gper or profiles opens Groups, one with adj opens States */
+  const TABS = ["acts", "context", "groups", "kinds", "states"];
+  st.tab = TABS.includes(S.param("tab")) ? S.param("tab") : S.param("gdim") || S.param("gper") || S.param("pa") ? "groups" : S.param("adj") ? "states" : "acts";
 
   /* ---------- formatting ---------- */
   const m = () => M[st.m];
@@ -130,7 +133,7 @@
     return t.length ? t.join(", ") : "everyone";
   };
 
-  function save() { S.setParams({ m: st.m, aper: st.aper === "all" ? "" : st.aper, gdim: st.gdim === "agegrp" ? "" : st.gdim, gper: st.gper === "all" ? "" : st.gper, adj: st.adj === "1" ? "1" : "", pa: pstr(P.pa), pb: pstr(P.pb) }); }
+  function save() { S.setParams({ m: st.m, aper: st.aper === "all" ? "" : st.aper, gdim: st.gdim === "agegrp" ? "" : st.gdim, gper: st.gper === "all" ? "" : st.gper, tab: st.tab === "acts" ? "" : st.tab, adj: st.adj === "1" ? "1" : "", pa: pstr(P.pa), pb: pstr(P.pb) }); }
 
   /* ---------- measure description and glance ---------- */
   function header() {
@@ -349,8 +352,30 @@
     S.dots(S.$("regions"), rr, { lab: 190, ref: all, zero: false, d: mm.d, title: S.$("rtitle").textContent });
   }
 
+  /* only the open tab is drawn (hidden charts have no width); switching tabs draws the new one */
+  const PANE = { acts: [() => activities()], context: [() => context()], groups: [() => groups(), () => profile()], kinds: [() => kinds()], states: [() => geo()] };
+  const tabOff = (t) => { const b = S.$("wbtabs").querySelector(`[data-tab="${t}"]`); return !b || b.classList.contains("feat-off"); };
+  function pane() {
+    if (tabOff(st.tab) && !S.isAdmin()) st.tab = TABS.find((t) => !tabOff(t)) || st.tab;
+    S.$("wbtabs").querySelectorAll("[data-tab]").forEach((b) => { const on = b.dataset.tab === st.tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll(".tabpane").forEach((p) => { p.hidden = p.dataset.tab !== st.tab; });
+    PANE[st.tab].forEach((fn) => fn());
+  }
+  S.$("wbtabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (!b || b.dataset.tab === st.tab) return;
+    st.tab = b.dataset.tab; pane(); save();
+  });
+  S.$("wbtabs").addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const vis = TABS.filter((t) => !tabOff(t) || S.isAdmin()), i = vis.indexOf(st.tab);
+    st.tab = vis[(i + (e.key === "ArrowRight" ? 1 : vis.length - 1)) % vis.length]; pane(); save();
+    S.$("wbtabs").querySelector(`[data-tab="${st.tab}"]`).focus();
+  });
+  document.addEventListener("sel-features", () => { if (tabOff(st.tab) && !S.isAdmin()) pane(); });
+
   function draw() {
-    header(); insights(); activities(); context(); profile(); groups(); kinds(); geo();
+    header(); insights(); pane();
     const mm = m();
     S.$("cap").innerHTML = S.caption(`ATUS Well-Being Module: 41,467 people aged 15+ in 2010, 2012, 2013 and March-December 2021, each rating three randomly chosen activities from their diary day. ${isLife(mm) ? "Life-level items use the respondent weight (WUFINLWGT)." : "Activity, company, place and hour charts use the time weight (activity weight × activity length); groups, profiles, kinds of days and states use the person-day weight."} 95% intervals from the 160 successive-difference replicate weights, except the profile builder (approximate). Blue and rust mark values better or worse than the comparison; this is a screen, not a formal test, and with many comparisons a few will differ by chance.`, SRC);
     save();

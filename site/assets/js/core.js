@@ -784,10 +784,11 @@ window.SEL = (() => {
       if (!t && el.dataset.fig && el.dataset.fig !== "true") t = el.dataset.fig;
       if (!t) {
         /* heading filled in later by the page script: name it after its section heading */
-        let top = el;
-        while (top.parentElement && top.parentElement !== main) top = top.parentElement;
-        let s = top.previousElementSibling;
-        while (s && s.tagName !== "H2") s = s.previousElementSibling;
+        let s = null;
+        for (let a = el; a && a !== main && !s; a = a.parentElement) {
+          s = a.previousElementSibling;
+          while (s && s.tagName !== "H2") s = s.previousElementSibling;
+        }
         const sec = s ? s.textContent.replace(/\s+/g, " ").trim() : "";
         if (sec) { const k = `sec:${sec}`; secN[k] = (secN[k] || 0) + 1; t = `${sec}${secN[k] > 1 ? ` (${secN[k]})` : ""}`; }
       }
@@ -823,7 +824,12 @@ window.SEL = (() => {
     const main = document.querySelector("main .sel");
     if (!main) return;
     /* a section heading (and its hints) goes when everything under it is off */
-    main.querySelectorAll(":scope > h2").forEach((h) => {
+    /* a tab goes when everything in its pane is off */
+    main.querySelectorAll(".tabpane[data-tab]").forEach((p) => {
+      const b = main.querySelector(`.tabbar [data-tab="${p.dataset.tab}"]`), f = [...p.querySelectorAll("[data-feat]")];
+      if (b) b.classList.toggle("feat-off", f.length > 0 && f.every((e) => e.classList.contains("feat-off")));
+    });
+    main.querySelectorAll(":scope > h2, :scope > .tabpane > h2").forEach((h) => {
       const sec = [];
       let s = h.nextElementSibling, any = false, all = true;
       while (s && s.tagName !== "H2" && !s.matches(".nextprev")) {

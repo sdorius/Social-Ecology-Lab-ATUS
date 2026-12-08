@@ -192,7 +192,7 @@ title: "Curriculum"
     <div class="body">
       <p><b>You will be able to:</b> find the states with the most stress, the least happiness and the highest life ratings; tell a real difference from a small-sample fluke; and separate a place from the people who live there.</p>
       <ol>
-        <li>Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and scroll to <i>Where people live</i>. Read the map, then the ranking with its intervals.</li>
+        <li>Open <a href="wellbeing.html?m=stress&amp;tab=states">Well-being: Stressed</a> and choose the <i>Where people live</i> tab. Read the map, then the ranking with its intervals.</li>
         <li>Switch to <b>Adjusted</b>. This gives every state the same mix of age, sex, race, education, income, work and family, so what is left is closer to the place itself.</li>
         <li>Repeat for <a href="wellbeing.html?m=happy">Happy</a> and the <a href="wellbeing.html?m=cantril">Life ladder</a>.</li>
       </ol>
@@ -211,7 +211,7 @@ title: "Curriculum"
       <p><b>You will be able to:</b> tell activities that make people happy from activities that merely lower stress, and describe how places and company shape how a moment feels.</p>
       <p><b>Not stressed is not the same as happy.</b> Work is one of the most stressful activities people rate. Switching from work to TV lowers stress a lot, but TV is also one of the least meaningful activities. Other ways to spend the evening lower stress just as much <i>and</i> raise happiness and meaning:</p>
       <div id="wbafter"></div>
-      <p><b>Places and people matter too.</b> Open <a href="wellbeing.html?m=happy">Well-being</a> and read <i>Who you're with, where and when</i> for Happy, then for Stressed and Meaningful.</p>
+      <p><b>Places and people matter too.</b> Open <a href="wellbeing.html?m=happy&amp;tab=context">Well-being</a> and choose the <i>With whom, where, when</i> tab for Happy, then for Stressed and Meaningful.</p>
       <div id="wbplace"></div>
       <div class="say"><b>Health-careers connection.</b> Counselors use <i>behavioral activation</i>, scheduling pleasant and meaningful activities, as an evidence-based treatment for depression. Physical therapists see that sports and exercise rank near the top for happiness and meaning. Hospital administrators may notice that time with coworkers and time at the workplace rate among the most stressful hours of the day.</div>
       <p><b>Do this:</b> on <a href="wellbeing.html?m=meaning">Well-being</a>, switch the measure between Stressed, Happy and Meaningful and list three ways to spend an evening that score well on all three.</p>
@@ -224,7 +224,7 @@ title: "Curriculum"
     <div class="body">
       <p><b>You will be able to:</b> describe how income and education relate to daily feelings and to life ratings, and explain why these associations are not a promise about your own future.</p>
       <ol>
-        <li>Open <a href="wellbeing.html?m=happy&gdim=incband">Well-being: Happy by family income</a> (section <i>Across groups and over time</i>).</li>
+        <li>Open <a href="wellbeing.html?m=happy&gdim=incband">Well-being: Happy by family income</a> (the <i>Groups and profiles</i> tab).</li>
         <li>Switch the measure to <b>Stressed</b>, then <b>Life ladder</b>, then <b>Struggling</b> and <b>Health fair or poor</b>, keeping income selected.</li>
         <li>Change <i>Group by</i> to <b>Education (25+)</b> and repeat.</li>
       </ol>
