@@ -137,10 +137,37 @@
     const n = nat(), p1 = est(mm.src, "period", 1, st.m), p2 = est(mm.src, "period", 2, st.m);
     const dv = p1 && p2 ? p2.est - p1.est : null, dse = p1 && p2 ? Math.sqrt(p1.se ** 2 + p2.se ** 2) : null;
     const dcol = judge(dv, dse, 0);
+    /* plain-language reading of the national figure */
+    const yrs = mm.from2012 ? "2012, 2013 and 2021" : "2010, 2012, 2013 and 2021", early = mm.from2012 ? "2012-13" : "2010-13";
+    const lo = n.est - 1.96 * n.se, hi = n.est + 1.96 * n.se;
+    let what, outOf = "";
+    const PCT = {
+      uidx: "of the activities people rated were unpleasant: the strongest bad feeling (sadness, stress or pain) outweighed happiness.",
+      thrive: "of people put their life at step 9 or 10 on a 0-10 ladder, near the best possible life.",
+      suffer: "of people put their life at step 4 or below on a 0-10 ladder, in the lower half.",
+      rested: "of people woke up feeling very or somewhat rested on their diary day.",
+      fairpoor: "of people rated their own health as fair or poor rather than good, very good or excellent." };
+    if (mm.unit === "%") what = `About ${f(n.est)} ${PCT[mm.key]}`;
+    else {
+      const max = mm.key === "cantril" ? 10 : 6, r = n.est / max;
+      const where = r < 0.15 ? "close to the bottom of the scale" : r < 0.4 ? "below the middle of the scale" : r < 0.6 ? "near the middle of the scale" : r < 0.85 ? "above the middle of the scale" : "near the top of the scale";
+      outOf = ` <span class="wbof">out of ${max}</span>`;
+      what = mm.key === "cantril"
+        ? `On a ladder from 0 (the worst possible life) to 10 (the best), the average American put their life at step ${f(n.est)}, ${where}.`
+        : `Asked ${({ happy: "how happy they felt during", meaning: "how meaningful they found", stress: "how stressed they felt during", sad: "how sad they felt during", tired: "how tired they felt during", pain: "how much pain they felt during" })[mm.key]} everyday activities, from 0 (${mm.key === "pain" ? "no pain" : "not at all"}) to 6 (${mm.key === "pain" ? "a lot" : "very"}), people averaged ${f(n.est)}: ${where}.`;
+    }
+    const moe = `Because this comes from a sample of people, not everyone, the true national figure is very likely between ${f(lo)} and ${f(hi)}.`;
+    const dir = dv == null ? "" : Math.abs(dv) < 0.5 * 10 ** -mm.d ? "about the same" : (dv > 0 ? "up" : "down");
+    const verdict = dcol === SAME
+      ? `The change is smaller than the margin of error, so it could be chance: the survey can't tell it apart from no change at all.`
+      : `The change is larger than the margin of error, so it is very likely real: ${S.lc(mm.noun)} ${dcol === BETTER ? "moved in the better direction" : "moved in the worse direction"}${mm.up ? "" : ` (for ${S.lc(mm.noun)}, lower is better)`}.`;
     S.$("glance").innerHTML = `
-      <div class="stile"><div class="big">${f(n.est)}</div><div>all four years</div><div class="cap">95% interval ±${S.fmt(1.96 * n.se, mm.d)}<span class="tech"> · n = ${S.int(n.n)}</span></div></div>
-      <div class="stile"><div class="big">${f(p1.est)} → ${f(p2.est)}</div><div>${mm.from2012 ? "2012-13" : "2010-13"} to 2021</div><div class="cap">2021 covers March-December</div></div>
-      <div class="stile" style="--c:${dcol}"><div class="big">${fs(dv)}</div><div>change</div><div class="cap">${dcol === SAME ? "within the margin of error" : dcol === BETTER ? "better, beyond the margin of error" : "worse, beyond the margin of error"}<span class="tech"> · SE ${S.fmt(dse, mm.d + 1)}</span></div></div>`;
+      <div class="stile"><div class="wbk">The typical American</div><div class="big">${f(n.est)}${outOf}</div>
+        <p>${what}</p><p class="cap">${moe} Average of ${yrs}.<span class="tech"> 95% CI ${f(lo)} to ${f(hi)} · SE ${S.fmt(n.se, mm.d + 1)} · n = ${S.int(n.n)}</span></p></div>
+      <div class="stile"><div class="wbk">Before and after the pandemic began</div><div class="big">${f(p1.est)} → ${f(p2.est)}</div>
+        <p>${mm.unit === "%" ? `The share was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.` : `The average was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.`}</p><p class="cap">The 2021 survey ran from March to December, about a year into the COVID-19 pandemic; the module was not asked between 2014 and 2020.</p></div>
+      <div class="stile" style="--c:${dcol}"><div class="wbk">Did it really change?</div><div class="big">${fs(dv)}</div>
+        <p>${dir === "about the same" ? "About the same." : `${dir === "up" ? "Up" : "Down"} by ${fs(Math.abs(dv)).replace(/^\+/, "")}${mm.unit === "%" ? "" : " on the scale"}.`} ${verdict}</p><p class="cap">Each year surveys different people, so small differences between years can happen by chance.<span class="tech"> Difference SE ${S.fmt(dse, mm.d + 1)}; SDR replicate weights.</span></p></div>`;
   }
 
   /* ---------- insights computed from the estimates ---------- */

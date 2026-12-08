@@ -383,3 +383,10 @@ details.ans p, details.ans div { margin-top: 6px; font-size: 14px; }
 .bdsticky { position: sticky; top: 0; z-index: 20; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 6px; padding: 7px 12px; margin: 10px 0; font-size: 14px; box-shadow: 0 2px 6px rgba(36, 63, 96, .08); }
 .bdribbon { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 1px; }
 .bdribbon div { text-align: center; font-size: 11px; font-weight: 700; padding: 5px 0; border-radius: 2px; }
+/* Well-being "At a glance": larger cards stacked in one column, with plain-language text */
+.sel #glance { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sel #glance .stile { padding: 12px 15px; font-size: 14.5px; gap: 4px; }
+.sel #glance .stile p { margin: 0; line-height: 1.45; }
+.sel #glance .big { font-size: 27px; }
+.sel #glance .wbof { font-size: 15px; font-weight: 600; color: var(--muted); }
+.sel #glance .wbk { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
