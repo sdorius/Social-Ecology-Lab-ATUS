@@ -15,7 +15,7 @@
     { k: 8, label: "Travel", ex: "driving, commuting, riding, walking somewhere", c: "#4a5058", acts: [11] },
   ];
   const ME = [
-    { k: "sex", label: "Sex", opts: ["Prefer not to say", "Man", "Woman"] },
+    { k: "sex", label: "Sex", opts: ["Prefer not to say", "Male", "Female"] },
     { k: "race", label: "Race and Hispanic origin", opts: ["Prefer not to say", "Hispanic", "White, non-Hispanic", "Black, non-Hispanic", "Asian, non-Hispanic", "Other or multiple, non-Hispanic"] },
     { k: "school", label: "School", opts: ["Prefer not to say", "In high school", "In college or university", "Not enrolled"] },
     { k: "emp", label: "Paid job", opts: ["Prefer not to say", "Yes, I have a job", "No paid job"] },
