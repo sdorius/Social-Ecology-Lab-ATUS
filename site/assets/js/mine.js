@@ -5,8 +5,8 @@
 (async () => {
   "use strict";
   const S = window.SEL, M = window.MYDAY, CAT = M.CAT, half = M.half;
-  let MOD, PR;
-  try { [MOD, PR] = await Promise.all([S.csv("lpa_model"), S.csv("lpa_profiles")]); } catch (e) { S.fail(e); return; }
+  let MOD, PR, WE, WK;
+  try { [MOD, PR, WE, WK] = await Promise.all([S.csv("lpa_model"), S.csv("lpa_profiles"), S.csv("wb_est"), S.csv("wb_kind")]); } catch (e) { S.fail(e); return; }
   const P = S.PROFILES;
   const st = M.load();
   const save = () => M.save(st);
@@ -119,7 +119,69 @@
         ${o.filter((x) => x.v >= 0.01).slice(0, 4).map((x) => `<div style="display:grid;grid-template-columns:190px 1fr 42px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0"><span><span class="num" style="--c:${x.p.c}">${x.p.k}</span>${S.esc(x.p.short)}</span><div class="meter"><i style="width:${100 * x.v}%;background:${x.p.c}"></i></div><span style="text-align:right">${S.fmt(100 * x.v, 0)}%</span></div>`).join("")}
         ${n < 23 ? `<p class="cap">${S.fmt(24 - n, 1)} hours are not filled in, so this is rougher than it could be.</p>` : ""}</div>`;
     }).join("");
+    feel();
   }
+
+  /* ---------- 4. how days like yours felt (Well-Being Module) ---------- */
+  const MS = [{ o: "happy", label: "Happy", up: true }, { o: "stress", label: "Stressed", up: false }, { o: "meaning", label: "Meaningful", up: true }];
+  const est = (src, gvar, level, o) => WE.find((r) => r.src === src && r.gvar === gvar && String(r.level) === String(level) && r.outcome === o);
+  const kind = (k, o) => WK.find((r) => Number(r.k) === k && r.outcome === o);
+  /* rated activity groups (tb acat) for each painted item; groups with several codes are pooled by the number of rated episodes */
+  const ACT = { work: [1], educ: [9], hh: [4, 5, 6], care: [7, 8], shop: [10], eat: [12], tv: [14], leis: [13, 15, 16, 17, 18, 19, 20], trav: [2, 3] };
+  const actRate = (key, o) => {
+    let s = 0, w = 0;
+    ACT[key].forEach((a) => { const r = est("tb", "acat", a, o); if (r) { s += r.est * r.n; w += r.n; } });
+    return w ? s / w : null;
+  };
+  const AGES = [[15, 24], [25, 34], [35, 44], [45, 54], [55, 64], [65, 74], [75, 200]];
+  const ageGrp = () => {
+    const a = Number(st.me.age);
+    if (!a || a < 15) return null;
+    const i = AGES.findIndex(([lo, hi]) => a >= lo && a <= hi);
+    return i < 0 ? null : { level: i + 1, label: i === 6 ? "75+" : `${AGES[i][0]}–${AGES[i][1]}` };
+  };
+  const f2 = (v) => S.fmt(v, 2);
+  /* plain verdict: a gap beyond the 95% margin of error (and at least 0.05 points) */
+  const verdict = (v, se, ref, up) => {
+    if (Math.abs(v - ref) <= 1.96 * se || Math.abs(v - ref) < 0.05) return `<span style="color:var(--muted);white-space:nowrap">about average</span>`;
+    const better = up ? v > ref : v < ref;
+    return `<b style="color:${better ? "#2a7a3b" : "#a3402e"};white-space:nowrap">${v > ref ? "higher" : "lower"}</b>`;
+  };
+  const NAME = { work: "work", educ: "school", hh: "housework", care: "caring for others", shop: "shopping and errands", eat: "eating and drinking", tv: "TV", leis: "other free time", trav: "travel" };
+  const KEYS = ["sleep", "pcare", "work", "educ", "hh", "care", "shop", "eat", "tv", "leis", "trav"];
+  function feel() {
+    const ag = ageGrp();
+    S.$("feel").innerHTML = [["wk", "Your weekday"], ["sat", "Your Saturday"]].map(([w, t]) => {
+      const n = st[w].filter((v) => v).length / 2;
+      if (n < 16) return `<div class="panel"><h3>${t}</h3><p class="cap">Fill in at least 16 of the 24 hours to see how days like this felt.</p></div>`;
+      const it = items(w), pp = post(it), top = P.map((p, i) => ({ p, v: pp[i] })).sort((a, b) => b.v - a.v)[0].p;
+      /* A. people whose whole day was this kind */
+      const rowsA = MS.map((m) => {
+        const r = kind(top.k, m.o), all = est("pd", "all", 1, m.o), pg = ag && est("pd", "agegrp", ag.level, m.o);
+        return `<tr><td>${m.label}</td><td class="n"><b>${f2(r.est)}</b></td><td class="n">${f2(all.est)}</td>${ag ? `<td class="n">${pg ? f2(pg.est) : "n/a"}</td>` : ""}<td>${verdict(r.est, Math.hypot(r.se, all.se), all.est, m.up)}</td></tr>`;
+      }).join("");
+      /* B. the student's own mix of waking activities, hour for hour */
+      const hrs = {};
+      KEYS.forEach((k, i) => { if (ACT[k] && it[i] > 0) hrs[k] = it[i]; });
+      const tot = Object.values(hrs).reduce((a, b) => a + b, 0);
+      let rowsB = "", hiLo = "";
+      if (tot >= 2) {
+        rowsB = MS.map((m) => {
+          const mine = Object.entries(hrs).reduce((s, [k, h]) => s + h * actRate(k, m.o), 0) / tot, all = est("tb", "all", 1, m.o);
+          return `<tr><td>${m.label}</td><td class="n"><b>${f2(mine)}</b></td><td class="n">${f2(all.est)}</td><td>${verdict(mine, 0.03, all.est, m.up)}</td></tr>`;
+        }).join("");
+        const rk = Object.keys(hrs).filter((k) => hrs[k] >= 0.5).map((k) => ({ k, v: actRate(k, "happy") })).sort((a, b) => b.v - a.v);
+        if (rk.length > 1) hiLo = `<p class="cap">Of the things you spend at least half an hour on, people rated <b>${NAME[rk[0].k]}</b> happiest (${f2(rk[0].v)}) and <b>${NAME[rk[rk.length - 1].k]}</b> least happy (${f2(rk[rk.length - 1].v)}).</p>`;
+      }
+      return `<div class="panel" style="border-top:5px solid ${top.c}"><h3>${t}</h3>
+        <p><b>People whose day looked like yours.</b> Americans whose whole day was <span class="num" style="--c:${top.c}">${top.k}</span><b>${S.esc(top.name)}</b> rated moments of that day like this (0 = not at all, 6 = very):</p>
+        <table class="t"><thead><tr><th>Feeling</th><th class="n">Days like yours</th><th class="n">All days</th>${ag ? `<th class="n">Age ${ag.label}</th>` : ""}<th></th></tr></thead><tbody>${rowsA}</tbody></table>
+        ${rowsB ? `<p style="margin-top:14px"><b>Your mix of activities.</b> How people rated the activities in the ${S.fmt(tot, 1)} waking hours you painted, weighted by your hours (sleep and grooming were never rated):</p>
+        <table class="t"><thead><tr><th>Feeling</th><th class="n">Your mix</th><th class="n">Average hour</th><th></th></tr></thead><tbody>${rowsB}</tbody></table>${hiLo}` : ""}
+        ${ag ? "" : `<p class="cap">Type your age in step 1 to add people your age.</p>`}</div>`;
+    }).join("");
+  }
+  S.$("fcap").innerHTML = S.caption("These numbers describe other people's days, not yours. In the Well-Being Module (2010, 2012, 2013 and 2021), each American rated how they felt during three randomly chosen activities of one diary day, from 0 (not at all) to 6 (very). <b>Days like yours</b> averages the ratings of people whose diary day matched your kind of day (each diary counts in proportion to how likely it belongs to that kind). <b>Your mix</b> weights the average rating of each activity by your hours: free time other than TV pools socializing, relaxing, games, reading, arts, sports and religious activities as Americans typically mix them, housework pools cleaning, cooking and other chores, and travel pools commuting and other trips. <b>Higher</b> or <b>lower</b> means the gap is bigger than the 95% margin of error; green marks the better side (more happiness or meaning, less stress). See the <a href=\"wellbeing.html\">Well-being</a> page for groups, activities and states.");
 
   S.$("cap").innerHTML = S.caption("Your kind of day is estimated with the latent profile model behind the Kinds of Days page. Meals and personal care, housework and errands, and free time are split into the model's finer groups using your TV hours and errands answer, so the result is a rough guide.");
   save(); paint(); types();

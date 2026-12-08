@@ -43,6 +43,11 @@ title: "My day"
   <div class="grid2" id="types"></div>
   <div class="ctl" style="margin-top:10px"><a class="btn primary" href="compare.html">Compare your day with other people →</a><a class="btn" href="days.html">See the nine kinds of days</a></div>
   <p class="cap" id="cap"></p>
+
+  <h2 style="margin-top:28px">4. How days like yours felt</h2>
+  <p class="plain">The survey also asked thousands of Americans how happy, stressed and meaningful their day felt. Here is how people whose days looked like yours rated them, and how people rated the activities you spend your time on. This describes other people's days; it is not a prediction of how you feel.</p>
+  <div class="grid2" id="feel"></div>
+  <p class="cap" id="fcap"></p>
 </div>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/myday-common.js"></script>
