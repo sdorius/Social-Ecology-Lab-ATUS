@@ -214,7 +214,7 @@ title: "Curriculum"
       <p><b>Places and people matter too.</b> Open <a href="wellbeing.html?m=happy">Well-being</a> and read <i>Who you're with, where and when</i> for Happy, then for Stressed and Meaningful.</p>
       <div id="wbplace"></div>
       <div class="say"><b>Health-careers connection.</b> Counselors use <i>behavioral activation</i>, scheduling pleasant and meaningful activities, as an evidence-based treatment for depression. Physical therapists see that sports and exercise rank near the top for happiness and meaning. Hospital administrators may notice that time with coworkers and time at the workplace rate among the most stressful hours of the day.</div>
-      <p><b>Do this:</b> open <a href="bestday.html">Build your best day</a>. Try the <b>Calm</b> starting point, then <b>Joyful</b>. Compare the activities, places and company of the two lifestyles.</p>
+      <p><b>Do this:</b> on <a href="wellbeing.html?m=meaning">Well-being</a>, switch the measure between Stressed, Happy and Meaningful and list three ways to spend an evening that score well on all three.</p>
       <div class="check" id="q10"></div>
     </div>
   </details>

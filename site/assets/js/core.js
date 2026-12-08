@@ -463,7 +463,7 @@ window.SEL = (() => {
   const PAGES = [
     ["index.html", "Overview"], ["mine.html", "My day"], ["trends.html", "Trends over time"], ["groups.html", "Compare groups"],
     ["persona.html", "Persona builder"], ["rhythm.html", "Daily rhythm"], ["places.html", "States"], ["activities.html", "Activities and feelings"],
-    ["days.html", "The nine kinds of days"], ["compare.html", "Compare your day"], ["wellbeing.html", "Well-being"], ["bestday.html", "Build your best day"], ["learn.html", "Curriculum"], ["cases.html", "Use cases"], ["about.html", "About the data"],
+    ["days.html", "The nine kinds of days"], ["compare.html", "Compare your day"], ["wellbeing.html", "Well-being"], ["learn.html", "Curriculum"], ["cases.html", "Use cases"], ["about.html", "About the data"],
   ];
   function wayfinding() {
     const here = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();

@@ -142,7 +142,7 @@
       think: "Iowa's sample is much smaller than Illinois'. If two states have the same true value, which is more likely to appear at an extreme of the ranking?" },
     { id: "I8", level: "Intermediate", feat: "Well-being", title: "After work: TV, or something else?",
       why: "Lower stress is not the same as more happiness. What is the best way to spend an evening?",
-      steps: [`Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and read <i>By activity</i>.`, "Switch the measure to Happy, then Meaningful, and follow Working, Watching TV, Socializing and Sports.", `Try <a href="bestday.html">Build your best day</a> with the Calm and the Joyful starting points.`],
+      steps: [`Open <a href="wellbeing.html?m=stress">Well-being: Stressed</a> and read <i>By activity</i>.`, "Switch the measure to Happy, then Meaningful, and follow Working, Watching TV, Socializing and Sports."],
       q: "Compared with working, how do TV and sports or exercise rate on stress, happiness and meaning?",
       a: (() => { const a = (k, o) => S.fmt(wv("tb", "acat", k, o).est, 2); return `Working: stress ${a(1, "stress")}, happy ${a(1, "happy")}, meaning ${a(1, "meaning")}. TV: stress ${a(14, "stress")}, happy ${a(14, "happy")}, meaning ${a(14, "meaning")}. Sports and exercise: stress ${a(19, "stress")}, happy ${a(19, "happy")}, meaning ${a(19, "meaning")}. TV removes the stress of work but adds little happiness and loses meaning; exercise (and socializing, ${a(13, "happy")} happy, ${a(13, "meaning")} meaning) removes the stress and adds both.`; })(),
       think: "People who exercise after work may be healthier or have more free time to begin with. How would you design a study to find out whether exercise itself changes how the evening feels?" },
@@ -158,12 +158,13 @@
       q: "Describe how income relates to daily happiness and to the life ladder, and how education relates to daily stress. What could explain the education pattern besides education itself?",
       a: (() => { const lo = wv("rs", "incband", 1, "cantril"), hi = wv("rs", "incband", 6, "cantril"), hl = wv("pd", "incband", 1, "happy"), hh = wv("pd", "incband", 6, "happy"), s2 = wv("pd", "ed25", 2, "stress"), s5 = wv("pd", "ed25", 5, "stress"); return `Life ladder rises steadily with income, from ${S.fmt(lo.est, 2)} (under $25k) to ${S.fmt(hi.est, 2)} ($150k+), while daily happiness barely moves (${S.fmt(hl.est, 2)} to ${S.fmt(hh.est, 2)}). Stress is ${S.fmt(s5.est, 2)} for graduate-degree holders against ${S.fmt(s2.est, 2)} for high school graduates. Explanations other than schooling: age (less-educated groups are older, and older people report less stress), employment and demanding jobs, and income itself.`; })(),
       think: "Write one sentence a pre-med advisor could honestly tell a student about income, education and well-being, without implying cause." },
+    /* Build your best day is turned off for now (2026-12-08); restore A6 with the page.
     { id: "A6", level: "Advanced", feat: "Build your best day", title: "Design your best day, then critique it",
       why: "Turn the data into a plan for your own life, and judge how much the plan can be trusted.",
       steps: [`Open <a href="bestday.html">Build your best day</a>. Set your circumstances (for example, age 15-34).`, "Spend the budget the way you would choose. Note what you gave up.", "Read what the closest real days look like: activities, hours, company, places and moves.", "Read the 'Read with care' box."],
       q: "Write three habits suggested by your matched lifestyle and, for each, one reason the association might not hold for you.",
       a: "Self-assessed. A strong answer names concrete habits from the charts (for example, more time with friends in the evening, exercise on more days a week, less TV after work), each with a number, and gives a specific alternative explanation for each: health, income, job flexibility, personality or answer style, or the fact that each person reported only one day.",
-      think: "The budget stops you from asking for a perfect day. Why is that a more realistic way to think about well-being than maximizing every feeling?" },
+      think: "The budget stops you from asking for a perfect day. Why is that a more realistic way to think about well-being than maximizing every feeling?" }, */
   ];
 
   const KEY = "sel-atus-cases";

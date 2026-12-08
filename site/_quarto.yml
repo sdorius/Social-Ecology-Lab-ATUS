@@ -47,8 +47,9 @@ website:
         menu:
           - text: "How people feel"
             href: wellbeing.qmd
-          - text: "Build your best day"
-            href: bestday.qmd
+          # Build your best day turned off 2026-12-08; rename _bestday.qmd back to restore
+          # - text: "Build your best day"
+          #   href: bestday.qmd
       - text: Learn
         menu:
           - text: "Curriculum"
