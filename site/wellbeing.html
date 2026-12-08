@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="quarto-1.10.18" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+
+
+<title>Well-being – ATUS Explorer</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+<!-- htmldependencies:E3FAD763 -->
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<meta name="theme-color" content="#243f60">
+<meta name="description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">
+<meta property="og:description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">
+<meta name="twitter:description" content="How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.">
+
+
+<link rel="stylesheet" href="assets/css/explorer.css" />
+</head>
+
+<body>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="/index.html">
+    <span class="navbar-title">ATUS Explorer</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+  aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation"
+  onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="/index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="/mine.html"> 
+<span class="menu-text">My day</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-explore" role="link" data-bs-toggle="dropdown" aria-expanded="false" >
+ <span class="menu-text">Explore</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-explore">    
+        <li>
+    <a class="dropdown-item" href="/trends.html">
+ <span class="dropdown-text">Trends over time</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/groups.html">
+ <span class="dropdown-text">Compare groups</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/persona.html">
+ <span class="dropdown-text">Persona builder</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/rhythm.html">
+ <span class="dropdown-text">Daily rhythm</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/places.html">
+ <span class="dropdown-text">States</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/activities.html">
+ <span class="dropdown-text">Activities and feelings</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-kinds-of-days" role="link" data-bs-toggle="dropdown" aria-expanded="false" >
+ <span class="menu-text">Kinds of Days</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-kinds-of-days">    
+        <li>
+    <a class="dropdown-item" href="/days.html">
+ <span class="dropdown-text">The nine kinds of days</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/compare.html">
+ <span class="dropdown-text">Compare your day</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-well-being" role="link" data-bs-toggle="dropdown" aria-expanded="false" >
+ <span class="menu-text">Well-being</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-well-being">    
+        <li>
+    <a class="dropdown-item" href="/wellbeing.html">
+ <span class="dropdown-text">How people feel</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learn" role="link" data-bs-toggle="dropdown" aria-expanded="false" >
+ <span class="menu-text">Learn</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-learn">    
+        <li>
+    <a class="dropdown-item" href="/learn.html">
+ <span class="dropdown-text">Curriculum</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="/cases.html">
+ <span class="dropdown-text">Use cases and exercises</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="/about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<a class="skip-link" href="#quarto-document-content">Skip to main content</a>
+<div class="sel-masthead" id="sel-masthead">
+  <img class="sel-mark" src="assets/brand/sel-logo-mark.png" alt="Social Ecology Lab logo">
+  <span class="sel-lab"><a href="https://faculty.sites.iastate.edu/sdorius/social-ecology-lab">Social Ecology Lab</a>
+  <small>Social Demography • Field Epidemiology • Social Determinants of Health</small></span>
+  <div class="sel-view" role="group" aria-label="Level of detail">
+    <button type="button" data-view="plain" aria-pressed="true" title="Plain-language explanations">Plain</button>
+    <button type="button" data-view="tech" aria-pressed="false" title="Standard errors, sample sizes and variable names">Technical</button>
+  </div>
+  <img class="sel-isu" src="assets/brand/iowa-state-logo.svg" alt="Iowa State University">
+</div>
+<script>
+  /* Quarto's header is fixed, so the masthead moves inside it */
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.getElementById("quarto-header");
+    const mast = document.getElementById("sel-masthead");
+    if (header && mast) header.prepend(mast);
+  });
+</script>
+
+<header id="title-block-header">
+<h1 class="title">Well-being</h1>
+
+</header>
+
+
+<div class="sel" id="wellbeing">
+  <div class="intro">
+    <span class="eyebrow">Explore · Subjective well-being · 2010, 2012, 2013, 2021</span>
+    <h1>How do people feel about their days, and their lives?</h1>
+    <p class="plain">In four years, the survey went one step further: after the diary, people rated how they felt during three activities from their day (happy, sad, stressed, tired, in pain, and how meaningful it was), and some years also rated their life as a whole. Pick a measure below and every chart on this page switches to it, so you can see how that feeling varies by activity, by who people are, by the kind of day they had and by where they live.</p>
+    <p class="tech">ATUS Well-Being Module, 2010, 2012, 2013 and March-December 2021: 41,467 respondents and 122,500 rated activities (sleep, grooming and private activities were not rated). Feelings during activities use the time weight (WUFNACTWTC 2010-13, WUFNACTWT 2021, times WRTELIG) for activities, company, place and hour, and the person-day weight for groups, kinds of days and states. Life-level items use WUFINLWGT. The Cantril ladder was asked from 2012. Standard errors from the 160 SDR replicate weights.</p>
+  </div>
+  <p class="hint"><span><span class="lead">Start here:</span>Choose a <b>measure of well-being</b>. Every chart below follows it: feelings during activities (such as happiness or stress) or judgments about life overall (such as the 0-10 life ladder). Some views only exist for one kind; the page tells you when.</span></p>
+
+  <div class="wbbar" id="wbbar">
+    <label for="wbm">Measure of well-being<select id="wbm"></select></label>
+    <button class="btn" id="share" type="button">Copy link to this view</button>
+  </div>
+  <div class="panel soft" id="mdesc" data-feat-label="About this measure"></div>
+
+  <div class="grid2 eqh">
+    <div class="panel">
+      <h2>At a glance</h2>
+      <div class="stiles" id="glance"></div>
+    </div>
+    <div class="panel">
+      <h2>What stands out</h2>
+      <ul class="wbins" id="insights"></ul>
+    </div>
+  </div>
+
+  <h2>By activity</h2>
+  <div class="panel" data-fig>
+    <h3 id="atitle"></h3>
+    <div class="ctl"><div class="seg" id="aper" role="group" aria-label="Years"></div></div>
+    <p class="hint"><span><span class="lead">Try it:</span>Each dot is the average rating during a minute of that activity, with its 95% interval. Switch <b>Years</b> to compare 2010-13 with 2021 and see which activities changed; the gold line marks the average across all rated time, so activities to its right feel better (or worse, for negative feelings) than a typical minute.</span></p>
+    <div id="acts"></div>
+    <p class="cap" id="acap"></p>
+  </div>
+
+  <h2>Who you're with, where and when</h2>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3 id="ctitle">Company</h3>
+      <div id="comp"></div>
+      <p class="cap" id="ccap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3 id="ltitle">Place</h3>
+      <div id="place"></div>
+      <p class="cap" id="lcap"></p>
+    </div>
+  </div>
+  <div class="panel" data-fig>
+    <h3 id="htitle">Time of day</h3>
+    <p class="hint"><span><span class="lead">Try it:</span>The two lines compare weekdays with weekends at each clock hour. Look for when the gap opens: for stress it is the working day, for tiredness the late evening.</span></p>
+    <div class="key" id="hkey"></div>
+    <div id="hour"></div>
+    <p class="cap" id="hcap"></p>
+  </div>
+
+  <h2>Build a profile</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Profile A</h3>
+      <div class="ctl wbprof" id="pa"></div>
+    </div>
+    <div class="panel">
+      <h3>Profile B</h3>
+      <div class="ctl wbprof" id="pb"></div>
+    </div>
+  </div>
+  <div class="panel" data-fig="Build a profile" data-fig-add="#pdesc">
+    <p class="hint"><span><span class="lead">Try it:</span>Describe two kinds of people with the menus above (leave a menu on <b>Any</b> to include everyone). The chart compares their average on the chosen measure with everyone's. Change one menu at a time to see which trait moves the number, and check the intervals: wide bars mean few people fit the description.</span></p>
+    <div id="prof"></div>
+    <p class="cap" id="pdesc"></p>
+    <div class="say" id="psay"></div>
+  </div>
+
+  <h2>Across groups and over time</h2>
+  <div class="panel" data-fig>
+    <h3 id="gtitle"></h3>
+    <div class="ctl">
+      <label for="gdim">Group by<select id="gdim"></select></label>
+      <div class="seg" id="gper" role="group" aria-label="Years"></div>
+    </div>
+    <p class="hint"><span><span class="lead">Try it:</span>Pick a way to group people, then switch <b>Years</b>. <b>Change</b> shows 2021 minus 2010-13 for each group with its interval, so you can see whether the pandemic-era year moved some groups more than others.</span></p>
+    <div id="groups"></div>
+    <p class="cap" id="gcap"></p>
+  </div>
+
+  <h2>The nine kinds of days</h2>
+  <div class="panel" data-fig>
+    <h3 id="ktitle"></h3>
+    <p class="hint"><span><span class="lead">Try it:</span>Each diary belongs to one of the <a href="days.html">nine kinds of days</a> (weighted by how well it fits). Compare the kinds: do work days feel more meaningful but more stressful than days at home? Switch the measure at the top to see the trade-off.</span></p>
+    <div id="kinds"></div>
+    <p class="cap" id="kcap"></p>
+  </div>
+
+  <h2>Where people live</h2>
+  <div class="grid2">
+    <div class="panel" data-fig>
+      <h3 id="mtitle"></h3>
+      <div class="ctl"><div class="seg" id="adj" role="group" aria-label="Adjustment"></div></div>
+      <p class="hint"><span><span class="lead">Try it:</span>Compare <b>As observed</b> with <b>Adjusted</b>. Adjusted gives every state the same mix of age, sex, race, education, income, work and family, so what remains is closer to the state itself than to who lives there. Most state differences are small and within their intervals; read the ranking with that in mind.</span></p>
+      <div id="map"></div>
+      <p class="cap" id="mcap"></p>
+    </div>
+    <div class="panel" data-fig>
+      <h3>States ranked, with 95% intervals</h3>
+      <div id="rank" style="max-height:640px;overflow-y:auto"></div>
+    </div>
+  </div>
+  <div class="panel" data-fig>
+    <h3 id="rtitle">Regions and divisions</h3>
+    <div id="regions"></div>
+  </div>
+
+  <p class="cap" id="cap"></p>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/wellbeing.js"></script>
+<div id="quarto-navigation-envelope" class="hidden">
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl">ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXItdGl0bGU=">ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6T3ZlcnZpZXc=">Overview</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2luZGV4Lmh0bWw=">/index.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6TXkgZGF5">My day</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L21pbmUuaHRtbA==">/mine.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6RXhwbG9yZQ==">Explore</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6VHJlbmRzIG92ZXIgdGltZQ==">Trends over time</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L3RyZW5kcy5odG1s">/trends.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6Q29tcGFyZSBncm91cHM=">Compare groups</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2dyb3Vwcy5odG1s">/groups.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6UGVyc29uYSBidWlsZGVy">Persona builder</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L3BlcnNvbmEuaHRtbA==">/persona.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6RGFpbHkgcmh5dGht">Daily rhythm</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L3JoeXRobS5odG1s">/rhythm.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6U3RhdGVz">States</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L3BsYWNlcy5odG1s">/places.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6QWN0aXZpdGllcyBhbmQgZmVlbGluZ3M=">Activities and feelings</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2FjdGl2aXRpZXMuaHRtbA==">/activities.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6S2luZHMgb2YgRGF5cw==">Kinds of Days</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6VGhlIG5pbmUga2luZHMgb2YgZGF5cw==">The nine kinds of days</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2RheXMuaHRtbA==">/days.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6Q29tcGFyZSB5b3VyIGRheQ==">Compare your day</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2NvbXBhcmUuaHRtbA==">/compare.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6V2VsbC1iZWluZw==">Well-being</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6SG93IHBlb3BsZSBmZWVs">How people feel</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L3dlbGxiZWluZy5odG1s">/wellbeing.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6TGVhcm4=">Learn</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6Q3VycmljdWx1bQ==">Curriculum</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2xlYXJuLmh0bWw=">/learn.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6VXNlIGNhc2VzIGFuZCBleGVyY2lzZXM=">Use cases and exercises</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2Nhc2VzLmh0bWw=">/cases.html</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6QWJvdXQ=">About</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXI6L2Fib3V0Lmh0bWw=">/about.html</span></p>
+<div class="hidden quarto-markdown-envelope-contents" data-render-id="Zm9vdGVyLWxlZnQ=">
+<p>Social Ecology Lab, Iowa State University</p>
+</div>
+<div class="hidden quarto-markdown-envelope-contents" data-render-id="Zm9vdGVyLWNlbnRlcg==">
+<p>Social Demography • Field Epidemiology • Social Determinants of Health</p>
+</div>
+<div class="hidden quarto-markdown-envelope-contents" data-render-id="Zm9vdGVyLXJpZ2h0">
+<p>Data from the <a href="https://www.bls.gov/tus/">American Time Use Survey</a>, 2003-2025, conducted by the <a href="https://www.census.gov/">U.S. Census Bureau</a> for the <a href="https://www.bls.gov/">U.S. Bureau of Labor Statistics</a>. Weighted aggregates from the public-use files; no individual records. Not produced or endorsed by BLS or the Census Bureau.</p>
+</div>
+</div>
+<div id="quarto-meta-markdown" class="hidden">
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGF0aXRsZQ==">Well-being – ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkdGl0bGU=">Well-being – ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZHRpdGxl">Well-being – ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGFzaXRlbmFtZQ==">ATUS Explorer</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLXR3aXR0ZXJjYXJkZGVzYw==">How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW9nY2FyZGRkZXNj">How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.</span></p>
+<p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLW1ldGFzaXRlZGVzYw==">How Americans spend their 24 hours: an interactive, plain-language explorer of the American Time Use Survey, 2003-2025, from the Social Ecology Lab at Iowa State University.</span></p>
+</div>
+
+</main> <!-- /main -->
+<script id = "quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sdorius\.github\.io\/Social-Ecology-Lab-ATUS\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      <div class='footer-contents'>Social Ecology Lab, Iowa State University</div>  
+    </div>   
+    <div class="nav-footer-center">
+      <div class='footer-contents'>Social Demography • Field Epidemiology • Social Determinants of Health</div>  
+    </div>
+    <div class="nav-footer-right">
+      <div class='footer-contents'>Data from the [American Time Use Survey](https://www.bls.gov/tus/), 2003-2025, conducted by the [U.S. Census Bureau](https://www.census.gov/) for the [U.S. Bureau of Labor Statistics](https://www.bls.gov/). Weighted aggregates from the public-use files; no individual records. Not produced or endorsed by BLS or the Census Bureau.</div>  
+    </div>
+  </div>
+</footer>
+
+</body>
+
+</html>

@@ -6,6 +6,12 @@
 (() => {
   "use strict";
   const S = window.SEL;
+  if (!S || !S.FEAT || !S.PAGES) {
+    /* the browser still holds an older core.js (GitHub Pages lets browsers cache files for 10 minutes) */
+    const b = document.getElementById("admin-body");
+    if (b) b.innerHTML = '<div class="panel"><p><b>This page was just updated.</b> Reload it with Ctrl+F5 (Cmd+Shift+R on a Mac) to load the new version.</p></div>';
+    return;
+  }
   const REPO = "sdorius/Social-Ecology-Lab-ATUS";
   const API = "https://api.github.com";
   const FILES = [["gh-pages", "assets/features.json"], ["main", "site/assets/features.json"]];
