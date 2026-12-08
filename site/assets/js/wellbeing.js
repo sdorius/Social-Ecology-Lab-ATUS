@@ -224,6 +224,8 @@
     else if (st.aper === "all") rows = [...L.keys()].map((l) => dot(L.get(l), est("tb", "acat", l, st.m), all.est));
     else rows = [...L.keys()].map((l) => dot(L.get(l), est("tb", "ap", l * 10 + Number(st.aper), st.m), all.est));
     rows = rows.filter((r) => r.v != null).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
+    TK.acts = { rows, ref: st.aper === "chg" ? 0 : all.est };
+    tkDraw("acts");
     S.dots(S.$("acts"), rows, { lab: 220, ref: st.aper === "chg" ? 0 : all.est, zero: st.aper === "chg" || mm.unit === "%", d: mm.d, title: S.$("atitle").textContent });
     /* how to read: worked example from the top row */
     const t0 = rows[0], tl = rows[rows.length - 1], scale = mm.unit === "%" ? "percent of rated activities" : "average rating from 0 (not at all) to 6 (very)";
@@ -247,6 +249,8 @@
     const all = est("tb", "all", 1, st.m).est;
     ttl("ctitle", false, `${mm.label}, by who people were with`);
     const crow = COMP.map(([g, l]) => dot(l, est("tb", g, 1, st.m), all));
+    TK.context = { rows: crow, ref: all };
+    tkDraw("context");
     crow.push(dot("Interacting with someone", est("tb", "inter", 1, st.m), all), dot("Not interacting", est("tb", "inter", 2, st.m), all));
     S.dots(S.$("comp"), crow.filter((r) => r.v != null).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v)), { lab: 200, ref: all, zero: mm.unit === "%", d: mm.d, title: S.$("ctitle").textContent });
     S.$("ccap").innerHTML = S.caption(`Time-weighted averages for activities done with each kind of person (anyone present, so an activity can count in several rows). Interaction is the respondent's own report. The line is the all-activity average. ${colorNote("that average")}`, SRC);
@@ -314,6 +318,8 @@
       const pl = Number(st.gper) * 100 + Number(l);
       return dot(lab, est(mm.src, `pg_${g}`, pl, st.m), ref);
     });
+    TK.groups = { rows, ref };
+    tkDraw("groups");
     S.dots(S.$("groups"), rows, { lab: 210, ref, zero: st.gper === "chg" || mm.unit === "%", d: mm.d, title: S.$("gtitle").textContent });
     S.$("gcap").innerHTML = S.caption(`${st.gper === "chg" ? "2021 minus 2010-13 for each group, with 95% intervals; the line marks no change. 2021 covers March to December." : `${isLife(mm) ? "People" : "Person-day averages over rated activities"} in each group; the line is the national value for the same years.`} Education is for people aged 25 and older; income is family income in nominal dollars from the CPS. ${colorNote(st.gper === "chg" ? "no change" : "the national value")}`, SRC);
   }
@@ -327,6 +333,8 @@
       return { label: p.name, v: r.est, lo: r.est - 1.96 * r.se, hi: r.est + 1.96 * r.se, color: p.c, text: f(r.est),
         tip: `${p.name}: ${f(r.est)} (95% interval ${f(r.est - 1.96 * r.se)} to ${f(r.est + 1.96 * r.se)})\n${p.plain}\nEffective n ${S.int(r.neff)} people`, ring: judge(r.est, r.se, all) };
     }).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
+    TK.kinds = { rows, ref: all };
+    tkDraw("kinds");
     S.dots(S.$("kinds"), rows, { lab: 230, ref: all, zero: mm.unit === "%", d: mm.d, title: S.$("ktitle").textContent });
     const best = rows[0], worst = rows[rows.length - 1];
     S.$("kcap").innerHTML = S.caption(`Each diary counts toward every kind of day in proportion to how likely it is to belong to it (posterior probabilities from the nine-profile model of the whole diary day). ${isLife(mm) ? "Life-level answers are the person's, so this shows how people whose day looked like each kind rate their lives, not an effect of the day." : "Feelings were rated for activities on that same day."} Colors identify the kinds, as on the Kinds of days page. Best: ${S.esc(best.label)} (${f(best.v)}); worst: ${S.esc(worst.label)} (${f(worst.v)}). The line is the national value (${f(all)}).`, SRC);
@@ -344,12 +352,84 @@
     S.tileMap(S.$("map"), vals, { tip, d: mm.d, title: S.$("mtitle").textContent, vname: mm.label });
     S.$("mcap").innerHTML = `${canAdj ? "" : "Adjusted values are available for happy, meaningful, stressed and the life ladder. "}Darker: a higher value${mm.up ? " (better)" : " (worse)"}. Six equal-width color classes from the lowest to the highest state; four years pooled, so small states rest on a few hundred people.`;
     const rows = Object.keys(S.STATES).filter((fp) => R[fp]).map((fp) => ({ ...dot(S.STATES[fp].name, R[fp], all), id: Number(fp) })).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
+    TK.states = { rows, ref: all };
+    tkDraw("states");
     S.dots(S.$("rank"), rows, { lab: 150, ref: all, zero: false, rh: 20, d: mm.d, title: `States ranked: ${mm.label}` });
     ttl("rtitle", false, `${mm.label}, by region and division${adj ? " (adjusted)" : ""}`);
     const rr = [];
     [...labs(mm.src, "reg").keys()].forEach((l) => rr.push(dot(clean(labs(mm.src, "reg").get(l)), est(mm.src, "reg", l, o), all, { bold: true })));
     [...labs(mm.src, "div").keys()].forEach((l) => rr.push(dot(`· ${labs(mm.src, "div").get(l)}`, est(mm.src, "div", l, o), all)));
     S.dots(S.$("regions"), rr, { lab: 190, ref: all, zero: false, d: mm.d, title: S.$("rtitle").textContent });
+  }
+
+  /* ---------- key takeaways: worked out from the rows each chart just drew ---------- */
+  const TK = {};
+  const seOf = (r) => (r.hi - r.lo) / 3.92;
+  const clear = (r, ref) => r.lo > ref || r.hi < ref;
+  const gapTxt = (g, mm) => `${S.fmt(Math.abs(g), mm.d)} ${mm.unit === "%" ? "percentage points" : "points"}`;
+  const better = (r, ref, mm) => (mm.up ? r.v > ref : r.v < ref);
+  const listOf = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+  /* change views: how many rows moved by more than their margin of error */
+  function chgNote(rows, what) {
+    const n = rows.length, sig = rows.filter((r) => clear(r, 0));
+    if (!n) return "";
+    if (!sig.length) return `None of the ${n} ${what} changed by more than its margin of error between 2010-13 and 2021. The movements you see are the size that sampling alone produces, so read this chart as "no clear change".`;
+    const named = sig.slice(0, 4).map((r) => `<b>${S.esc(r.label)}</b> (${fs(r.v)})`);
+    return `Only ${sig.length} of the ${n} ${what} changed by more than the margin of error between 2010-13 and 2021: ${listOf(named)}${sig.length > 4 ? " and others" : ""}. The other ${n - sig.length} moved by amounts sampling alone could produce (gray dots), so treat them as "no clear change", not as small real changes.`;
+  }
+  /* Family income: daily feelings against the life ladder */
+  function incomeNote() {
+    const L = labs("pd", "incband"), lv = [...L.keys()], lo = lv[0], hi = lv[lv.length - 1];
+    const one = (k) => {
+      const mm = M[k], a = est(mm.src, "incband", lo, k), b = est(mm.src, "incband", hi, k);
+      const vals = lv.map((l) => est(mm.src, "incband", l, k)).filter(Boolean).map((r) => r.est);
+      const d = b.est - a.est, sig = Math.abs(d) > 1.96 * Math.hypot(a.se, b.se);
+      return { mm, sig, d, txt: sig ? `${d > 0 ? "rises" : "falls"} from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)))})`
+        : `stays about the same, from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)))}), never more than ${gapTxt(Math.max(...vals) - Math.min(...vals), mm)} apart across income groups` };
+    };
+    const h = one("happy"), c = one("cantril");
+    return `<b>Happy</b> (during the day, 0-6) ${h.txt}, while the <b>Life ladder</b> (life as a whole, 0-10) ${c.txt}.${c.sig && c.d > 0 && !h.sig ? " Income goes with how people judge their life overall much more than with how their day feels moment to moment." : ""}`;
+  }
+  function tkDraw(tab) {
+    const mm = m(), el = `tk-${tab}`, T = TK[tab];
+    if ((tab === "acts" || tab === "context") && isLife(mm)) return S.takeaway(el, "");
+    if (!T || !T.rows) return S.takeaway(el, "");
+    const rows = T.rows.filter((r) => r.v != null), ref = T.ref;
+    if (rows.length < 2) return S.takeaway(el, "");
+    const sorted = rows.slice().sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v)), top = sorted[0], bot = sorted[sorted.length - 1];
+    let h = "";
+    const HI = mm.up ? "highest" : "lowest", LO = mm.up ? "lowest" : "highest", LB = mm.up ? "" : " (lower is better)";
+    if (tab === "acts") {
+      if (st.aper === "chg") h = chgNote(rows, "activities");
+      else {
+        const nb = rows.filter((r) => clear(r, ref) && better(r, ref, mm)).length, nw = rows.filter((r) => clear(r, ref) && !better(r, ref, mm)).length;
+        h = `For ${S.esc(mm.noun)}${LB}, <b>${S.esc(top.label)}</b> is ${HI} (${f(top.v)}) and <b>${S.esc(bot.label)}</b> ${LO} (${f(bot.v)}), a gap of ${gapTxt(top.v - bot.v, mm)}. ${nb} activities are clearly better than a typical minute and ${nw} clearly worse; the other ${rows.length - nb - nw} are within their margin of error of average.`;
+      }
+    } else if (tab === "context") {
+      const WITH = { "Alone": "alone", "Spouse or partner": "with a spouse or partner", "Own children": "with their own children", "Other family": "with other family", "Friends": "with friends",
+        "Coworkers, clients, customers": "with coworkers or customers", "Other people": "with other people", "Interacting with someone": "interacting with someone", "Not interacting": "not interacting with anyone" };
+      const A = [...labs("tb", "acat").keys()].map((l) => est("tb", "acat", l, st.m)).filter(Boolean).map((r) => r.est);
+      const gc = Math.abs(top.v - bot.v), ga = Math.max(...A) - Math.min(...A);
+      h = `For ${S.esc(mm.noun)}${LB}, time spent <b>${S.esc(WITH[top.label] || top.label)}</b> is ${HI} (${f(top.v)}) and time spent <b>${S.esc(WITH[bot.label] || bot.label)}</b> ${LO} (${f(bot.v)}), a gap of ${gapTxt(gc, mm)}. That is ${gc >= 0.8 * ga ? "about as large as" : gc >= 0.4 * ga ? "about half" : "much smaller than"} the gap between the best and worst activities (${gapTxt(ga, mm)}), so company ${gc >= 0.8 * ga ? "matters about as much as" : "matters less than"} what people are doing.`;
+    } else if (tab === "groups") {
+      if (st.gper === "chg") h = chgNote(rows, "groups");
+      else if (st.gdim === "incband") h = incomeNote();
+      else {
+        const hi = rows.reduce((a, b) => (b.v > a.v ? b : a)), lo = rows.reduce((a, b) => (b.v < a.v ? b : a));
+        const sig = hi.v - lo.v > 1.96 * Math.hypot(seOf(hi), seOf(lo));
+        const ag = st.gdim === "agegrp" ? "Age " : "";
+        h = `<b>${ag}${S.esc(hi.label)}</b> is highest (${f(hi.v)}) and <b>${ag}${S.esc(lo.label)}</b> lowest (${f(lo.v)}). ${sig ? `The gap of ${gapTxt(hi.v - lo.v, mm)} is larger than the margin of error, so it is a real difference between these groups, though not necessarily caused by the trait itself.` : `The gap of ${gapTxt(hi.v - lo.v, mm)} is within the margin of error, so these groups may not really differ.`}`;
+      }
+    } else if (tab === "kinds") {
+      const ag = [...labs(mm.src, "agegrp").keys()].map((l) => est(mm.src, "agegrp", l, st.m)).filter(Boolean).map((r) => r.est);
+      const gk = Math.abs(top.v - bot.v), ga = ag.length > 1 ? Math.max(...ag) - Math.min(...ag) : null;
+      h = `For ${S.esc(mm.noun)}${LB}, <b>${S.esc(top.label)}</b> is ${HI} (${f(top.v)}) and <b>${S.esc(bot.label)}</b> ${LO} (${f(bot.v)}), a gap of ${gapTxt(gk, mm)}${ga != null ? `, ${gk > 1.5 * ga ? "several times" : gk > ga ? "larger than" : "no larger than"} the spread across age groups (${gapTxt(ga, mm)}). How a day is spent ${gk > ga ? "goes with feelings more strongly than" : "matters about as much as"} how old someone is` : ""}.`;
+    } else if (tab === "states") {
+      const nsig = rows.filter((r) => clear(r, ref)).length, moe = rows.map((r) => 1.96 * seOf(r)).sort((a, b) => a - b)[Math.floor(rows.length / 2)];
+      const vh = rows.reduce((a, b) => (b.v > a.v ? b : a)), vl = rows.reduce((a, b) => (b.v < a.v ? b : a));
+      h = `The highest state, <b>${S.esc(vh.label)}</b> (${f(vh.v)}), and the lowest, <b>${S.esc(vl.label)}</b> (${f(vl.v)}), differ by ${gapTxt(vh.v - vl.v, mm)}, but a typical state's margin of error is about ±${gapTxt(moe, mm)}. Only ${nsig} of ${rows.length} states are clearly different from the national average (colored dots); for the rest, the difference could be chance. Treat the ranking as rough.`;
+    }
+    S.takeaway(el, h);
   }
 
   /* only the open tab is drawn (hidden charts have no width); switching tabs draws the new one */
@@ -360,6 +440,7 @@
     S.$("wbtabs").querySelectorAll("[data-tab]").forEach((b) => { const on = b.dataset.tab === st.tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     document.querySelectorAll(".tabpane").forEach((p) => { p.hidden = p.dataset.tab !== st.tab; });
     PANE[st.tab].forEach((fn) => fn());
+    tkDraw(st.tab);
   }
   S.$("wbtabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]");

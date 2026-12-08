@@ -215,6 +215,8 @@ window.SEL = (() => {
   }
   /* "How to read this chart": a folded note (details.howto in the page) whose worked example the page refills as the view changes */
   function howto(id, html) { const d = $(id); if (d) { d.hidden = !html; d.querySelector(".howto-body").innerHTML = html || ""; } }
+  /* key takeaway box: one or two sentences worked out from the data; hidden when empty */
+  function takeaway(id, html) { const d = $(id); if (d) { d.hidden = !html; d.innerHTML = html ? `<span class="tk-lead">Key takeaway</span><span>${html}</span>` : ""; } }
   const ci = (p, d = 1) => (p.lo != null && p.hi != null ? `${fmt(p.y, d)} (${fmt(p.lo, d)} to ${fmt(p.hi, d)})` : fmt(p.y, d));
 
   /* ---------- line chart with interval bands ---------- */
@@ -835,7 +837,7 @@ window.SEL = (() => {
       while (s && s.tagName !== "H2" && !s.matches(".nextprev")) {
         const f = s.matches("[data-feat]") ? [s] : [...s.querySelectorAll(":scope > [data-feat]")];
         if (f.length) { any = true; if (!f.every((e) => e.classList.contains("feat-off"))) all = false; if (!s.matches("[data-feat]")) sec.push(s); }
-        else if (s.matches("p.hint, p.cap, .key")) sec.push(s);
+        else if (s.matches("p.hint, p.cap, .key, .takeaway")) sec.push(s);
         else all = false;
         s = s.nextElementSibling;
       }
@@ -886,6 +888,6 @@ window.SEL = (() => {
     NAVY, GOLD, SERIES, CIVIDIS, DIVERGE, ACTS, BLS, PROFILES, STATES, dark, clock,
     niceRange, binColor, divColor, lineChart, dots, bars, dayBar, tempogram, smoothSlots, tileMap,
     param, setParams, seg, options, measureOptions, shareButton, download, isTech, isZoom, onResize,
-    PAGES, FEAT, featReady, isOff, isAdmin, applyFeatures, ADMIN_KEY, DRAFT_KEY, HERE, howto,
+    PAGES, FEAT, featReady, isOff, isAdmin, applyFeatures, ADMIN_KEY, DRAFT_KEY, HERE, howto, takeaway,
   };
 })();
