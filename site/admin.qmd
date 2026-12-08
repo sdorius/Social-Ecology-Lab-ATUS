@@ -1,0 +1,18 @@
+---
+title: "Dashboard administration"
+search: false
+---
+
+```{=html}
+<div class="sel" id="admin">
+  <div class="intro">
+    <span class="eyebrow">Administration</span>
+    <h1>Turn parts of the dashboard on and off</h1>
+    <p class="plain">For the dashboard administrator. Sign in, then browse the dashboard and switch pages, panels, curriculum modules and use cases on or off. When it looks right, click <b>Publish</b>: the live site then shows your settings to everyone until you change them again. <b>Turn everything on</b> restores the defaults.</p>
+  </div>
+  <div id="admin-body"></div>
+</div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/admin.js"></script>
+```

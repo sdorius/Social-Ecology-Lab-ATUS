@@ -43,7 +43,8 @@
   const wf19 = yr(2019), wf = YR.filter((r) => r.year >= 2021);
   const wfAvg = (k) => wf.reduce((t, r) => t + r[`pp${k}`], 0) / wf.length;
 
-  const CASES = [
+  await S.featReady;
+  const ALLCASES = [
     { id: "B1", level: "Beginner", feat: "Trends", title: "Are Americans sleeping more?",
       why: "Sleep is one of the few activities everyone does. Has the nation's average night changed in two decades?",
       steps: [`Open <a href="trends.html?m=sleep&mode=mean&dim=all">Trends: Sleeping, everyone</a>.`, "Hover over (or tap) 2003 and 2025 to read the values.", "Switch the scale to <b>Change since 2003</b>.", "Then split by <b>Age group</b>: is the change the same for every age?"],
@@ -166,6 +167,8 @@
       a: "Self-assessed. A strong answer names concrete habits from the charts (for example, more time with friends in the evening, exercise on more days a week, less TV after work), each with a number, and gives a specific alternative explanation for each: health, income, job flexibility, personality or answer style, or the fact that each person reported only one day.",
       think: "The budget stops you from asking for a perfect day. Why is that a more realistic way to think about well-being than maximizing every feeling?" }, */
   ];
+  /* admin switches: visitors see only use cases that are on; a signed-in admin sees all, with switches */
+  const CASES = S.isAdmin() ? ALLCASES : ALLCASES.filter((x) => !S.isOff(`case:${x.id}`));
 
   const KEY = "sel-atus-cases";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -178,7 +181,7 @@
   function list() {
     const done = load();
     S.$("list").innerHTML = CASES.filter((x) => (st.level === "All" || x.level === st.level) && (st.feat === "All" || x.feat === st.feat)).map((x) => `
-      <article class="case${done[x.id] ? " done" : ""}" id="case-${x.id}">
+      <article class="case${done[x.id] ? " done" : ""}" id="case-${x.id}" data-feat="case:${x.id}" data-feat-label="Use case ${x.id}: ${S.esc(x.title)}">
         <div class="ctl" style="justify-content:space-between"><span><span class="tag ${tagc[x.level]}">${x.id} · ${x.level}</span> <span class="tag">${S.esc(x.feat)}</span></span>${done[x.id] ? '<span class="tag b">Done ✓</span>' : ""}</div>
         <h3>${S.esc(x.title)}</h3>
         <p class="cap" style="font-size:14px">${x.why}</p>
@@ -189,6 +192,7 @@
         <details class="ans"><summary>Think further</summary><div>${x.think}</div></details>
         <label class="cap" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-case="${x.id}" ${done[x.id] ? "checked" : ""}> I completed this use case</label>
       </article>`).join("");
+    S.applyFeatures();
     prog();
   }
   function prog() {

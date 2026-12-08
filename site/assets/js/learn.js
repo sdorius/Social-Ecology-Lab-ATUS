@@ -4,6 +4,7 @@
   const S = window.SEL;
   let B, T, RESP, LX, PR, WB;
   try { [B, T, RESP, LX, PR, WB] = await Promise.all([S.base(), S.trends(), S.csv("response"), S.csv("lexicon"), S.csv("lpa_profiles"), S.csv("wb_est")]); } catch (e) { S.fail(e); return; }
+  await S.featReady;
   const c = (k, t, did = 1, g = 1) => ((((T[k] || {})[did] || {})[g]) || {})[t];
   const lx = (lev, code) => LX.find((r) => r.lev === lev && r.code === code && r.per === 0 && r.sex === 0);
   /* well-being estimates (wb_est.csv from 15e) */
@@ -121,8 +122,10 @@
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } };
   function prog() {
-    const o = load(), n = Object.keys(Q).filter((k) => o[k]).length;
-    S.$("prog").innerHTML = `<b>Your progress:</b><div class="meter"><i style="width:${100 * n / Object.keys(Q).length}%;background:var(--navy)"></i></div><span>${n} of ${Object.keys(Q).length} modules</span>`;
+    /* modules switched off by the admin drop out of the count for visitors */
+    const QK = Object.keys(Q).filter((k) => S.isAdmin() || !S.isOff(`learn.html|module-${k.slice(1)}`));
+    const o = load(), n = QK.filter((k) => o[k]).length;
+    S.$("prog").innerHTML = `<b>Your progress:</b><div class="meter"><i style="width:${100 * n / Math.max(1, QK.length)}%;background:var(--navy)"></i></div><span>${n} of ${QK.length} modules</span>`;
     document.querySelectorAll("[data-done]").forEach((x) => { x.checked = !!o[x.dataset.done]; });
   }
   document.addEventListener("change", (e) => { const x = e.target.closest("[data-done]"); if (!x) return; const o = load(); o[x.dataset.done] = x.checked; save(o); prog(); });

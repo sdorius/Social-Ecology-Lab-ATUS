@@ -113,18 +113,49 @@ Target: WCAG 2.1 AA (the ADA Title II standard for public university web content
 - Favicon `assets/brand/favicon.svg` (180 px PNG for iPhone home screens), share preview `assets/brand/share.png` (1200 × 630), page description in `_quarto.yml`. Set `website: site-url` once the address is known, so share previews and the 404 page use absolute links.
 - Footer credits BLS and the Census Bureau as the data source and says the site is not produced or endorsed by them. No agency logos.
 
-Not yet deployed. To publish, copy `site/_site/` to a static host (e.g. GitHub Pages) after review.
+
 
 ## Publishing (GitHub Pages)
 
 Live site: https://sdorius.github.io/Social-Ecology-Lab-ATUS/ (repository
 `sdorius/Social-Ecology-Lab-ATUS`, public). Source is on `main`; the built pages are on
 `gh-pages`, which Pages serves from the root. `site-url` in `_quarto.yml` is set to the
-live address. To update: render the site, commit and push `main`, then from
+live address. To update: `git pull --rebase` (see below), render the site, commit and push `main`, then from
 `site/_site` re-create the gh-pages commit (`touch .nojekyll`, `git init -b gh-pages`,
 `git add -A`, commit, `git remote add origin <repo>`, `git push -f origin gh-pages`).
 A full render may delete `site/_site/.git`, so re-creating it each time is simplest.
 Commits use `sdorius@users.noreply.github.com`.
+
+**Pull first.** The admin page (below) commits `site/assets/features.json` to `main` and
+`assets/features.json` to `gh-pages` straight from the browser. Always `git pull --rebase`
+on `main` before rendering, or the force-push of `gh-pages` puts back an old settings file
+and undoes what the administrator published.
+
+## Turning features on and off (admin)
+
+`admin.html` (not in the menu, not in search) signs the administrator in with a GitHub
+fine-grained token: Only select repositories → Social-Ecology-Lab-ATUS, Repository
+permissions → Contents: Read and write. The token stays in `sessionStorage` (this tab only).
+While signed in, every page shows an On/Off switch on each top-level `.panel`, curriculum
+module and use case, and a bar at the bottom (this page On/Off, Turn everything on,
+Discard changes, Publish, Sign out). Switched-off items are dimmed with a dashed outline
+for the admin and removed for visitors. Changes are a draft in `localStorage`
+(`sel-atus-features-draft`) until Publish, which writes the settings file to both branches;
+Pages serves it within a minute or two.
+
+- `assets/features.json`: `{"off": [...], "labels": {...}, "updated": ...}`. Keys are
+  `page:<file>.html` (whole page: menu item, Overview card and next/previous links go,
+  and the page shows a "not available" notice), `<file>.html|<slug>` (a panel, named from
+  its static heading, `data-fig`, its section heading or its `id`; a curriculum module is
+  `learn.html|module-<n>`), and `case:<id>` (a use case). A missing file means everything on.
+  A section heading disappears when every panel under it is off.
+- Code: tagging and hiding in `core.js` (`tagFeatures`, `applyFeatures`, `featReady`), the
+  switches, bar, sign-in and publishing in `assets/js/admin.js`, styles at the end of
+  `explorer.css`. `cases.js` and `learn.js` drop switched-off cases and modules from their
+  progress counts.
+- Keys come from heading text: renaming a panel's heading turns that panel back on.
+- The real lock is the GitHub token; anyone can open `admin.html`, but nothing can be
+  published without a token that can write to the repository.
 
 ## Download PNG (every figure)
 

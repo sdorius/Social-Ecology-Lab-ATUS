@@ -16,7 +16,7 @@ title: "Well-being"
     <label for="wbm">Measure of well-being<select id="wbm"></select></label>
     <button class="btn" id="share" type="button">Copy link to this view</button>
   </div>
-  <div class="panel soft" id="mdesc"></div>
+  <div class="panel soft" id="mdesc" data-feat-label="About this measure"></div>
 
   <div class="grid2 eqh">
     <div class="panel">

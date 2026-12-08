@@ -756,12 +756,116 @@ window.SEL = (() => {
     add();
   }
 
-  document.addEventListener("DOMContentLoaded", () => { tooltips(); keyboard(); viewSwitch(); zoomSwitch(); wayfinding(); figButtons(); });
+  /* ---------- feature switches ----------
+     assets/features.json lists what is turned off: "page:<file>" for a whole page, "<file>|<slug>" for a panel or
+     curriculum module, "case:<id>" for a use case. Missing or unreadable file = everything on. Visitors get the
+     published file; a signed-in admin (GitHub token in sessionStorage, see admin.html) sees everything, with
+     switches, and edits a draft kept in localStorage until Publish (assets/js/admin.js). */
+  const HERE = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const ASSETS = new URL("../", document.querySelector('script[src*="core.js"]').src);
+  const ADMIN_KEY = "sel-atus-admin-token", DRAFT_KEY = "sel-atus-features-draft";
+  const isAdmin = () => { try { return !!sessionStorage.getItem(ADMIN_KEY); } catch (e) { return false; } };
+  const FEAT = { off: new Set(), labels: {}, published: { off: [], labels: {} }, ready: false };
+  const isOff = (k) => FEAT.off.has(k);
+  const fslug = (t) => String(t).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  /* stable keys for the page's panels and modules, from their static headings (taken before page scripts change them) */
+  function tagFeatures() {
+    const main = document.querySelector("main .sel");
+    if (!main) return;
+    const used = new Set(), secN = {};
+    let i = 0;
+    main.querySelectorAll(".panel, details.module").forEach((el) => {
+      i += 1;
+      if (el.parentElement.closest(".panel, details.module")) return;
+      const h = el.matches("details.module") ? el.querySelector("summary h2, summary h3, summary") : el.querySelector("h2, h3, h4");
+      let t = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!t && el.dataset.fig && el.dataset.fig !== "true") t = el.dataset.fig;
+      if (!t) {
+        /* heading filled in later by the page script: name it after its section heading */
+        let top = el;
+        while (top.parentElement && top.parentElement !== main) top = top.parentElement;
+        let s = top.previousElementSibling;
+        while (s && s.tagName !== "H2") s = s.previousElementSibling;
+        const sec = s ? s.textContent.replace(/\s+/g, " ").trim() : "";
+        if (sec) { const k = `sec:${sec}`; secN[k] = (secN[k] || 0) + 1; t = `${sec}${secN[k] > 1 ? ` (${secN[k]})` : ""}`; }
+      }
+      const base = el.matches("details.module") ? `module-${el.dataset.m || i}` : el.id || (t ? fslug(t) : `panel-${i}`);
+      let k = `${HERE}|${base}`, n = 2;
+      while (used.has(k)) k = `${HERE}|${base}-${n++}`;
+      used.add(k);
+      el.dataset.feat = k;
+      el.dataset.featLabel = el.dataset.featLabel || t || `Panel ${i}`;
+    });
+  }
+  const pageOf = (href) => String(href || "").split(/[?#]/)[0].split("/").pop().toLowerCase();
+  function applyFeatures() {
+    if (!FEAT.ready) return;
+    const adm = isAdmin();
+    document.body.classList.toggle("sel-admin", adm);
+    document.querySelectorAll("[data-feat]").forEach((el) => el.classList.toggle("feat-off", isOff(el.dataset.feat)));
+    /* pages: menu items, overview cards, next/previous links */
+    const pOff = (a) => { const f = pageOf(a.getAttribute("href")); return !!f && isOff(`page:${f}`); };
+    document.querySelectorAll("#quarto-header a.dropdown-item, #quarto-header a.nav-link").forEach((a) => (a.closest("li") || a).classList.toggle("feat-off", pOff(a)));
+    document.querySelectorAll("#quarto-header .dropdown-menu").forEach((m) => {
+      const items = [...m.querySelectorAll("a.dropdown-item")], li = m.closest("li");
+      if (li) li.classList.toggle("feat-off", items.length > 0 && items.every(pOff));
+    });
+    document.querySelectorAll("main a.card, main .nextprev a").forEach((a) => a.classList.toggle("feat-off", pOff(a)));
+    const main = document.querySelector("main .sel");
+    if (!main) return;
+    /* a section heading (and its hints) goes when everything under it is off */
+    main.querySelectorAll(":scope > h2").forEach((h) => {
+      const sec = [];
+      let s = h.nextElementSibling, any = false, all = true;
+      while (s && s.tagName !== "H2" && !s.matches(".nextprev")) {
+        const f = s.matches("[data-feat]") ? [s] : [...s.querySelectorAll(":scope > [data-feat]")];
+        if (f.length) { any = true; if (!f.every((e) => e.classList.contains("feat-off"))) all = false; if (!s.matches("[data-feat]")) sec.push(s); }
+        else if (s.matches("p.hint, p.cap, .key")) sec.push(s);
+        else all = false;
+        s = s.nextElementSibling;
+      }
+      [h, ...sec].forEach((e) => e.classList.toggle("feat-auto", any && all));
+    });
+    /* the whole page */
+    const off = isOff(`page:${HERE}`);
+    main.classList.toggle("page-off", off && !adm);
+    let note = main.querySelector(":scope > .pageoff-note");
+    if (off && !note) {
+      main.insertAdjacentHTML("afterbegin", '<div class="pageoff-note panel soft"></div>');
+      note = main.querySelector(":scope > .pageoff-note");
+    }
+    if (note) {
+      note.hidden = !off;
+      note.innerHTML = adm ? "<b>Admin:</b> this page is turned off. Visitors see only a short notice. Turn it back on with <b>This page</b> in the bar at the bottom."
+        : '<h2 style="margin-top:0">This page is not available right now</h2><p>It has been turned off by the dashboard administrator. <a href="index.html">Go to the Overview</a>.</p>';
+    }
+    document.dispatchEvent(new CustomEvent("sel-features"));
+  }
+  const featReady = (async () => {
+    try {
+      const r = await fetch(new URL(`features.json?v=${Date.now()}`, ASSETS), { cache: "no-store" });
+      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.off)) FEAT.published = { off: j.off, labels: j.labels || {} }; }
+    } catch (e) { /* no settings file: everything on */ }
+    let cur = FEAT.published;
+    if (isAdmin()) { try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (d && Array.isArray(d.off)) cur = d; } catch (e) { /* ignore */ } }
+    FEAT.off = new Set(cur.off);
+    FEAT.labels = Object.assign({}, FEAT.published.labels, cur.labels || {});
+    FEAT.ready = true;
+    return FEAT;
+  })();
+  tagFeatures();
+  featReady.then(() => {
+    applyFeatures();
+    if (isAdmin() && HERE !== "admin.html") { const s = document.createElement("script"); s.src = new URL("js/admin.js", ASSETS).href; document.body.appendChild(s); }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => { tooltips(); keyboard(); viewSwitch(); zoomSwitch(); wayfinding(); figButtons(); applyFeatures(); });
 
   return {
     $, esc, fmt, int, hm, lc, caption, SOURCE, csv, fail, base, trends, PERIODS, YEARS, MODES, valText,
     NAVY, GOLD, SERIES, CIVIDIS, DIVERGE, ACTS, BLS, PROFILES, STATES, dark, clock,
     niceRange, binColor, divColor, lineChart, dots, bars, dayBar, tempogram, smoothSlots, tileMap,
     param, setParams, seg, options, measureOptions, shareButton, download, isTech, isZoom, onResize,
+    PAGES, FEAT, featReady, isOff, isAdmin, applyFeatures, ADMIN_KEY, DRAFT_KEY, HERE,
   };
 })();
