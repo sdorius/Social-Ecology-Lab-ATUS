@@ -49,10 +49,9 @@
     b: IDX[S.param("b")] ? S.param("b") : "year:2023",
     act: Number(S.param("act")) || 4,
     t: S.param("t") != null ? Number(S.param("t")) : 24,
-    sm: S.param("sm") != null ? Number(S.param("sm")) : 2,
+    sm: 2, /* 30-minute Gaussian smoothing, the only option (2026-12-08) */
     pa: pparse(S.param("pa")), pb: pparse(S.param("pb")),
   };
-  S.seg(S.$("smooth"), [{ v: 0, label: "Raw 15-minute steps" }, { v: 2, label: "Smoothed (30-min kernel)" }, { v: 4, label: "Smoother (60-min)" }], st.sm, (v) => { st.sm = Number(v); draw(); });
   /* each side of the moment panel: the group above, or a built profile */
   ["a", "b"].forEach((w) => {
     const key = `p${w}`;
@@ -77,19 +76,97 @@
       moment();
     };
   }
+  /* what each of the 12 chart categories includes (ATUS lexicon codes, as grouped in 15_dashboard_data.do) */
+  const INCL = {
+    1: "sleeping, including lying awake unable to sleep.",
+    2: "washing, dressing and grooming, health care for oneself, and private activities.",
+    3: "meals, snacks and drinks, at home or away (cooking counts as household work).",
+    4: "working at a main or other job, work breaks, and work-related activities such as job search.",
+    5: "taking classes, homework and research, and other school activities.",
+    6: "housework, cooking and cleanup, laundry, lawn and garden, pets, repairs and household management.",
+    7: "caring for and helping children and adults, in or outside one's own household.",
+    8: "shopping (including groceries and online), and using services such as banks, doctors, salons and repair shops.",
+    9: "watching TV, movies and videos.",
+    10: "socializing, relaxing, reading, games, computer use for leisure, hobbies, arts, exercise and sports, and events.",
+    11: "getting from place to place for any purpose, including commuting.",
+    12: "religious and spiritual activities, volunteering, phone calls, mail and e-mail, and activities that could not be coded.",
+  };
   S.options(S.$("da"), list, st.a);
   S.options(S.$("db"), list, st.b);
   S.options(S.$("act"), S.ACTS.map((a) => ({ v: a.k, label: a.label })), st.act);
   S.$("clock").value = st.t;
   S.shareButton(S.$("share"));
-  S.$("key").innerHTML = S.ACTS.map((a) => `<span><i style="background:${a.c}"></i>${a.label}</span>`).join("");
+  S.$("key").innerHTML = S.ACTS.map((a) => `<span data-k="${a.k}" tabindex="0" data-tip="${S.esc(`${a.label}: ${INCL[a.k]}`)}"><i style="background:${a.c}"></i>${a.label}</span>`).join("");
   const slots = Array.from({ length: 96 }, (_, i) => i);
   const ticks = [0, 12, 24, 36, 48, 60, 72, 84, 95];
+
+  /* ---------- hover panel over the two charts: every activity, both groups, at the time under the pointer ---------- */
+  const rtip = document.createElement("div");
+  rtip.className = "rtip";
+  rtip.hidden = true;
+  rtip.setAttribute("role", "status");
+  document.body.appendChild(rtip);
+  const SM = { a: null, b: null };
+  /* clock time with a.m./p.m. always shown (minutes after 4 a.m.) */
+  const clk = (m) => { const t = (240 + m) % 1440, h = Math.floor(t / 60), mm = t % 60; return `${h % 12 === 0 ? 12 : h % 12}:${String(mm).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`; };
+  function hoverAt(w, e) {
+    const el = S.$(w === "a" ? "ta" : "tb"), svg = el.querySelector("svg");
+    if (!svg || !SM.a || !SM.b) return;
+    const bx = svg.getBoundingClientRect(), W = bx.width, H = bx.height, L = 40, R = 10, T = 8, Bm = 30;
+    const px = e.clientX - bx.left, py = e.clientY - bx.top;
+    if (px < L || px > W - R || py < T || py > H - Bm) { hideTip(); return; }
+    const s = Math.max(0, Math.min(95, Math.floor((px - L) / (W - L - R) * 96)));
+    /* the band under the pointer (stacked from activity 1 at the bottom) */
+    const v = 100 * (1 - (py - T) / (H - T - Bm)), me = SM[w][s];
+    let cum = 0, hk = null;
+    S.ACTS.forEach((a) => { const top = cum + (me[`sh${a.k}`] || 0); if (hk == null && v <= top) hk = a.k; cum = top; });
+    hk = hk || 12;
+    const ra = SM.a[s], rb = SM.b[s];
+    const rows = S.ACTS.map((a) => ({ a, va: ra[`sh${a.k}`] || 0, vb: rb[`sh${a.k}`] || 0 })).sort((p, q) => (w === "a" ? q.va - p.va : q.vb - p.vb));
+    const pct = (x) => (x < 0.5 ? "<1%" : `${S.fmt(x, 0)}%`);
+    const ha = S.ACTS[hk - 1];
+    rtip.innerHTML = `<div class="rt-h">${clk(s * 15)} to ${clk(s * 15 + 15)}</div>
+      <table><thead><tr><th></th><th class="n" title="${S.esc(name(st.a))}">A</th><th class="n" title="${S.esc(name(st.b))}">B</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr${r.a.k === hk ? ' class="on"' : ""}><td><i style="background:${r.a.c}"></i>${S.esc(r.a.label)}</td><td class="n">${pct(r.va)}</td><td class="n">${pct(r.vb)}</td></tr>`).join("")}</tbody></table>
+      <div class="rt-g"><b>A:</b> ${S.esc(name(st.a))}<br><b>B:</b> ${S.esc(name(st.b))}</div>
+      <div class="rt-d"><b>${S.esc(ha.label)}</b> covers ${S.esc(INCL[hk])}</div>`;
+    rtip.hidden = false;
+    const tw = rtip.offsetWidth, th = rtip.offsetHeight;
+    rtip.style.left = `${e.clientX + 18 + tw > window.innerWidth ? Math.max(4, e.clientX - tw - 18) : e.clientX + 18}px`;
+    rtip.style.top = `${Math.max(4, Math.min(e.clientY - th / 2, window.innerHeight - th - 6))}px`;
+    /* a cursor line at the same time in both charts, and the legend item lit */
+    ["ta", "tb"].forEach((id) => {
+      const g = S.$(id).querySelector("svg");
+      if (!g) return;
+      const Wg = Number(g.getAttribute("width")), xx = L + (Wg - L - R) * (s + 0.5) / 96;
+      let ln = g.querySelector(".rcur");
+      if (!ln) { g.insertAdjacentHTML("beforeend", `<line class="rcur" y1="${T}" y2="${Number(g.getAttribute("height")) - Bm}" stroke="#fff" stroke-width="2" pointer-events="none"/>`); ln = g.querySelector(".rcur"); }
+      ln.setAttribute("x1", xx); ln.setAttribute("x2", xx); ln.style.display = "";
+    });
+    S.$("key").querySelectorAll("[data-k]").forEach((x) => x.classList.toggle("on", Number(x.dataset.k) === hk));
+  }
+  function hideTip() {
+    rtip.hidden = true;
+    document.querySelectorAll("#ta .rcur, #tb .rcur").forEach((l) => { l.style.display = "none"; });
+    S.$("key").querySelectorAll(".on").forEach((x) => x.classList.remove("on"));
+  }
+  ["a", "b"].forEach((w) => {
+    const el = S.$(w === "a" ? "ta" : "tb");
+    el.addEventListener("pointermove", (e) => hoverAt(w, e));
+    el.addEventListener("pointerdown", (e) => hoverAt(w, e));
+    el.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hideTip(); });
+  });
+  window.addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("#ta, #tb")) hideTip(); });
 
   function draw() {
     const A = IDX[st.a], Bv = IDX[st.b], k = st.act, act = S.ACTS[k - 1];
     S.tempogram(S.$("ta"), A, { h: 270, smooth: st.sm, title: name(st.a) });
     S.tempogram(S.$("tb"), Bv, { h: 270, smooth: st.sm, title: name(st.b) });
+    /* the hover panel replaces the charts' plain text tips */
+    ["ta", "tb"].forEach((id) => S.$(id).querySelectorAll("svg [data-tip]").forEach((r) => r.removeAttribute("data-tip")));
+    SM.a = S.smoothSlots(A, st.sm); SM.b = S.smoothSlots(Bv, st.sm);
     S.$("lkey").innerHTML = `<span><i style="background:${S.NAVY}"></i>A: ${S.esc(name(st.a))}</span><span><i style="background:${S.GOLD}"></i>B: ${S.esc(name(st.b))}</span>`;
     const line = (rows, nm, c) => ({ name: nm, color: c, pts: slots.map((s) => ({ x: s, y: rows[s] ? rows[s][`sh${k}`] : null, tip: rows[s] ? `${S.fmt(rows[s][`sh${k}`])}%` : "" })) });
     S.lineChart(S.$("line"), [line(A, `A: ${name(st.a)}`, S.NAVY), line(Bv, `B: ${name(st.b)}`, S.GOLD)], { xs: slots, xticks: ticks, xfmt: (s) => S.clock(s * 15), tipfmt: (s) => `${S.clock(s * 15)}-${S.clock(s * 15 + 15)}, share ${act.label.toLowerCase()}`, ylab: `% ${act.label.toLowerCase()}`, h: 260, title: `Share of people ${act.label.toLowerCase()} by time of day` });
@@ -105,7 +182,7 @@
     S.howto("hw-rhythm", a10 ? `<p>Each chart runs from <b>4 a.m. on the left</b> to 4 a.m. the next morning on the right. At every moment the colored bands stack up to 100%: how tall a band is shows the <b>share of people</b> doing that activity at that moment, not how long anyone does it.</p>
       <p><b>Example:</b> look straight up from 10 a.m. in chart A (${S.esc(name(st.a))}). The ${S.esc(S.ACTS[3].label)} band covers ${S.fmt(a10.sh4, 0)}% of the height and ${S.esc(S.ACTS[0].label)} ${S.fmt(a10.sh1, 0)}%: at 10 a.m., about ${S.fmt(a10.sh4, 0)} in every 100 people in that group are working and ${S.fmt(a10.sh1, 0)} are still asleep.</p>
       <p>The line chart below follows <b>one</b> activity, so A and B are easy to compare; the slider panel at the bottom lists every activity at one moment.</p>` : "");
-    S.setParams({ a: st.a, b: st.b, act: st.act, t: st.t, sm: st.sm === 2 ? null : st.sm });
+    S.setParams({ a: st.a, b: st.b, act: st.act, t: st.t, sm: null });
   }
   /* what each side of the moment panel shows: rows, label, diaries */
   function side(w) {
@@ -144,5 +221,5 @@
   S.$("clock").addEventListener("input", () => { st.t = Number(S.$("clock").value); moment(); });
   draw();
   S.onResize(draw);
-  S.$("cap").innerHTML = S.caption("Share of people (aged 15+) doing each activity at the middle of each 15-minute period, from 4:00 a.m. on the diary day to 4:00 a.m. the next day; all days of the week unless a type of day is chosen. Groups other than single years and periods pool all diaries 2003-2025. Kinds of days weight each diary by its probability of belonging to that profile. Gold ticks in the bottom charts mark the other side. Built profiles add up fine cells (10 age bands × sex × race and Hispanic origin × school enrollment × type of day), pooled 2003-2025; profiles under 30 diaries are not shown. Smoothing uses a Gaussian kernel across neighboring quarter hours; the moment bars show the raw 15-minute shares.");
+  S.$("cap").innerHTML = S.caption("Share of people (aged 15+) doing each activity at the middle of each 15-minute period, from 4:00 a.m. on the diary day to 4:00 a.m. the next day; all days of the week unless a type of day is chosen. Groups other than single years and periods pool all diaries 2003-2025. Kinds of days weight each diary by its probability of belonging to that profile. Gold ticks in the bottom charts mark the other side. Built profiles add up fine cells (10 age bands × sex × race and Hispanic origin × school enrollment × type of day), pooled 2003-2025; profiles under 30 diaries are not shown. The charts and the hover panel are smoothed with a Gaussian kernel (standard deviation 30 minutes) across neighboring quarter hours; the moment bars show the raw 15-minute shares.");
 })();

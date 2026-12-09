@@ -52,7 +52,7 @@ serves `_site/`, not the source files.
 | Trends over time | `trends.qmd`, `trends.js` | 35 measures × 3 measure types × 15 group splits (age in 8 groups with 15-17 and 18-24 split; family income as quarters or as low/middle/high, `inc3`, added 2026-12-08), level or change since 2003 |
 | Compare groups | `groups.qmd`, `groups.js` | Heat map of group differences from everyone (faded if within chance), A−B gap over time |
 | Persona builder (turned off in `features.json` since 2026-12-08) | `persona.qmd`, `persona.js` | Race × sex × income quarter × region × age, three periods; two personas or persona vs everyone |
-| Daily rhythm | `rhythm.qmd`, `rhythm.js` | Tempograms (share doing each activity every 15 minutes) for two groups or years |
+| Daily rhythm | `rhythm.qmd`, `rhythm.js` | Tempograms (share doing each activity every 15 minutes, 30-minute Gaussian smoothing only since 2026-12-08; legend above the charts with what each category includes; hovering either chart shows both groups' full activity mix at that quarter hour, the hovered band highlighted, and a cursor line in both charts) for two groups or years |
 | States | `places.qmd`, `places.js` | Key takeaway above the map (state gap vs. a typical margin of error, how many states clearly differ; change view: how many changes exclude zero). Tile map, ranking with intervals, state profile, change after 2020 |
 | Activities and feelings | `activities.qmd`, `activities.js` | Lexicon drill-down (tier 1-3) and Well-Being Module ratings |
 | Kinds of Days | `days.qmd`, `days.js` | The K=9 latent profiles in plain language: by time use, by people and places (raw and adjusted), states, a "which day was yours?" quiz |

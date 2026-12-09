@@ -168,12 +168,12 @@
       ? `The change is smaller than the margin of error, so it could be chance: the survey can't tell it apart from no change at all.`
       : `The change is larger than the margin of error, so it is very likely real: ${S.lc(mm.noun)} ${dcol === BETTER ? "moved in the better direction" : "moved in the worse direction"}${mm.up ? "" : ` (for ${S.lc(mm.noun)}, lower is better)`}.`;
     S.$("glance").innerHTML = `
-      <div class="stile"><div class="wbk">The typical American</div><div class="big">${f(n.est)}${outOf}</div>
-        <p>${what}</p><p class="cap">${moe} Average of ${yrs}.<span class="tech"> 95% CI ${f(lo)} to ${f(hi)} · SE ${S.fmt(n.se, mm.d + 1)} · n = ${S.int(n.n)}</span></p></div>
-      <div class="stile"><div class="wbk">Before and after the pandemic began</div><div class="big">${f(p1.est)} → ${f(p2.est)}</div>
-        <p>${mm.unit === "%" ? `The share was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.` : `The average was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.`}</p><p class="cap">The 2021 survey ran from March to December, about a year into the COVID-19 pandemic; the module was not asked between 2014 and 2020.</p></div>
-      <div class="stile" style="--c:${dcol}"><div class="wbk">Did it really change?</div><div class="big">${fs(dv)}</div>
-        <p>${dir === "about the same" ? "About the same." : `${dir === "up" ? "Up" : "Down"} by ${fs(Math.abs(dv)).replace(/^\+/, "")}${mm.unit === "%" ? "" : " on the scale"}.`} ${verdict}</p><p class="cap">Each year surveys different people, so small differences between years can happen by chance.<span class="tech"> Difference SE ${S.fmt(dse, mm.d + 1)}; SDR replicate weights.</span></p></div>`;
+      <div class="stile"><div class="wbk">The typical American</div>
+        <p>${what}</p><div class="big">${f(n.est)}${outOf}</div><p class="cap">${moe} Average of ${yrs}.<span class="tech"> 95% CI ${f(lo)} to ${f(hi)} · SE ${S.fmt(n.se, mm.d + 1)} · n = ${S.int(n.n)}</span></p></div>
+      <div class="stile"><div class="wbk">Before and after the pandemic began</div>
+        <p>${mm.unit === "%" ? `The share was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.` : `The average was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.`}</p><div class="big">${f(p1.est)} → ${f(p2.est)}</div><p class="cap">The 2021 survey ran from March to December, about a year into the COVID-19 pandemic; the module was not asked between 2014 and 2020.</p></div>
+      <div class="stile" style="--c:${dcol}"><div class="wbk">Did it really change?</div>
+        <p>${dir === "about the same" ? "About the same." : `${dir === "up" ? "Up" : "Down"} by ${fs(Math.abs(dv)).replace(/^\+/, "")}${mm.unit === "%" ? "" : " on the scale"}.`} ${verdict}</p><div class="big">${fs(dv)}</div><p class="cap">Each year surveys different people, so small differences between years can happen by chance.<span class="tech"> Difference SE ${S.fmt(dse, mm.d + 1)}; SDR replicate weights.</span></p></div>`;
   }
 
   /* ---------- insights computed from the estimates ---------- */

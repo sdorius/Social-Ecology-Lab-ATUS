@@ -457,3 +457,21 @@ body:not(.sel-admin) .sel a.link-off { color: inherit; text-decoration: none; po
 .takeaway[hidden] { display: none; }
 .takeaway .tk-lead { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
 @media (max-width: 600px) { .takeaway { flex-direction: column; gap: 3px; } }
+
+/* Daily rhythm: legend right under the two charts, and the hover panel */
+.rkey { justify-content: center; margin: 4px 0 8px; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; color: var(--ink); }
+.rkey span { cursor: help; padding: 2px 5px; border-radius: 4px; }
+.rkey span.on, .rkey span:hover, .rkey span:focus-visible { background: var(--soft); outline: 1.5px solid var(--navy); }
+.rkey i { width: 13px; height: 13px; }
+#ta, #tb { touch-action: pan-y; cursor: crosshair; }
+.rtip { position: fixed; z-index: 2000; width: 300px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 4px 16px rgba(0,0,0,.2); pointer-events: none; }
+.rtip[hidden] { display: none; }
+.rtip .rt-h { font-weight: 800; color: var(--navy); font-size: 13.5px; margin-bottom: 4px; }
+.rtip table { width: 100%; border-collapse: collapse; }
+.rtip th { font-size: 11px; color: var(--muted); text-align: left; border-bottom: 1px solid var(--line); padding: 1px 4px; }
+.rtip td { padding: 1px 4px; }
+.rtip .n { text-align: right; font-variant-numeric: tabular-nums; width: 38px; }
+.rtip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.rtip tr.on td { background: var(--tip, #fdf3d8); font-weight: 700; }
+.rtip .rt-g { margin-top: 5px; font-size: 11.5px; color: var(--muted); }
+.rtip .rt-d { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--line); }

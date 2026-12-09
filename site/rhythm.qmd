@@ -10,9 +10,10 @@ title: "Daily rhythm"
     <p class="plain">Each chart runs from 4 a.m. to 4 a.m. the next morning, the way the diary does. The height of each color is the share of people doing that activity at that moment. Compare two groups or two years, then follow one activity across the day.</p>
     <p class="tech">For each 15-minute slot, the activity in progress at the slot midpoint, weighted (final weight; posterior × weight for day profiles). Pooled 2003–2025 unless a year or period is chosen. No standard errors are computed for this view.</p>
   </div>
-  <p class="hint"><span><span class="lead">Try it:</span>Choose a group or year above each chart, pick an activity to follow, then drag the time slider to compare one moment of the day.</span></p>
+  <p class="hint"><span><span class="lead">Try it:</span>Choose a group or year above each chart, then hover over (or tap) either chart to see what everyone in both groups is doing at that time. Pick an activity to follow below, or drag the time slider to compare one moment in detail.</span></p>
   <details class="howto" id="hw-rhythm"><summary>How to read this chart</summary><div class="howto-body"></div></details>
   <h2 class="sr-only">Choose two groups</h2>
+  <div class="key rkey" id="key" aria-label="Activities (hover over one for what it includes)"></div>
   <div class="grid2">
     <div class="panel" data-fig="The rhythm of the day" data-fig-add="#key">
       <div class="ctl"><label for="da">Group A<select id="da"></select></label></div>
@@ -23,8 +24,8 @@ title: "Daily rhythm"
       <div id="tb"></div>
     </div>
   </div>
-  <div class="ctl"><span class="lbl">Smoothing</span><div class="seg" id="smooth" role="group" aria-label="Smoothing"></div></div>
-  <div class="key" id="key"></div>
+
+
   <div class="panel" data-fig="One activity across the day">
     <div class="ctl">
       <label for="act">Follow one activity across the day<select id="act"></select></label>
