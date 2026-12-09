@@ -73,7 +73,13 @@ window.SEL = (() => {
       if (!D[r.dim]) D[r.dim] = { did: r.did, dim: r.dim, label: r.dlab, groups: [] };
       D[r.dim].groups.push({ g: r.g, label: r.dim === "state" ? (STATES[r.g] || {}).name || `State ${r.g}` : r.glab });
     });
-    return { measures, M, D };
+    /* menus list dimensions in this order: low/middle/high income sits right after income quarters */
+    const keys = Object.keys(D).filter((k) => k !== "inc3"), at = keys.indexOf("inc");
+    if (D.inc3 && at >= 0) keys.splice(at + 1, 0, "inc3");
+    else if (D.inc3) keys.push("inc3");
+    const DD = {};
+    keys.forEach((k) => { DD[k] = D[k]; });
+    return { measures, M, D: DD };
   }
   async function trends() {
     const rows = await csv("trends");

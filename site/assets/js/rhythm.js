@@ -39,7 +39,7 @@
   R.forEach((r) => { ((IDX[`${r.dim}:${r.g}`] = IDX[`${r.dim}:${r.g}`] || []))[r.s] = r; });
   const LAB = { per: { 1: "2003-2019", 2: "2020 (10 months)", 3: "2021-2025" } };
   const list = [{ group: "Everyone", items: [{ v: "all:1", label: "Everyone, 2003-2025" }] }];
-  ["sex", "age", "race", "inc", "reg", "educ", "emp", "kid", "day"].forEach((d) => list.push({ group: B.D[d].label, items: B.D[d].groups.map((g) => ({ v: `${d}:${g.g}`, label: g.label })) }));
+  ["sex", "age", "race", "inc", "inc3", "reg", "educ", "emp", "kid", "day"].filter((d) => B.D[d]).forEach((d) => list.push({ group: B.D[d].label, items: B.D[d].groups.map((g) => ({ v: `${d}:${g.g}`, label: g.label })) }));
   list.push({ group: "Period", items: Object.entries(LAB.per).map(([g, l]) => ({ v: `per:${g}`, label: l })) });
   list.push({ group: "Single year", items: S.YEARS.map((y) => ({ v: `year:${y}`, label: String(y) })) });
   list.push({ group: "Kind of day (latent profile)", items: S.PROFILES.map((p) => ({ v: `lpa:${p.k}`, label: `${p.k}. ${p.name}` })) });

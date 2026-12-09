@@ -161,7 +161,7 @@ title: "Curriculum"
         <li><b>Explain.</b> Offer possible reasons, labeled as possibilities, not findings.</li>
         <li><b>Share.</b> Write one sentence with the number, its uncertainty and its source, and paste the view's link.</li>
       </ol>
-      <p><b>A good finding sentence:</b> "Americans aged 15–24 spent about X hours a day alone in 2025, up from Y in 2003; the difference is far larger than its margin of error (ATUS, Social Ecology Lab ATUS Explorer)."</p>
+      <p><b>A good finding sentence:</b> "Americans aged 18–24 spent about X hours a day alone in 2025, up from Y in 2003; the difference is far larger than its margin of error (ATUS, Social Ecology Lab ATUS Explorer)."</p>
       <p><b>Ethics.</b> Group averages can reinforce stereotypes if reported carelessly. Say what the data measure, note the variation within groups, and avoid implying that a group's average is a trait of its members.</p>
       <div class="check" id="q7"></div>
     </div>

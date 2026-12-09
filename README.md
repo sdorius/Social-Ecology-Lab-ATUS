@@ -49,7 +49,7 @@ serves `_site/`, not the source files.
 |---|---|---|
 | Overview | `index.qmd`, `overview.js` | Headline tiles, the average day 2003 vs 2025, largest changes |
 | My day | `mine.qmd`, `mine.js`, `myday-common.js` | Students paint a typical weekday and Saturday in 8 big categories and give a few traits; kind of day from the LPA model. Section 4 "How days like yours felt" (added 2026-12-08): happy/stress/meaning for the top kind of day (`wb_kind.csv`) beside all days and the age group (`wb_est.csv` pd agegrp), and an hours-weighted average of activity ratings (`wb_est.csv` tb acat; free time, housework and travel pool their acat codes by rated-episode n). Descriptive, not a prediction. Saved in localStorage only (key `sel-atus-myday`) |
-| Trends over time | `trends.qmd`, `trends.js` | 35 measures × 3 measure types × 14 group splits, level or change since 2003 |
+| Trends over time | `trends.qmd`, `trends.js` | 35 measures × 3 measure types × 15 group splits (age in 8 groups with 15-17 and 18-24 split; family income as quarters or as low/middle/high, `inc3`, added 2026-12-08), level or change since 2003 |
 | Compare groups | `groups.qmd`, `groups.js` | Heat map of group differences from everyone (faded if within chance), A−B gap over time |
 | Persona builder (turned off in `features.json` since 2026-12-08) | `persona.qmd`, `persona.js` | Race × sex × income quarter × region × age, three periods; two personas or persona vs everyone |
 | Daily rhythm | `rhythm.qmd`, `rhythm.js` | Tempograms (share doing each activity every 15 minutes) for two groups or years |

@@ -56,7 +56,7 @@
     ...[1, 2, 3, 4, 5].map((r) => ({ v: `r:${r}`, label: M.ME[1].opts[r] })),
     { v: "u:1", label: "In high school" }, { v: "u:2", label: "In college or university" }, { v: "u:3", label: "Not enrolled in school" },
   ] });
-  ["inc", "reg", "educ", "emp", "kid"].forEach((d) => list.push({ group: `${B.D[d].label} (all days of the week)`, items: B.D[d].groups.map((g) => ({ v: `R:${d}:${g.g}`, label: g.label })) }));
+  ["inc", "inc3", "reg", "educ", "emp", "kid"].filter((d) => B.D[d]).forEach((d) => list.push({ group: `${B.D[d].label} (all days of the week)`, items: B.D[d].groups.map((g) => ({ v: `R:${d}:${g.g}`, label: g.label })) }));
   list.push({ group: "A kind of day (all days of the week)", items: P.map((p) => ({ v: `R:lpa:${p.k}`, label: `${p.k}. ${p.name}` })) });
   S.options(S.$("cmp"), list, st.cmp);
   S.$("cmp").addEventListener("change", () => { st.cmp = S.$("cmp").value; save(); results(); });
