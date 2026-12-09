@@ -1,0 +1,36 @@
+key,label,domain,def,order
+"p_pcare","Personal care, including sleep","BLS major category","BLS published category (Appendix H bridge): codes 01, travel 1801.",1
+"p_eat","Eating and drinking","BLS major category","Codes 11 and travel 1811.",2
+"p_hh","Household activities","BLS major category","Codes 02 and travel 1802.",3
+"p_shop","Purchasing goods and services","BLS major category","Codes 07-10 and their travel.",4
+"p_cchh","Caring for household members","BLS major category","Codes 03 and travel 1803.",5
+"p_ccnhh","Caring for nonhousehold members","BLS major category","Codes 04 and travel 1804.",6
+"p_work","Working and work-related activities","BLS major category","Codes 05 and travel 1805.",7
+"p_educ","Educational activities","BLS major category","Codes 06 and travel 1806.",8
+"p_civic","Organizational, civic, and religious","BLS major category","Codes 14-15 and their travel.",9
+"p_leis","Leisure and sports","BLS major category","Codes 12-13 and their travel.",10
+"p_phone","Telephone calls, mail, and e-mail","BLS major category","Codes 16 and mail/e-mail (0207).",11
+"p_other","Other activities, not elsewhere classified","BLS major category","Data codes (50) and remaining travel.",12
+"sleep","Sleeping","Spotlight activity","Code 0101 (sleeping, sleeplessness).",13
+"work","Working at a job","Spotlight activity","Code 0501 (main and other jobs), excluding travel.",14
+"hhwork","Housework","Spotlight activity","Code 0201 (cleaning, laundry, sewing, storing).",15
+"foodprep","Food preparation and cleanup","Spotlight activity","Code 0202.",16
+"ccprim","Caring for household children","Spotlight activity","Codes 0301-0303 (primary care of household children).",17
+"tv","Watching TV","Spotlight activity","Codes 120303-120304 (TV, movies, streaming).",18
+"social","Socializing and communicating","Spotlight activity","Code 1201 (in person, parties, receptions).",19
+"travel","Travel, all purposes","Spotlight activity","Code 18 (driving, transit, walking to a destination).",20
+"exercise","Sports, exercise, and recreation","Spotlight activity","Code 1301 (participating).",21
+"reading","Reading for personal interest","Spotlight activity","Code 120312.",22
+"computer","Computer use for leisure","Spotlight activity","Code 120308 (excludes games and e-mail).",23
+"games","Playing games","Spotlight activity","Code 120307 (includes computer and video games).",24
+"relax","Relaxing and thinking","Spotlight activity","Code 120301.",25
+"groom","Grooming","Spotlight activity","Code 0102 (washing, dressing, grooming).",26
+"garden","Lawn and garden care","Spotlight activity","Code 0205.",27
+"pets","Care of animals and pets","Spotlight activity","Code 0206 (not veterinary care).",28
+"relig","Religious and spiritual activities","Spotlight activity","Code 14.",29
+"volun","Volunteering","Spotlight activity","Code 15.",30
+"alone","Time alone","Who you are with","TRTALONE: nonwork time spent alone. Who-with is not collected for sleep, grooming and personal activities.",31
+"family","Time with family","Who you are with","TRTFAMILY: nonwork time with family members (in or out of the household).",32
+"friends","Time with friends","Who you are with","TRTFRIEND: nonwork time with friends.",33
+"children","Time with children under 18","Who you are with","TRTCHILD: nonwork time with household or nonhousehold children.",34
+"cowork","Time with coworkers, customers, clients","Who you are with","TRTCCC: nonwork time with customers, clients and coworkers.",35
