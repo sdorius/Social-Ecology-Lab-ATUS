@@ -358,7 +358,7 @@ details.ans p, details.ans div { margin-top: 6px; font-size: 14px; }
 .wbbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 6px; padding: 9px 12px; margin: 10px 0 12px; box-shadow: 0 2px 6px rgba(36, 63, 96, .08); }
 .wbbar label { display: grid; gap: 3px; font-size: 12.5px; font-weight: 700; min-width: min(320px, 100%); }
 .wbbar select { font-size: 15px; padding: 5px 8px; }
-.wbins { margin: 0; padding-left: 18px; font-size: 14px; display: grid; gap: 7px; }
+.wbins { margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.5; display: grid; gap: 12px; }
 .wbprof { gap: 8px 10px; }
 .wbprof label { flex: 1 1 150px; }
 @media (max-width: 600px) { .wbbar { padding: 7px 10px; } .wbbar .btn { display: none; } }
