@@ -156,7 +156,7 @@ window.SEL = (() => {
     { k: 6, name: "Housework day at home", short: "Housework at home", c: "#d9894e",
       plain: "Five hours of housework and usually no trip out of the house. Older and mostly women." },
     { k: 7, name: "TV day at home", short: "TV at home", c: "#6e5a99",
-      plain: "Nearly seven hours of TV, ten hours of sleep and no travel. The profile most tied to disability, low income and older age." },
+      plain: "Nearly seven hours of TV, ten hours of sleep and almost no travel. The profile most tied to disability, low income and older age." },
     { k: 8, name: "Partial work day", short: "Partial work day", c: "#7f9cbf",
       plain: "About half a work day mixed with everything else and the most travel: part-time, shift and split days." },
     { k: 9, name: "School day", short: "School day", c: "#a06382",

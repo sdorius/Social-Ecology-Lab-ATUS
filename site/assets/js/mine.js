@@ -127,12 +127,17 @@
   const est = (src, gvar, level, o) => WE.find((r) => r.src === src && r.gvar === gvar && String(r.level) === String(level) && r.outcome === o);
   const kind = (k, o) => WK.find((r) => Number(r.k) === k && r.outcome === o);
   /* rated activity groups (tb acat) for each painted item; groups with several codes are pooled by the number of rated episodes */
-  const ACT = { work: [1], educ: [9], hh: [4, 5, 6], care: [7, 8], shop: [10], eat: [12], tv: [14], leis: [13, 15, 16, 17, 18, 19, 20], trav: [2, 3] };
-  const actRate = (key, o) => {
-    let s = 0, w = 0;
-    ACT[key].forEach((a) => { const r = est("tb", "acat", a, o); if (r) { s += r.est * r.n; w += r.n; } });
-    return w ? s / w : null;
+  /* shop pools shopping (10) with services and appointments (11), as the "Housework and errands" brush describes */
+  const ACT = { work: [1], educ: [9], hh: [4, 5, 6], care: [7, 8], shop: [10, 11], eat: [12], tv: [14], leis: [13, 15, 16, 17, 18, 19, 20], trav: [2, 3] };
+  /* pooled rating and its SE (groups treated as independent) */
+  const actStat = (key, o) => {
+    let s = 0, w = 0, v = 0;
+    const rs = ACT[key].map((a) => est("tb", "acat", a, o)).filter(Boolean);
+    rs.forEach((r) => { s += r.est * r.n; w += r.n; });
+    rs.forEach((r) => { v += (r.n / w) ** 2 * r.se ** 2; });
+    return w ? { v: s / w, se: Math.sqrt(v) } : null;
   };
+  const actRate = (key, o) => { const a = actStat(key, o); return a ? a.v : null; };
   const AGES = [[15, 17], [18, 24], [25, 34], [35, 44], [45, 54], [55, 64], [65, 74], [75, 200]];
   const ageGrp = () => {
     const a = Number(st.me.age);
@@ -168,7 +173,9 @@
       if (tot >= 2) {
         rowsB = MS.map((m) => {
           const mine = Object.entries(hrs).reduce((s, [k, h]) => s + h * actRate(k, m.o), 0) / tot, all = est("tb", "all", 1, m.o);
-          return `<tr><td>${m.label}</td><td class="n"><b>${f2(mine)}</b></td><td class="n">${f2(all.est)}</td><td>${verdict(mine, 0.03, all.est, m.up)}</td></tr>`;
+          /* SE of the hour-weighted mix (activity groups treated as independent), combined with the national SE */
+          const mse = Math.sqrt(Object.entries(hrs).reduce((s, [k, h]) => s + (h / tot) ** 2 * actStat(k, m.o).se ** 2, 0));
+          return `<tr><td>${m.label}</td><td class="n"><b>${f2(mine)}</b></td><td class="n">${f2(all.est)}</td><td>${verdict(mine, Math.hypot(mse, all.se), all.est, m.up)}</td></tr>`;
         }).join("");
         const rk = Object.keys(hrs).filter((k) => hrs[k] >= 0.5).map((k) => ({ k, v: actRate(k, "happy") })).sort((a, b) => b.v - a.v);
         if (rk.length > 1) hiLo = `<p class="cap">Of the things you spend at least half an hour on, people rated <b>${NAME[rk[0].k]}</b> happiest (${f2(rk[0].v)}) and <b>${NAME[rk[rk.length - 1].k]}</b> least happy (${f2(rk[rk.length - 1].v)}).</p>`;
@@ -181,7 +188,7 @@
         ${ag ? "" : `<p class="cap">Type your age in step 1 to add people your age.</p>`}</div>`;
     }).join("");
   }
-  S.$("fcap").innerHTML = S.caption("These numbers describe other people's days, not yours. In the Well-Being Module (2010, 2012, 2013 and 2021), each American rated how they felt during three randomly chosen activities of one diary day, from 0 (not at all) to 6 (very). <b>Days like yours</b> averages the ratings of people whose diary day matched your kind of day (each diary counts in proportion to how likely it belongs to that kind). <b>Your mix</b> weights the average rating of each activity by your hours: free time other than TV pools socializing, relaxing, games, reading, arts, sports and religious activities as Americans typically mix them, housework pools cleaning, cooking and other chores, and travel pools commuting and other trips. <b>Higher</b> or <b>lower</b> means the gap is bigger than the 95% margin of error; green marks the better side (more happiness or meaning, less stress). See the <a href=\"wellbeing.html\">Well-being</a> page for groups, activities and states.");
+  S.$("fcap").innerHTML = S.caption("These numbers describe other people's days, not yours. In the Well-Being Module (2010, 2012, 2013 and 2021), each American rated how they felt during three randomly chosen activities of one diary day, from 0 (not at all) to 6 (very). <b>Days like yours</b> averages the ratings of people whose diary day matched your kind of day (each diary counts in proportion to how likely it belongs to that kind). <b>Your mix</b> weights the average rating of each activity by your hours: free time other than TV pools socializing, relaxing, games, reading, arts, sports, religious and volunteer activities as Americans typically mix them, housework pools cleaning, cooking and other chores, errands pool shopping with services and appointments, and travel pools commuting and other trips. <b>Higher</b> or <b>lower</b> means the gap is bigger than the 95% margin of error; green marks the better side (more happiness or meaning, less stress). See the <a href=\"wellbeing.html\">Well-being</a> page for groups, activities and states.");
 
   S.$("cap").innerHTML = S.caption("Your kind of day is estimated with the latent profile model behind the Kinds of Days page. Meals and personal care, housework and errands, and free time are split into the model's finer groups using your TV hours and errands answer, so the result is a rough guide.");
   save(); paint(); types();

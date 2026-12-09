@@ -31,7 +31,7 @@ title: "Use cases and exercises"
   <div class="panel soft prose">
     <h3>For instructors</h3>
     <p>Every use case links to a view with its settings in the address, so students start from the same chart. Answers are calculated from the published estimates, so they update if the data are rebuilt. Suggested sequence for a 75-minute lab: Curriculum modules 1 and 5 (20 minutes), B1–B4 in pairs (25 minutes), one intermediate case per group with a two-minute report-out (30 minutes). A1–A4 work as short homework write-ups; ask for the finding sentence, the link, and one alternative explanation.</p>
-    <p><b>Well-being lab for health-science students (75 minutes):</b> Curriculum module 8 together (10 minutes); B5 and I7 in pairs, with a report-out on the Upper Midwest (20 minutes); module 10 with I8 and I9 (20 minutes); module 11 with A5 as a small-group discussion on school, income and well-being (20 minutes). A6 works as a reflective homework assignment.</p>
+    <p><b>Well-being lab for health-science students (75 minutes):</b> Curriculum module 8 together (10 minutes); B5 and I7 in pairs, with a report-out on the Upper Midwest (20 minutes); module 10 with I8 and I9 (20 minutes); module 11 with A5 as a small-group discussion on school, income and well-being (20 minutes).</p>
   </div>
   <p class="cap" id="cap"></p>
 </div>
