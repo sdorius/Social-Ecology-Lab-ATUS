@@ -63,7 +63,7 @@
   const st = {
     m: M[S.param("m")] ? S.param("m") : "happy",
     aper: ["all", "1", "2", "chg"].includes(S.param("aper")) ? S.param("aper") : "all",
-    gdim: S.param("gdim") || "agegrp",
+    gdim: S.param("gdim") === "agegrp" ? "age8" : S.param("gdim") || "age8",
     gper: ["all", "1", "2", "chg"].includes(S.param("gper")) ? S.param("gper") : "all",
     adj: S.param("adj") === "1" ? "1" : "0",
     pa: S.param("pa") || "x1", pb: S.param("pb") || "x2",
@@ -102,9 +102,9 @@
   const PER = [{ v: "all", label: "All four years" }, { v: "1", label: "2010-13" }, { v: "2", label: "2021" }, { v: "chg", label: "Change" }];
   S.seg(S.$("aper"), PER, st.aper, (v) => { st.aper = v; activities(); save(); });
   S.seg(S.$("gper"), PER, st.gper, (v) => { st.gper = v; groups(); save(); });
-  const GD = [["agegrp", "Age"], ["female", "Sex"], ["raceeth", "Race and Hispanic origin"], ["ed25", "Education (25+)"], ["incband", "Family income"],
+  const GD = [["age8", "Age"], ["female", "Sex"], ["raceeth", "Race and Hispanic origin"], ["ed25", "Education (25+)"], ["incband", "Family income (2021 dollars)"], ["inc3", "Family income (low, middle, high)"],
     ["employed", "Employment"], ["married", "Marital status"], ["haskid", "Children at home"], ["metro2", "Metro or not"], ["reg", "Region"]];
-  if (!GD.some(([k]) => k === st.gdim)) st.gdim = "agegrp";
+  if (!GD.some(([k]) => k === st.gdim)) st.gdim = "age8";
   S.options(S.$("gdim"), GD.map(([v, label]) => ({ v, label })), st.gdim);
   S.$("gdim").addEventListener("change", () => { st.gdim = S.$("gdim").value; groups(); save(); });
   S.seg(S.$("adj"), [{ v: "0", label: "As observed" }, { v: "1", label: "Adjusted" }], st.adj, (v) => { st.adj = v; geo(); save(); });
@@ -112,11 +112,11 @@
   /* profile builder menus: x sex, a age, r race, e employment, k children, i income */
   const PD = [
     ["x", "Sex", [[1, "Men"], [2, "Women"]]],
-    ["a", "Age", [[1, "15-24"], [2, "25-34"], [3, "35-44"], [4, "45-54"], [5, "55-64"], [6, "65-74"], [7, "75+"]]],
+    ["a", "Age", [[1, "15-17"], [2, "18-24"], [3, "25-34"], [4, "35-44"], [5, "45-54"], [6, "55-64"], [7, "65-74"], [8, "75+"]]],
     ["r", "Race and Hispanic origin", [[1, "Hispanic"], [2, "White, non-Hispanic"], [3, "Black, non-Hispanic"], [4, "Asian, non-Hispanic"], [5, "Other or multiple, non-Hispanic"]]],
     ["e", "Employment", [[2, "Employed"], [1, "Not employed"]]],
     ["k", "Children under 18 at home", [[2, "Yes"], [1, "No"]]],
-    ["i", "Family income", [[1, "Under $50,000"], [2, "$50,000-99,999"], [3, "$100,000 or more"], [4, "Not reported"]]],
+    ["i", "Family income", [[1, "Low (bottom quarter)"], [2, "Middle (middle half)"], [3, "High (top quarter)"], [4, "Not reported"]]],
   ];
   const parseP = (s) => { const o = {}; String(s || "").replace(/([xarekI])(\d)/gi, (_, k, v) => { o[k.toLowerCase()] = Number(v); }); return o; };
   const P = { pa: parseP(st.pa), pb: parseP(st.pb) };
@@ -128,12 +128,12 @@
   const pdesc = (p) => {
     const t = PD.filter(([k]) => p[k]).map(([k, , o]) => {
       const l = o.find(([v]) => v === p[k])[1];
-      return k === "k" ? (p[k] === 2 ? "children at home" : "no children at home") : k === "i" ? `family income ${l.replace(/^Not reported$/, "not reported")}` : k === "a" ? `aged ${l}` : k === "r" ? l : l.toLowerCase();
+      return k === "k" ? (p[k] === 2 ? "children at home" : "no children at home") : k === "i" ? (p[k] === 4 ? "family income not reported" : `${l.split(" ")[0].toLowerCase()} family income`) : k === "a" ? `aged ${l}` : k === "r" ? l : l.toLowerCase();
     });
     return t.length ? t.join(", ") : "everyone";
   };
 
-  function save() { S.setParams({ m: st.m, aper: st.aper === "all" ? "" : st.aper, gdim: st.gdim === "agegrp" ? "" : st.gdim, gper: st.gper === "all" ? "" : st.gper, tab: st.tab === "acts" ? "" : st.tab, adj: st.adj === "1" ? "1" : "", pa: pstr(P.pa), pb: pstr(P.pb) }); }
+  function save() { S.setParams({ m: st.m, aper: st.aper === "all" ? "" : st.aper, gdim: st.gdim === "age8" ? "" : st.gdim, gper: st.gper === "all" ? "" : st.gper, tab: st.tab === "acts" ? "" : st.tab, adj: st.adj === "1" ? "1" : "", pa: pstr(P.pa), pb: pstr(P.pb) }); }
 
   /* ---------- measure description and glance ---------- */
   function header() {
@@ -378,17 +378,17 @@
     return `Only ${sig.length} of the ${n} ${what} changed by more than the margin of error between 2010-13 and 2021: ${listOf(named)}${sig.length > 4 ? " and others" : ""}. The other ${n - sig.length} moved by amounts sampling alone could produce (gray dots), so treat them as "no clear change", not as small real changes.`;
   }
   /* Family income: daily feelings against the life ladder */
-  function incomeNote() {
-    const L = labs("pd", "incband"), lv = [...L.keys()], lo = lv[0], hi = lv[lv.length - 1];
+  function incomeNote(g) {
+    const L = labs("pd", g), lv = [...L.keys()], lo = lv[0], hi = lv[lv.length - 1];
     const one = (k) => {
-      const mm = M[k], a = est(mm.src, "incband", lo, k), b = est(mm.src, "incband", hi, k);
-      const vals = lv.map((l) => est(mm.src, "incband", l, k)).filter(Boolean).map((r) => r.est);
+      const mm = M[k], a = est(mm.src, g, lo, k), b = est(mm.src, g, hi, k);
+      const vals = lv.map((l) => est(mm.src, g, l, k)).filter(Boolean).map((r) => r.est);
       const d = b.est - a.est, sig = Math.abs(d) > 1.96 * Math.hypot(a.se, b.se);
-      return { mm, sig, d, txt: sig ? `${d > 0 ? "rises" : "falls"} from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)))})`
-        : `stays about the same, from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)))}), never more than ${gapTxt(Math.max(...vals) - Math.min(...vals), mm)} apart across income groups` };
+      return { mm, sig, d, txt: sig ? `${d > 0 ? "rises" : "falls"} from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)).replace(/ \(.*\)$/, ""))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)).replace(/ \(.*\)$/, ""))})`
+        : `stays about the same, from ${f(a.est, mm)} (${S.esc(clean(L.get(lo)).replace(/ \(.*\)$/, ""))}) to ${f(b.est, mm)} (${S.esc(clean(L.get(hi)).replace(/ \(.*\)$/, ""))}), never more than ${gapTxt(Math.max(...vals) - Math.min(...vals), mm)} apart across income groups` };
     };
     const h = one("happy"), c = one("cantril");
-    return `<b>Happy</b> (during the day, 0-6) ${h.txt}, while the <b>Life ladder</b> (life as a whole, 0-10) ${c.txt}.${c.sig && c.d > 0 && !h.sig ? " Income goes with how people judge their life overall much more than with how their day feels moment to moment." : ""}`;
+    return `<b>Happy</b> (during the day, 0-6) ${h.txt}, while the <b>Life ladder</b> (life as a whole, 0-10) ${c.txt}.${c.sig && c.d > 0 && !h.sig ? " Income goes with how people judge their life overall much more than with how their day feels moment to moment." : c.sig && c.d > 0 && h.sig && h.d < 0 ? " Higher income goes with a better-rated life, but not with happier days; if anything, days feel slightly less happy." : ""}`;
   }
   function tkDraw(tab) {
     const mm = m(), el = `tk-${tab}`, T = TK[tab];
@@ -413,15 +413,15 @@
       h = `For ${S.esc(mm.noun)}${LB}, time spent <b>${S.esc(WITH[top.label] || top.label)}</b> is ${HI} (${f(top.v)}) and time spent <b>${S.esc(WITH[bot.label] || bot.label)}</b> ${LO} (${f(bot.v)}), a gap of ${gapTxt(gc, mm)}. That is ${gc >= 0.8 * ga ? "about as large as" : gc >= 0.4 * ga ? "about half" : "much smaller than"} the gap between the best and worst activities (${gapTxt(ga, mm)}), so company ${gc >= 0.8 * ga ? "matters about as much as" : "matters less than"} what people are doing.`;
     } else if (tab === "groups") {
       if (st.gper === "chg") h = chgNote(rows, "groups");
-      else if (st.gdim === "incband") h = incomeNote();
+      else if (st.gdim === "incband" || st.gdim === "inc3") h = incomeNote(st.gdim);
       else {
         const hi = rows.reduce((a, b) => (b.v > a.v ? b : a)), lo = rows.reduce((a, b) => (b.v < a.v ? b : a));
         const sig = hi.v - lo.v > 1.96 * Math.hypot(seOf(hi), seOf(lo));
-        const ag = st.gdim === "agegrp" ? "Age " : "";
+        const ag = st.gdim === "age8" ? "Age " : "";
         h = `<b>${ag}${S.esc(hi.label)}</b> is highest (${f(hi.v)}) and <b>${ag}${S.esc(lo.label)}</b> lowest (${f(lo.v)}). ${sig ? `The gap of ${gapTxt(hi.v - lo.v, mm)} is larger than the margin of error, so it is a real difference between these groups, though not necessarily caused by the trait itself.` : `The gap of ${gapTxt(hi.v - lo.v, mm)} is within the margin of error, so these groups may not really differ.`}`;
       }
     } else if (tab === "kinds") {
-      const ag = [...labs(mm.src, "agegrp").keys()].map((l) => est(mm.src, "agegrp", l, st.m)).filter(Boolean).map((r) => r.est);
+      const ag = [...labs(mm.src, "age8").keys()].map((l) => est(mm.src, "age8", l, st.m)).filter(Boolean).map((r) => r.est);
       const gk = Math.abs(top.v - bot.v), ga = ag.length > 1 ? Math.max(...ag) - Math.min(...ag) : null;
       h = `For ${S.esc(mm.noun)}${LB}, <b>${S.esc(top.label)}</b> is ${HI} (${f(top.v)}) and <b>${S.esc(bot.label)}</b> ${LO} (${f(bot.v)}), a gap of ${gapTxt(gk, mm)}${ga != null ? `, ${gk > 1.5 * ga ? "several times" : gk > ga ? "larger than" : "no larger than"} the spread across age groups (${gapTxt(ga, mm)}). How a day is spent ${gk > ga ? "goes with feelings more strongly than" : "matters about as much as"} how old someone is` : ""}.`;
     } else if (tab === "states") {

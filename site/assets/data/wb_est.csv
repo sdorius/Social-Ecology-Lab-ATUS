@@ -1,4 +1,84 @@
 src,gvar,level,levlab,outcome,est,se,n
+pd,age8,1,15-17,happy,4.174,.048,4645
+pd,age8,1,15-17,happy_adj,4.182,.047,4645
+pd,age8,1,15-17,meaning,3.51,.073,4641
+pd,age8,1,15-17,meaning_adj,3.996,.074,4641
+pd,age8,1,15-17,pain,.521,.047,4650
+pd,age8,1,15-17,sad,.49,.043,4652
+pd,age8,1,15-17,stress,1.35,.058,4650
+pd,age8,1,15-17,stress_adj,1.432,.057,4650
+pd,age8,1,15-17,tired,2.69,.055,4651
+pd,age8,1,15-17,uidx,14.68,1.32,4641
+pd,age8,2,18-24,happy,4.291,.039,7313
+pd,age8,2,18-24,happy_adj,4.352,.039,7313
+pd,age8,2,18-24,meaning,3.924,.053,7303
+pd,age8,2,18-24,meaning_adj,4.39,.054,7303
+pd,age8,2,18-24,pain,.543,.035,7320
+pd,age8,2,18-24,sad,.479,.027,7323
+pd,age8,2,18-24,stress,1.435,.053,7321
+pd,age8,2,18-24,stress_adj,1.493,.053,7321
+pd,age8,2,18-24,tired,2.415,.049,7317
+pd,age8,2,18-24,uidx,14.649,.903,7305
+pd,age8,3,25-34,happy,4.253,.033,19689
+pd,age8,3,25-34,happy_adj,4.297,.032,19689
+pd,age8,3,25-34,meaning,4.2,.036,19665
+pd,age8,3,25-34,meaning_adj,4.263,.036,19665
+pd,age8,3,25-34,pain,.66,.024,19712
+pd,age8,3,25-34,sad,.552,.027,19707
+pd,age8,3,25-34,stress,1.656,.034,19710
+pd,age8,3,25-34,stress_adj,1.473,.033,19710
+pd,age8,3,25-34,tired,2.461,.03,19714
+pd,age8,3,25-34,uidx,16.998,.802,19673
+pd,age8,4,35-44,happy,4.25,.025,23942
+pd,age8,4,35-44,happy_adj,4.297,.025,23942
+pd,age8,4,35-44,meaning,4.350000000000001,.027,23885
+pd,age8,4,35-44,meaning_adj,4.263,.026,23885
+pd,age8,4,35-44,pain,.923,.03,23975
+pd,age8,4,35-44,sad,.642,.02,23968
+pd,age8,4,35-44,stress,1.721,.027,23973
+pd,age8,4,35-44,stress_adj,1.473,.027,23973
+pd,age8,4,35-44,tired,2.456,.028,23962
+pd,age8,4,35-44,uidx,18.268,.646,23917
+pd,age8,5,45-54,happy,4.226,.027,21520
+pd,age8,5,45-54,happy_adj,4.297,.027,21520
+pd,age8,5,45-54,meaning,4.383,.027,21456
+pd,age8,5,45-54,meaning_adj,4.263,.027,21456
+pd,age8,5,45-54,pain,1.153,.034,21565
+pd,age8,5,45-54,sad,.735,.025,21553
+pd,age8,5,45-54,stress,1.657,.035,21559
+pd,age8,5,45-54,stress_adj,1.473,.035,21559
+pd,age8,5,45-54,tired,2.38,.037,21568
+pd,age8,5,45-54,uidx,19.484,.714,21468
+pd,age8,6,55-64,happy,4.307,.027,19884
+pd,age8,6,55-64,happy_adj,4.297,.027,19884
+pd,age8,6,55-64,meaning,4.46,.026,19786
+pd,age8,6,55-64,meaning_adj,4.263,.025,19786
+pd,age8,6,55-64,pain,1.324,.037,19958
+pd,age8,6,55-64,sad,.79,.027,19943
+pd,age8,6,55-64,stress,1.461,.035,19954
+pd,age8,6,55-64,stress_adj,1.473,.034,19954
+pd,age8,6,55-64,tired,2.232,.036,19952
+pd,age8,6,55-64,uidx,19.135,.6990000000000001,19817
+pd,age8,7,65-74,happy,4.521,.031,14756
+pd,age8,7,65-74,happy_adj,4.297,.03,14756
+pd,age8,7,65-74,meaning,4.469,.03,14674
+pd,age8,7,65-74,meaning_adj,4.263,.03,14674
+pd,age8,7,65-74,pain,1.175,.033,14846
+pd,age8,7,65-74,sad,.619,.024,14829
+pd,age8,7,65-74,stress,.963,.03,14850
+pd,age8,7,65-74,stress_adj,1.473,.029,14850
+pd,age8,7,65-74,tired,1.856,.036,14829
+pd,age8,7,65-74,uidx,13.114,.599,14698
+pd,age8,8,75+,happy,4.441,.039,10775
+pd,age8,8,75+,happy_adj,4.297,.039,10775
+pd,age8,8,75+,meaning,4.373,.043,10628
+pd,age8,8,75+,meaning_adj,4.263,.043,10628
+pd,age8,8,75+,pain,1.236,.04,10918
+pd,age8,8,75+,sad,.713,.031,10886
+pd,age8,8,75+,stress,.974,.035,10905
+pd,age8,8,75+,stress_adj,1.473,.035,10905
+pd,age8,8,75+,tired,1.87,.044,10896
+pd,age8,8,75+,uidx,13.901,.755,10662
 pd,agegrp,1,15-24,happy,4.253,.033,11958
 pd,agegrp,1,15-24,happy_adj,4.297,.033,11958
 pd,agegrp,1,15-24,meaning,3.79,.042,11944
@@ -279,6 +359,36 @@ pd,haskid,1,Hh child <18,stress,1.567,.019,52904
 pd,haskid,1,Hh child <18,stress_adj,1.473,.019,52904
 pd,haskid,1,Hh child <18,tired,2.489,.02,52905
 pd,haskid,1,Hh child <18,uidx,15.686,.408,52751
+pd,inc3,1,Low (bottom quarter),happy,4.307,.025,34861
+pd,inc3,1,Low (bottom quarter),happy_adj,4.286,.024,34861
+pd,inc3,1,Low (bottom quarter),meaning,4.331,.028,34637
+pd,inc3,1,Low (bottom quarter),meaning_adj,4.265,.028,34637
+pd,inc3,1,Low (bottom quarter),pain,1.349,.031,35070
+pd,inc3,1,Low (bottom quarter),sad,.836,.022,35013
+pd,inc3,1,Low (bottom quarter),stress,1.483,.027,35034
+pd,inc3,1,Low (bottom quarter),stress_adj,1.472,.027,35034
+pd,inc3,1,Low (bottom quarter),tired,2.388,.026,35015
+pd,inc3,1,Low (bottom quarter),uidx,20.256,.604,34665
+pd,inc3,2,Middle (middle half),happy,4.32,.016,60926
+pd,inc3,2,Middle (middle half),happy_adj,4.31,.016,60926
+pd,inc3,2,Middle (middle half),meaning,4.285,.019,60710
+pd,inc3,2,Middle (middle half),meaning_adj,4.276,.019,60710
+pd,inc3,2,Middle (middle half),pain,.907,.016,61088
+pd,inc3,2,Middle (middle half),sad,.603,.014,61070
+pd,inc3,2,Middle (middle half),stress,1.434,.021,61096
+pd,inc3,2,Middle (middle half),stress_adj,1.473,.021,61096
+pd,inc3,2,Middle (middle half),tired,2.296,.021,61084
+pd,inc3,2,Middle (middle half),uidx,15.852,.404,60808
+pd,inc3,3,High (top quarter),happy,4.234,.024,25144
+pd,inc3,3,High (top quarter),happy_adj,4.279,.024,25144
+pd,inc3,3,High (top quarter),meaning,4.14,.028,25103
+pd,inc3,3,High (top quarter),meaning_adj,4.233,.029,25103
+pd,inc3,3,High (top quarter),pain,.635,.02,25185
+pd,inc3,3,High (top quarter),sad,.501,.017,25175
+pd,inc3,3,High (top quarter),stress,1.547,.028,25191
+pd,inc3,3,High (top quarter),stress_adj,1.476,.027,25191
+pd,inc3,3,High (top quarter),tired,2.275,.027,25187
+pd,inc3,3,High (top quarter),uidx,15.558,.63,25121
 pd,incband,1,Under $25k,happy,4.299,.032,22228
 pd,incband,1,Under $25k,happy_adj,4.297,.031,22228
 pd,incband,1,Under $25k,meaning,4.317,.033,22047
@@ -399,6 +509,166 @@ pd,period,2,2021,stress,1.5,.03,20411
 pd,period,2,2021,stress_adj,1.473,.03,20411
 pd,period,2,2021,tired,2.396,.03,20411
 pd,period,2,2021,uidx,17.357,.651,20356
+pd,pg_age8,101,2010-13|15-17,happy,4.243,.049,4191
+pd,pg_age8,101,2010-13|15-17,happy_adj,4.233,.048,4191
+pd,pg_age8,101,2010-13|15-17,meaning,3.513,.077,4187
+pd,pg_age8,101,2010-13|15-17,meaning_adj,3.966,.079,4187
+pd,pg_age8,101,2010-13|15-17,pain,.507,.038,4195
+pd,pg_age8,101,2010-13|15-17,sad,.451,.038,4197
+pd,pg_age8,101,2010-13|15-17,stress,1.305,.059,4195
+pd,pg_age8,101,2010-13|15-17,stress_adj,1.399,.06,4195
+pd,pg_age8,101,2010-13|15-17,tired,2.683,.053,4197
+pd,pg_age8,101,2010-13|15-17,uidx,12.691,1.054,4187
+pd,pg_age8,102,2010-13|18-24,happy,4.331,.043,6256
+pd,pg_age8,102,2010-13|18-24,happy_adj,4.373,.043,6256
+pd,pg_age8,102,2010-13|18-24,meaning,3.972,.056,6246
+pd,pg_age8,102,2010-13|18-24,meaning_adj,4.404,.057,6246
+pd,pg_age8,102,2010-13|18-24,pain,.55,.038,6265
+pd,pg_age8,102,2010-13|18-24,sad,.429,.027,6266
+pd,pg_age8,102,2010-13|18-24,stress,1.349,.055,6264
+pd,pg_age8,102,2010-13|18-24,stress_adj,1.422,.055,6264
+pd,pg_age8,102,2010-13|18-24,tired,2.362,.058,6262
+pd,pg_age8,102,2010-13|18-24,uidx,13.748,.9330000000000001,6250
+pd,pg_age8,103,2010-13|25-34,happy,4.26,.039,16817
+pd,pg_age8,103,2010-13|25-34,happy_adj,4.287,.037,16817
+pd,pg_age8,103,2010-13|25-34,meaning,4.251,.038,16797
+pd,pg_age8,103,2010-13|25-34,meaning_adj,4.279,.039,16797
+pd,pg_age8,103,2010-13|25-34,pain,.665,.028,16836
+pd,pg_age8,103,2010-13|25-34,sad,.541,.03,16832
+pd,pg_age8,103,2010-13|25-34,stress,1.646,.035,16834
+pd,pg_age8,103,2010-13|25-34,stress_adj,1.478,.035,16834
+pd,pg_age8,103,2010-13|25-34,tired,2.446,.032,16839
+pd,pg_age8,103,2010-13|25-34,uidx,17.14,.928,16802
+pd,pg_age8,104,2010-13|35-44,happy,4.255,.028,20335
+pd,pg_age8,104,2010-13|35-44,happy_adj,4.284,.028,20335
+pd,pg_age8,104,2010-13|35-44,meaning,4.351,.029,20292
+pd,pg_age8,104,2010-13|35-44,meaning_adj,4.232,.029,20292
+pd,pg_age8,104,2010-13|35-44,pain,.927,.03,20364
+pd,pg_age8,104,2010-13|35-44,sad,.64,.022,20356
+pd,pg_age8,104,2010-13|35-44,stress,1.706,.03,20362
+pd,pg_age8,104,2010-13|35-44,stress_adj,1.477,.03,20362
+pd,pg_age8,104,2010-13|35-44,tired,2.419,.03,20352
+pd,pg_age8,104,2010-13|35-44,uidx,18.109,.6850000000000001,20312
+pd,pg_age8,105,2010-13|45-54,happy,4.221,.029,18593
+pd,pg_age8,105,2010-13|45-54,happy_adj,4.281,.028,18593
+pd,pg_age8,105,2010-13|45-54,meaning,4.405,.029,18546
+pd,pg_age8,105,2010-13|45-54,meaning_adj,4.262,.029,18546
+pd,pg_age8,105,2010-13|45-54,pain,1.178,.038,18638
+pd,pg_age8,105,2010-13|45-54,sad,.729,.026,18627
+pd,pg_age8,105,2010-13|45-54,stress,1.631,.038,18638
+pd,pg_age8,105,2010-13|45-54,stress_adj,1.461,.038,18638
+pd,pg_age8,105,2010-13|45-54,tired,2.35,.035,18641
+pd,pg_age8,105,2010-13|45-54,uidx,19.81,.796,18548
+pd,pg_age8,106,2010-13|55-64,happy,4.306,.031,16392
+pd,pg_age8,106,2010-13|55-64,happy_adj,4.281,.031,16392
+pd,pg_age8,106,2010-13|55-64,meaning,4.485,.03,16307
+pd,pg_age8,106,2010-13|55-64,meaning_adj,4.256,.029,16307
+pd,pg_age8,106,2010-13|55-64,pain,1.321,.043,16467
+pd,pg_age8,106,2010-13|55-64,sad,.797,.03,16449
+pd,pg_age8,106,2010-13|55-64,stress,1.49,.037,16462
+pd,pg_age8,106,2010-13|55-64,stress_adj,1.522,.037,16462
+pd,pg_age8,106,2010-13|55-64,tired,2.2,.036,16457
+pd,pg_age8,106,2010-13|55-64,uidx,19.056,.771,16335
+pd,pg_age8,107,2010-13|65-74,happy,4.555,.034,11209
+pd,pg_age8,107,2010-13|65-74,happy_adj,4.314,.035,11209
+pd,pg_age8,107,2010-13|65-74,meaning,4.528,.037,11145
+pd,pg_age8,107,2010-13|65-74,meaning_adj,4.284,.038,11145
+pd,pg_age8,107,2010-13|65-74,pain,1.163,.04,11292
+pd,pg_age8,107,2010-13|65-74,sad,.621,.027,11277
+pd,pg_age8,107,2010-13|65-74,stress,.973,.035,11293
+pd,pg_age8,107,2010-13|65-74,stress_adj,1.5,.034,11293
+pd,pg_age8,107,2010-13|65-74,tired,1.807,.044,11275
+pd,pg_age8,107,2010-13|65-74,uidx,13.163,.657,11157
+pd,pg_age8,108,2010-13|75+,happy,4.485,.041,8337
+pd,pg_age8,108,2010-13|75+,happy_adj,4.325,.041,8337
+pd,pg_age8,108,2010-13|75+,meaning,4.432,.048,8214
+pd,pg_age8,108,2010-13|75+,meaning_adj,4.285,.048,8214
+pd,pg_age8,108,2010-13|75+,pain,1.209,.046,8471
+pd,pg_age8,108,2010-13|75+,sad,.706,.034,8444
+pd,pg_age8,108,2010-13|75+,stress,.984,.039,8463
+pd,pg_age8,108,2010-13|75+,stress_adj,1.495,.038,8463
+pd,pg_age8,108,2010-13|75+,tired,1.834,.047,8455
+pd,pg_age8,108,2010-13|75+,uidx,13.764,.8140000000000001,8234
+pd,pg_age8,201,2021|15-17,happy,3.933,.136,454
+pd,pg_age8,201,2021|15-17,happy_adj,4.001,.134,454
+pd,pg_age8,201,2021|15-17,meaning,3.498,.183,454
+pd,pg_age8,201,2021|15-17,meaning_adj,4.099,.176,454
+pd,pg_age8,201,2021|15-17,pain,.5710000000000001,.153,455
+pd,pg_age8,201,2021|15-17,sad,.629,.134,455
+pd,pg_age8,201,2021|15-17,stress,1.505,.153,455
+pd,pg_age8,201,2021|15-17,stress_adj,1.549,.149,455
+pd,pg_age8,201,2021|15-17,tired,2.717,.169,454
+pd,pg_age8,201,2021|15-17,uidx,21.645,4.346,454
+pd,pg_age8,202,2021|18-24,happy,4.155,.102,1057
+pd,pg_age8,202,2021|18-24,happy_adj,4.279,.106,1057
+pd,pg_age8,202,2021|18-24,meaning,3.755,.127,1057
+pd,pg_age8,202,2021|18-24,meaning_adj,4.343,.132,1057
+pd,pg_age8,202,2021|18-24,pain,.519,.088,1055
+pd,pg_age8,202,2021|18-24,sad,.652,.077,1057
+pd,pg_age8,202,2021|18-24,stress,1.731,.111,1057
+pd,pg_age8,202,2021|18-24,stress_adj,1.736,.109,1057
+pd,pg_age8,202,2021|18-24,tired,2.598,.111,1055
+pd,pg_age8,202,2021|18-24,uidx,17.75,2.409,1055
+pd,pg_age8,203,2021|25-34,happy,4.231,.067,2872
+pd,pg_age8,203,2021|25-34,happy_adj,4.328,.066,2872
+pd,pg_age8,203,2021|25-34,meaning,4.033,.084,2868
+pd,pg_age8,203,2021|25-34,meaning_adj,4.212,.083,2868
+pd,pg_age8,203,2021|25-34,pain,.643,.057,2876
+pd,pg_age8,203,2021|25-34,sad,.589,.056,2875
+pd,pg_age8,203,2021|25-34,stress,1.689,.078,2876
+pd,pg_age8,203,2021|25-34,stress_adj,1.459,.078,2876
+pd,pg_age8,203,2021|25-34,tired,2.508,.08,2875
+pd,pg_age8,203,2021|25-34,uidx,16.542,1.613,2871
+pd,pg_age8,204,2021|35-44,happy,4.236,.062,3607
+pd,pg_age8,204,2021|35-44,happy_adj,4.339,.061,3607
+pd,pg_age8,204,2021|35-44,meaning,4.348,.077,3593
+pd,pg_age8,204,2021|35-44,meaning_adj,4.362,.073,3593
+pd,pg_age8,204,2021|35-44,pain,.911,.07,3611
+pd,pg_age8,204,2021|35-44,sad,.648,.055,3612
+pd,pg_age8,204,2021|35-44,stress,1.769,.069,3611
+pd,pg_age8,204,2021|35-44,stress_adj,1.463,.068,3611
+pd,pg_age8,204,2021|35-44,tired,2.576,.08,3610
+pd,pg_age8,204,2021|35-44,uidx,18.779,1.518,3605
+pd,pg_age8,205,2021|45-54,happy,4.246,.072,2927
+pd,pg_age8,205,2021|45-54,happy_adj,4.357,.071,2927
+pd,pg_age8,205,2021|45-54,meaning,4.3,.073,2910
+pd,pg_age8,205,2021|45-54,meaning_adj,4.267,.071,2910
+pd,pg_age8,205,2021|45-54,pain,1.057,.074,2927
+pd,pg_age8,205,2021|45-54,sad,.755,.065,2926
+pd,pg_age8,205,2021|45-54,stress,1.756,.096,2921
+pd,pg_age8,205,2021|45-54,stress_adj,1.52,.094,2921
+pd,pg_age8,205,2021|45-54,tired,2.492,.094,2927
+pd,pg_age8,205,2021|45-54,uidx,18.261,1.721,2920
+pd,pg_age8,206,2021|55-64,happy,4.308,.062,3492
+pd,pg_age8,206,2021|55-64,happy_adj,4.345,.06,3492
+pd,pg_age8,206,2021|55-64,meaning,4.382,.063,3479
+pd,pg_age8,206,2021|55-64,meaning_adj,4.283,.062,3479
+pd,pg_age8,206,2021|55-64,pain,1.332,.072,3491
+pd,pg_age8,206,2021|55-64,sad,.77,.052,3494
+pd,pg_age8,206,2021|55-64,stress,1.373,.072,3492
+pd,pg_age8,206,2021|55-64,stress_adj,1.328,.071,3492
+pd,pg_age8,206,2021|55-64,tired,2.328,.085,3495
+pd,pg_age8,206,2021|55-64,uidx,19.369,1.558,3482
+pd,pg_age8,207,2021|65-74,happy,4.438,.062,3547
+pd,pg_age8,207,2021|65-74,happy_adj,4.256,.062,3547
+pd,pg_age8,207,2021|65-74,meaning,4.324,.062,3529
+pd,pg_age8,207,2021|65-74,meaning_adj,4.211,.062,3529
+pd,pg_age8,207,2021|65-74,pain,1.204,.071,3554
+pd,pg_age8,207,2021|65-74,sad,.615,.048,3552
+pd,pg_age8,207,2021|65-74,stress,.9390000000000001,.053,3557
+pd,pg_age8,207,2021|65-74,stress_adj,1.409,.053,3557
+pd,pg_age8,207,2021|65-74,tired,1.977,.069,3554
+pd,pg_age8,207,2021|65-74,uidx,12.996,1.259,3541
+pd,pg_age8,208,2021|75+,happy,4.333,.081,2438
+pd,pg_age8,208,2021|75+,happy_adj,4.227,.08,2438
+pd,pg_age8,208,2021|75+,meaning,4.228,.09,2414
+pd,pg_age8,208,2021|75+,meaning_adj,4.208,.088,2414
+pd,pg_age8,208,2021|75+,pain,1.305,.079,2447
+pd,pg_age8,208,2021|75+,sad,.731,.067,2442
+pd,pg_age8,208,2021|75+,stress,.9490000000000001,.071,2442
+pd,pg_age8,208,2021|75+,stress_adj,1.42,.071,2442
+pd,pg_age8,208,2021|75+,tired,1.96,.08,2441
+pd,pg_age8,208,2021|75+,uidx,14.236,1.554,2428
 pd,pg_agegrp,101,2010-13|15-24,happy,4.302,.034,10447
 pd,pg_agegrp,101,2010-13|15-24,happy_adj,4.328,.034,10447
 pd,pg_agegrp,101,2010-13|15-24,meaning,3.823,.045,10433
@@ -759,6 +1029,66 @@ pd,pg_haskid,201,2021|Hh child <18,stress,1.687,.051,6851
 pd,pg_haskid,201,2021|Hh child <18,stress_adj,1.538,.05,6851
 pd,pg_haskid,201,2021|Hh child <18,tired,2.644,.051,6854
 pd,pg_haskid,201,2021|Hh child <18,uidx,17.457,1.224,6836
+pd,pg_inc3,101,2010-13|Low (bottom quarter),happy,4.317,.024,28806
+pd,pg_inc3,101,2010-13|Low (bottom quarter),happy_adj,4.284,.024,28806
+pd,pg_inc3,101,2010-13|Low (bottom quarter),meaning,4.350000000000001,.029,28624
+pd,pg_inc3,101,2010-13|Low (bottom quarter),meaning_adj,4.259,.03,28624
+pd,pg_inc3,101,2010-13|Low (bottom quarter),pain,1.355,.032,29000
+pd,pg_inc3,101,2010-13|Low (bottom quarter),sad,.8260000000000001,.023,28946
+pd,pg_inc3,101,2010-13|Low (bottom quarter),stress,1.481,.031,28972
+pd,pg_inc3,101,2010-13|Low (bottom quarter),stress_adj,1.475,.031,28972
+pd,pg_inc3,101,2010-13|Low (bottom quarter),tired,2.356,.029,28952
+pd,pg_inc3,101,2010-13|Low (bottom quarter),uidx,20.318,.648,28629
+pd,pg_inc3,102,2010-13|Middle (middle half),happy,4.329,.018,52880
+pd,pg_inc3,102,2010-13|Middle (middle half),happy_adj,4.311,.017,52880
+pd,pg_inc3,102,2010-13|Middle (middle half),meaning,4.313,.019,52692
+pd,pg_inc3,102,2010-13|Middle (middle half),meaning_adj,4.282,.019,52692
+pd,pg_inc3,102,2010-13|Middle (middle half),pain,.894,.017,53035
+pd,pg_inc3,102,2010-13|Middle (middle half),sad,.587,.016,53020
+pd,pg_inc3,102,2010-13|Middle (middle half),stress,1.431,.023,53043
+pd,pg_inc3,102,2010-13|Middle (middle half),stress_adj,1.474,.022,53043
+pd,pg_inc3,102,2010-13|Middle (middle half),tired,2.279,.021,53031
+pd,pg_inc3,102,2010-13|Middle (middle half),uidx,15.656,.427,52775
+pd,pg_inc3,103,2010-13|High (top quarter),happy,4.249,.026,18851
+pd,pg_inc3,103,2010-13|High (top quarter),happy_adj,4.277,.027,18851
+pd,pg_inc3,103,2010-13|High (top quarter),meaning,4.166,.032,18830
+pd,pg_inc3,103,2010-13|High (top quarter),meaning_adj,4.215,.032,18830
+pd,pg_inc3,103,2010-13|High (top quarter),pain,.622,.022,18892
+pd,pg_inc3,103,2010-13|High (top quarter),sad,.487,.02,18879
+pd,pg_inc3,103,2010-13|High (top quarter),stress,1.53,.032,18895
+pd,pg_inc3,103,2010-13|High (top quarter),stress_adj,1.468,.031,18895
+pd,pg_inc3,103,2010-13|High (top quarter),tired,2.231,.031,18892
+pd,pg_inc3,103,2010-13|High (top quarter),uidx,15.361,.675,18834
+pd,pg_inc3,201,2021|Low (bottom quarter),happy,4.277,.058,6055
+pd,pg_inc3,201,2021|Low (bottom quarter),happy_adj,4.294,.058,6055
+pd,pg_inc3,201,2021|Low (bottom quarter),meaning,4.277,.055,6013
+pd,pg_inc3,201,2021|Low (bottom quarter),meaning_adj,4.28,.054,6013
+pd,pg_inc3,201,2021|Low (bottom quarter),pain,1.332,.059,6070
+pd,pg_inc3,201,2021|Low (bottom quarter),sad,.866,.053,6067
+pd,pg_inc3,201,2021|Low (bottom quarter),stress,1.489,.059,6062
+pd,pg_inc3,201,2021|Low (bottom quarter),stress_adj,1.461,.058,6062
+pd,pg_inc3,201,2021|Low (bottom quarter),tired,2.483,.06,6063
+pd,pg_inc3,201,2021|Low (bottom quarter),uidx,20.075,1.176,6036
+pd,pg_inc3,202,2021|Middle (middle half),happy,4.283,.04,8046
+pd,pg_inc3,202,2021|Middle (middle half),happy_adj,4.309,.04,8046
+pd,pg_inc3,202,2021|Middle (middle half),meaning,4.166,.057,8018
+pd,pg_inc3,202,2021|Middle (middle half),meaning_adj,4.248,.056,8018
+pd,pg_inc3,202,2021|Middle (middle half),pain,.961,.043,8053
+pd,pg_inc3,202,2021|Middle (middle half),sad,.667,.038,8050
+pd,pg_inc3,202,2021|Middle (middle half),stress,1.445,.048,8053
+pd,pg_inc3,202,2021|Middle (middle half),stress_adj,1.468,.047,8053
+pd,pg_inc3,202,2021|Middle (middle half),tired,2.366,.049,8053
+pd,pg_inc3,202,2021|Middle (middle half),uidx,16.666,1.011,8033
+pd,pg_inc3,203,2021|High (top quarter),happy,4.206,.043,6293
+pd,pg_inc3,203,2021|High (top quarter),happy_adj,4.284,.044,6293
+pd,pg_inc3,203,2021|High (top quarter),meaning,4.09,.054,6273
+pd,pg_inc3,203,2021|High (top quarter),meaning_adj,4.267,.056,6273
+pd,pg_inc3,203,2021|High (top quarter),pain,.66,.038,6293
+pd,pg_inc3,203,2021|High (top quarter),sad,.527,.03,6296
+pd,pg_inc3,203,2021|High (top quarter),stress,1.58,.05,6296
+pd,pg_inc3,203,2021|High (top quarter),stress_adj,1.49,.047,6296
+pd,pg_inc3,203,2021|High (top quarter),tired,2.36,.05,6295
+pd,pg_inc3,203,2021|High (top quarter),uidx,15.937,1.186,6287
 pd,pg_incband,101,2010-13|Under $25k,happy,4.313,.032,19159
 pd,pg_incband,101,2010-13|Under $25k,happy_adj,4.296,.032,19159
 pd,pg_incband,101,2010-13|Under $25k,meaning,4.347,.033,19004
@@ -1739,6 +2069,54 @@ pd,state,56,WY,stress,1.368,.242,239
 pd,state,56,WY,stress_adj,1.292,.223,239
 pd,state,56,WY,tired,2.38,.308,239
 pd,state,56,WY,uidx,10.247,2.913,239
+rs,age8,1,15-17,cantril,7.449,.059,998
+rs,age8,1,15-17,cantril_adj,7.392,.061,998
+rs,age8,1,15-17,fairpoor,8.581,.972,1568
+rs,age8,1,15-17,rested,78.57000000000001,1.422,1568
+rs,age8,1,15-17,suffer,5.016,.923,998
+rs,age8,1,15-17,thrive,24.467,1.444,998
+rs,age8,2,18-24,cantril,6.851,.05,1631
+rs,age8,2,18-24,cantril_adj,7.075,.051,1631
+rs,age8,2,18-24,fairpoor,10.368,.717,2465
+rs,age8,2,18-24,rested,79.2,1.131,2465
+rs,age8,2,18-24,suffer,9.827,.8230000000000001,1631
+rs,age8,2,18-24,thrive,17.607,1.162,1631
+rs,age8,3,25-34,cantril,7.001,.042,4488
+rs,age8,3,25-34,cantril_adj,7.178,.04,4488
+rs,age8,3,25-34,fairpoor,12.636,.595,6623
+rs,age8,3,25-34,rested,74.67,.744,6623
+rs,age8,3,25-34,suffer,9.429,.613,4488
+rs,age8,3,25-34,thrive,19.589,.743,4488
+rs,age8,4,35-44,cantril,7.106,.035,5457
+rs,age8,4,35-44,cantril_adj,7.178,.034,5457
+rs,age8,4,35-44,fairpoor,14.823,.556,8068
+rs,age8,4,35-44,rested,75.58200000000001,.655,8068
+rs,age8,4,35-44,suffer,8.215,.504,5457
+rs,age8,4,35-44,thrive,20.428,.779,5457
+rs,age8,5,45-54,cantril,7.098,.037,4851
+rs,age8,5,45-54,cantril_adj,7.178,.037,4851
+rs,age8,5,45-54,fairpoor,19.873,.652,7269
+rs,age8,5,45-54,rested,78.559,.604,7269
+rs,age8,5,45-54,suffer,9.009,.539,4851
+rs,age8,5,45-54,thrive,23.108,.775,4851
+rs,age8,6,55-64,cantril,7.174,.042,4765
+rs,age8,6,55-64,cantril_adj,7.178,.041,4765
+rs,age8,6,55-64,fairpoor,23.116,.633,6736
+rs,age8,6,55-64,rested,80.306,.613,6736
+rs,age8,6,55-64,suffer,9.484999999999999,.551,4765
+rs,age8,6,55-64,thrive,26.213,.869,4765
+rs,age8,7,65-74,cantril,7.616000000000001,.04,3744
+rs,age8,7,65-74,cantril_adj,7.178,.039,3744
+rs,age8,7,65-74,fairpoor,21.562,.68,5024
+rs,age8,7,65-74,rested,86.53,.588,5024
+rs,age8,7,65-74,suffer,6.131,.445,3744
+rs,age8,7,65-74,thrive,33.347,.966,3744
+rs,age8,8,75+,cantril,7.566,.049,2704
+rs,age8,8,75+,cantril_adj,7.178,.049,2704
+rs,age8,8,75+,fairpoor,25.052,.8210000000000001,3714
+rs,age8,8,75+,rested,87.172,.7000000000000001,3714
+rs,age8,8,75+,suffer,6.726,.586,2704
+rs,age8,8,75+,thrive,34.473,1.077,2704
 rs,agegrp,1,15-24,cantril,7.044,.039,2629
 rs,agegrp,1,15-24,cantril_adj,7.178,.039,2629
 rs,agegrp,1,15-24,fairpoor,9.788,.581,4033
@@ -1907,6 +2285,24 @@ rs,haskid,1,Hh child <18,fairpoor,14.651,.348,17808
 rs,haskid,1,Hh child <18,rested,76.699,.406,17808
 rs,haskid,1,Hh child <18,suffer,7.575,.334,11764
 rs,haskid,1,Hh child <18,thrive,23.782,.512,11764
+rs,inc3,1,Low (bottom quarter),cantril,6.851,.035,8086
+rs,inc3,1,Low (bottom quarter),cantril_adj,7.16,.034,8086
+rs,inc3,1,Low (bottom quarter),fairpoor,29.206,.5630000000000001,11881
+rs,inc3,1,Low (bottom quarter),rested,76.68900000000001,.484,11881
+rs,inc3,1,Low (bottom quarter),suffer,12.806,.459,8086
+rs,inc3,1,Low (bottom quarter),thrive,24.335,.648,8086
+rs,inc3,2,Middle (middle half),cantril,7.191,.022,14322
+rs,inc3,2,Middle (middle half),cantril_adj,7.178,.022,14322
+rs,inc3,2,Middle (middle half),fairpoor,15.282,.331,20581
+rs,inc3,2,Middle (middle half),rested,79.87,.405,20581
+rs,inc3,2,Middle (middle half),suffer,7.734,.304,14322
+rs,inc3,2,Middle (middle half),thrive,23.132,.475,14322
+rs,inc3,3,High (top quarter),cantril,7.487,.028,6230
+rs,inc3,3,High (top quarter),cantril_adj,7.194,.028,6230
+rs,inc3,3,High (top quarter),fairpoor,8.117000000000001,.404,8467
+rs,inc3,3,High (top quarter),rested,80.685,.615,8467
+rs,inc3,3,High (top quarter),suffer,5.29,.411,6230
+rs,inc3,3,High (top quarter),thrive,25.45,.724,6230
 rs,incband,1,Under $25k,cantril,6.73,.046,5227
 rs,incband,1,Under $25k,cantril_adj,7.178,.045,5227
 rs,incband,1,Under $25k,fairpoor,31.923,.6910000000000001,7583
@@ -1979,6 +2375,102 @@ rs,period,2,2021,fairpoor,17.487,.6,6902
 rs,period,2,2021,rested,78.268,.67,6902
 rs,period,2,2021,suffer,7.664000000000001,.394,6902
 rs,period,2,2021,thrive,25.418,.678,6902
+rs,pg_age8,101,2010-13|15-17,cantril,7.53,.066,844
+rs,pg_age8,101,2010-13|15-17,cantril_adj,7.515000000000001,.067,844
+rs,pg_age8,101,2010-13|15-17,fairpoor,8.715,.966,1414
+rs,pg_age8,101,2010-13|15-17,rested,78.483,1.376,1414
+rs,pg_age8,101,2010-13|15-17,suffer,3.827,.869,844
+rs,pg_age8,101,2010-13|15-17,thrive,26.556,1.716,844
+rs,pg_age8,102,2010-13|18-24,cantril,6.892,.059,1275
+rs,pg_age8,102,2010-13|18-24,cantril_adj,7.15,.06,1275
+rs,pg_age8,102,2010-13|18-24,fairpoor,10.456,.8090000000000001,2109
+rs,pg_age8,102,2010-13|18-24,rested,79.22,1.169,2109
+rs,pg_age8,102,2010-13|18-24,suffer,9.438000000000001,.991,1275
+rs,pg_age8,102,2010-13|18-24,thrive,17.669,1.301,1275
+rs,pg_age8,103,2010-13|25-34,cantril,6.961,.047,3519
+rs,pg_age8,103,2010-13|25-34,cantril_adj,7.177,.045,3519
+rs,pg_age8,103,2010-13|25-34,fairpoor,12.201,.614,5654
+rs,pg_age8,103,2010-13|25-34,rested,74.884,.764,5654
+rs,pg_age8,103,2010-13|25-34,suffer,9.458,.724,3519
+rs,pg_age8,103,2010-13|25-34,thrive,18.828,.806,3519
+rs,pg_age8,104,2010-13|35-44,cantril,7.071,.037,4234
+rs,pg_age8,104,2010-13|35-44,cantril_adj,7.18,.036,4234
+rs,pg_age8,104,2010-13|35-44,fairpoor,14.58,.606,6845
+rs,pg_age8,104,2010-13|35-44,rested,75.863,.6980000000000001,6845
+rs,pg_age8,104,2010-13|35-44,suffer,8.69,.62,4234
+rs,pg_age8,104,2010-13|35-44,thrive,20.265,.8190000000000001,4234
+rs,pg_age8,105,2010-13|45-54,cantril,6.987,.045,3866
+rs,pg_age8,105,2010-13|45-54,cantril_adj,7.119,.044,3866
+rs,pg_age8,105,2010-13|45-54,fairpoor,19.521,.636,6284
+rs,pg_age8,105,2010-13|45-54,rested,79.48100000000001,.593,6284
+rs,pg_age8,105,2010-13|45-54,suffer,10.193,.618,3866
+rs,pg_age8,105,2010-13|45-54,thrive,21.793,.835,3866
+rs,pg_age8,106,2010-13|55-64,cantril,7.089,.045,3584
+rs,pg_age8,106,2010-13|55-64,cantril_adj,7.133,.043,3584
+rs,pg_age8,106,2010-13|55-64,fairpoor,22.939,.668,5555
+rs,pg_age8,106,2010-13|55-64,rested,80.66,.6900000000000001,5555
+rs,pg_age8,106,2010-13|55-64,suffer,9.931000000000001,.603,3584
+rs,pg_age8,106,2010-13|55-64,thrive,24.177,.885,3584
+rs,pg_age8,107,2010-13|65-74,cantril,7.594,.048,2539
+rs,pg_age8,107,2010-13|65-74,cantril_adj,7.194,.046,2539
+rs,pg_age8,107,2010-13|65-74,fairpoor,22.629,.8290000000000001,3819
+rs,pg_age8,107,2010-13|65-74,rested,87.10900000000001,.673,3819
+rs,pg_age8,107,2010-13|65-74,suffer,6.134,.538,2539
+rs,pg_age8,107,2010-13|65-74,thrive,33.783,1.155,2539
+rs,pg_age8,108,2010-13|75+,cantril,7.512,.063,1875
+rs,pg_age8,108,2010-13|75+,cantril_adj,7.171,.062,1875
+rs,pg_age8,108,2010-13|75+,fairpoor,26.059,.9410000000000001,2885
+rs,pg_age8,108,2010-13|75+,rested,87.544,.735,2885
+rs,pg_age8,108,2010-13|75+,suffer,7.612,.775,1875
+rs,pg_age8,108,2010-13|75+,thrive,35.113,1.355,1875
+rs,pg_age8,201,2021|15-17,cantril,7.245,.135,154
+rs,pg_age8,201,2021|15-17,cantril_adj,7.084000000000001,.138,154
+rs,pg_age8,201,2021|15-17,fairpoor,8.077,2.649,154
+rs,pg_age8,201,2021|15-17,rested,78.898,4.269,154
+rs,pg_age8,201,2021|15-17,suffer,8.004,2.403,154
+rs,pg_age8,201,2021|15-17,thrive,19.217,2.945,154
+rs,pg_age8,202,2021|18-24,cantril,6.75,.11,356
+rs,pg_age8,202,2021|18-24,cantril_adj,6.892,.113,356
+rs,pg_age8,202,2021|18-24,fairpoor,10.048,1.742,356
+rs,pg_age8,202,2021|18-24,rested,79.128,2.464,356
+rs,pg_age8,202,2021|18-24,suffer,10.783,1.758,356
+rs,pg_age8,202,2021|18-24,thrive,17.453,2.247,356
+rs,pg_age8,203,2021|25-34,cantril,7.089,.077,969
+rs,pg_age8,203,2021|25-34,cantril_adj,7.178,.074,969
+rs,pg_age8,203,2021|25-34,fairpoor,14.068,1.471,969
+rs,pg_age8,203,2021|25-34,rested,73.965,1.764,969
+rs,pg_age8,203,2021|25-34,suffer,9.364000000000001,1.131,969
+rs,pg_age8,203,2021|25-34,thrive,21.267,1.709,969
+rs,pg_age8,204,2021|35-44,cantril,7.185,.065,1223
+rs,pg_age8,204,2021|35-44,cantril_adj,7.171,.063,1223
+rs,pg_age8,204,2021|35-44,fairpoor,15.647,1.263,1223
+rs,pg_age8,204,2021|35-44,rested,74.626,1.452,1223
+rs,pg_age8,204,2021|35-44,suffer,7.143,.853,1223
+rs,pg_age8,204,2021|35-44,thrive,20.795,1.572,1223
+rs,pg_age8,205,2021|45-54,cantril,7.390000000000001,.069,985
+rs,pg_age8,205,2021|45-54,cantril_adj,7.332,.066,985
+rs,pg_age8,205,2021|45-54,fairpoor,21.273,1.651,985
+rs,pg_age8,205,2021|45-54,rested,74.896,1.729,985
+rs,pg_age8,205,2021|45-54,suffer,5.896,.9440000000000001,985
+rs,pg_age8,205,2021|45-54,thrive,26.568,1.659,985
+rs,pg_age8,206,2021|55-64,cantril,7.361,.082,1181
+rs,pg_age8,206,2021|55-64,cantril_adj,7.275,.081,1181
+rs,pg_age8,206,2021|55-64,fairpoor,23.689,1.63,1181
+rs,pg_age8,206,2021|55-64,rested,79.164,1.483,1181
+rs,pg_age8,206,2021|55-64,suffer,8.502000000000001,1.113,1181
+rs,pg_age8,206,2021|55-64,thrive,30.705,1.824,1181
+rs,pg_age8,207,2021|65-74,cantril,7.656000000000001,.066,1205
+rs,pg_age8,207,2021|65-74,cantril_adj,7.149,.066,1205
+rs,pg_age8,207,2021|65-74,fairpoor,18.918,1.317,1205
+rs,pg_age8,207,2021|65-74,rested,85.09700000000001,1.329,1205
+rs,pg_age8,207,2021|65-74,suffer,6.126,.741,1205
+rs,pg_age8,207,2021|65-74,thrive,32.594,1.648,1205
+rs,pg_age8,208,2021|75+,cantril,7.67,.08,829
+rs,pg_age8,208,2021|75+,cantril_adj,7.19,.082,829
+rs,pg_age8,208,2021|75+,fairpoor,22.19,1.757,829
+rs,pg_age8,208,2021|75+,rested,86.113,1.586,829
+rs,pg_age8,208,2021|75+,suffer,5.025,.9570000000000001,829
+rs,pg_age8,208,2021|75+,thrive,33.244,1.932,829
 rs,pg_agegrp,101,2010-13|15-24,cantril,7.099,.045,2119
 rs,pg_agegrp,101,2010-13|15-24,cantril_adj,7.268,.045,2119
 rs,pg_agegrp,101,2010-13|15-24,fairpoor,9.888999999999999,.604,3523
@@ -2195,6 +2687,42 @@ rs,pg_haskid,201,2021|Hh child <18,fairpoor,15.232,.9470000000000001,2316
 rs,pg_haskid,201,2021|Hh child <18,rested,75.77,1.204,2316
 rs,pg_haskid,201,2021|Hh child <18,suffer,7.339,.658,2316
 rs,pg_haskid,201,2021|Hh child <18,thrive,25.057,1.185,2316
+rs,pg_inc3,101,2010-13|Low (bottom quarter),cantril,6.771,.036,6031
+rs,pg_inc3,101,2010-13|Low (bottom quarter),cantril_adj,7.140000000000001,.036,6031
+rs,pg_inc3,101,2010-13|Low (bottom quarter),fairpoor,29.225,.582,9826
+rs,pg_inc3,101,2010-13|Low (bottom quarter),rested,76.98,.548,9826
+rs,pg_inc3,101,2010-13|Low (bottom quarter),suffer,13.751,.525,6031
+rs,pg_inc3,101,2010-13|Low (bottom quarter),thrive,23.748,.667,6031
+rs,pg_inc3,102,2010-13|Middle (middle half),cantril,7.145,.025,11598
+rs,pg_inc3,102,2010-13|Middle (middle half),cantril_adj,7.158,.025,11598
+rs,pg_inc3,102,2010-13|Middle (middle half),fairpoor,15.115,.324,17857
+rs,pg_inc3,102,2010-13|Middle (middle half),rested,79.92700000000001,.432,17857
+rs,pg_inc3,102,2010-13|Middle (middle half),suffer,8.170999999999999,.366,11598
+rs,pg_inc3,102,2010-13|Middle (middle half),thrive,22.558,.52,11598
+rs,pg_inc3,103,2010-13|High (top quarter),cantril,7.514,.035,4107
+rs,pg_inc3,103,2010-13|High (top quarter),cantril_adj,7.275,.035,4107
+rs,pg_inc3,103,2010-13|High (top quarter),fairpoor,7.349,.441,6344
+rs,pg_inc3,103,2010-13|High (top quarter),rested,81.69,.6860000000000001,6344
+rs,pg_inc3,103,2010-13|High (top quarter),suffer,4.393,.448,4107
+rs,pg_inc3,103,2010-13|High (top quarter),thrive,25.081,.903,4107
+rs,pg_inc3,201,2021|Low (bottom quarter),cantril,7.012,.066,2055
+rs,pg_inc3,201,2021|Low (bottom quarter),cantril_adj,7.2,.063,2055
+rs,pg_inc3,201,2021|Low (bottom quarter),fairpoor,29.148,1.244,2055
+rs,pg_inc3,201,2021|Low (bottom quarter),rested,75.797,1.216,2055
+rs,pg_inc3,201,2021|Low (bottom quarter),suffer,10.902,.8150000000000001,2055
+rs,pg_inc3,201,2021|Low (bottom quarter),thrive,25.518,1.354,2055
+rs,pg_inc3,202,2021|Middle (middle half),cantril,7.334000000000001,.046,2724
+rs,pg_inc3,202,2021|Middle (middle half),cantril_adj,7.242,.045,2724
+rs,pg_inc3,202,2021|Middle (middle half),fairpoor,16.024,.923,2724
+rs,pg_inc3,202,2021|Middle (middle half),rested,79.619,.976,2724
+rs,pg_inc3,202,2021|Middle (middle half),suffer,6.390000000000001,.5600000000000001,2724
+rs,pg_inc3,202,2021|Middle (middle half),thrive,24.897,1.138,2724
+rs,pg_inc3,203,2021|High (top quarter),cantril,7.45,.048,2123
+rs,pg_inc3,203,2021|High (top quarter),cantril_adj,7.082,.047,2123
+rs,pg_inc3,203,2021|High (top quarter),fairpoor,9.66,.8150000000000001,2123
+rs,pg_inc3,203,2021|High (top quarter),rested,78.66500000000001,1.185,2123
+rs,pg_inc3,203,2021|High (top quarter),suffer,6.543,.763,2123
+rs,pg_inc3,203,2021|High (top quarter),thrive,25.966,1.159,2123
 rs,pg_incband,101,2010-13|Under $25k,cantril,6.679,.047,4183
 rs,pg_incband,101,2010-13|Under $25k,cantril_adj,7.154,.046,4183
 rs,pg_incband,101,2010-13|Under $25k,fairpoor,31.439,.731,6539

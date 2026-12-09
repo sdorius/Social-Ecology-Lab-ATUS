@@ -133,12 +133,12 @@
     ACT[key].forEach((a) => { const r = est("tb", "acat", a, o); if (r) { s += r.est * r.n; w += r.n; } });
     return w ? s / w : null;
   };
-  const AGES = [[15, 24], [25, 34], [35, 44], [45, 54], [55, 64], [65, 74], [75, 200]];
+  const AGES = [[15, 17], [18, 24], [25, 34], [35, 44], [45, 54], [55, 64], [65, 74], [75, 200]];
   const ageGrp = () => {
     const a = Number(st.me.age);
     if (!a || a < 15) return null;
     const i = AGES.findIndex(([lo, hi]) => a >= lo && a <= hi);
-    return i < 0 ? null : { level: i + 1, label: i === 6 ? "75+" : `${AGES[i][0]}–${AGES[i][1]}` };
+    return i < 0 ? null : { level: i + 1, label: i === 7 ? "75+" : `${AGES[i][0]}–${AGES[i][1]}` };
   };
   const f2 = (v) => S.fmt(v, 2);
   /* plain verdict: a gap beyond the 95% margin of error (and at least 0.05 points) */
@@ -157,7 +157,7 @@
       const it = items(w), pp = post(it), top = P.map((p, i) => ({ p, v: pp[i] })).sort((a, b) => b.v - a.v)[0].p;
       /* A. people whose whole day was this kind */
       const rowsA = MS.map((m) => {
-        const r = kind(top.k, m.o), all = est("pd", "all", 1, m.o), pg = ag && est("pd", "agegrp", ag.level, m.o);
+        const r = kind(top.k, m.o), all = est("pd", "all", 1, m.o), pg = ag && est("pd", "age8", ag.level, m.o);
         return `<tr><td>${m.label}</td><td class="n"><b>${f2(r.est)}</b></td><td class="n">${f2(all.est)}</td>${ag ? `<td class="n">${pg ? f2(pg.est) : "n/a"}</td>` : ""}<td>${verdict(r.est, Math.hypot(r.se, all.se), all.est, m.up)}</td></tr>`;
       }).join("");
       /* B. the student's own mix of waking activities, hour for hour */
