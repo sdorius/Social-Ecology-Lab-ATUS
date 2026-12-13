@@ -8,9 +8,9 @@ title: "Compare groups"
     <span class="eyebrow">Explore · Who does what</span>
     <h1>Compare groups</h1>
     <p class="plain">Each row is a group of people and each column an activity. Blue cells mean the group spends <b>less</b> time on the activity than everyone together, rust cells mean <b>more</b>. Pale cells are close to average. Click a cell to follow that gap over time below.</p>
-    <p class="tech">Cell = group mean minus the all-person mean for the chosen period (weighted, minutes/day), or the ratio of percentages doing. Hatched/grey text marks cells where |difference| &lt; 1.96 × SE of the group mean (SDR), a screen rather than a formal test of the difference.</p>
+    <p class="tech">Cell = group mean minus the all-person mean for the chosen period (weighted, minutes/day), or the percentage-point difference in percent doing. Faded cells mark cells where |difference| &lt; 1.96 × SE of the group mean (SDR), a screen rather than a formal test of the difference.</p>
   </div>
-  <p class="hint"><span><span class="lead">Try it:</span>Click any cell in the heat map to follow that group's gap over time in the chart below. Pale cells are within the range of chance.</span></p>
+  <p class="hint"><span><span class="lead">Try it:</span>Click any cell in the heat map to follow that group's gap over time in the chart below. Pale cells are within the range of chance. With hundreds of cells, about 1 in 20 of the cells that are truly average will still look different by chance, so look for patterns across several cells rather than single cells.</span></p>
   <div class="ctl">
     <label for="dim">Groups<select id="dim"></select></label>
     <label for="dom">Activities<select id="dom"></select></label>

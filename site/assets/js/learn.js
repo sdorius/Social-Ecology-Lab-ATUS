@@ -33,11 +33,11 @@
     q3: [
       { q: "What was the ATUS response rate for the 2005 sample, and for the latest sample year shown?", a: (() => { const a = RESP.find((r) => r.sampyear === 2005), b = RESP[RESP.length - 1]; return `${S.fmt(a.rr, 0)}% in 2005 and ${S.fmt(b.rr, 0)}% in ${b.sampyear}.`; })() },
       { q: "The 2025 estimate of TV time has a 95% interval of about ± how many minutes? Why is the interval wider in 2025 than in 2003?", a: `About ±${S.fmt(1.96 * c("tv", 2025).se, 0)} minutes in 2025 versus ±${S.fmt(1.96 * c("tv", 2003).se, 0)} in 2003, because the 2025 sample (${S.int(c("tv", 2025).n)} diaries) is much smaller than 2003's (${S.int(c("tv", 2003).n)}).` },
-      { q: "A persona has 45 diaries. What should you do?", a: "Treat it with caution: intervals will be wide. Remove a filter, or use 2003-2025 instead of a single period, to get above 100 diaries." },
+      { q: "A group in your chart rests on 45 diaries. What should you do?", a: "Treat it with caution: intervals will be wide. Use a broader group, or pool years (2003-2025 instead of a single period), to get above 100 diaries." },
     ],
     q4: [
       { q: "Is this descriptive, exploratory or causal? 'Men spent twice as much time on food preparation in 2025 as in 2003.'", a: "Descriptive: it states what is, without explaining why." },
-      { q: "TV time rose for the nation. Name one composition explanation and one behavioral explanation.", a: "Composition: the population got older, and older people watch more TV. Behavior: people within each age group changed how much they watch. Split by age on Trends to see which dominates." },
+      { q: "TV time rose for the nation from 2003 to 2019 (about 155 to 169 minutes a day). Name one composition explanation and one behavioral explanation.", a: "Composition: the population got older, and older people watch more TV. Behavior: people within each age group changed how much they watch. Split by age on Trends to see which dominates. (By 2025 national TV time was back near its 2003 level, even though the population kept aging: within age groups, TV time fell.)" },
       { q: "People in the top income quarter have less leisure than those in the bottom quarter. Does income reduce leisure?", a: (() => { const a = c("p_leis", 9000, B.D.inc.did, 1), b = c("p_leis", 9000, B.D.inc.did, 4); return `Not necessarily. Leisure averaged ${S.hm(a.mean)} in the bottom quarter and ${S.hm(b.mean)} in the top (2003-2025), but top-income people are far more often employed. Work status confounds the comparison.`; })() },
     ],
     q5: [
@@ -89,7 +89,7 @@
     S.$("wbmid").innerHTML = `<div class="scroll"><table class="t">${head("Place")}
       ${mrow("Iowa", "state", 19)}${mrow("Illinois", "state", 17)}${mrow("Minnesota", "state", 27)}${mrow("Wisconsin", "state", 55)}
       ${mrow("West North Central (IA, MN, MO, KS, NE, ND, SD)", "div", 4)}${mrow("East North Central (IL, IN, MI, OH, WI)", "div", 3)}${mrow("United States", "all", 1, true)}</table></div>
-      <p class="cap">Feelings 0-6 averaged over rated activities; unpleasant time = % of rated activities; life ladder asked 2012-2021; thriving = ladder 9 or 10. Hover over a value for its 95% interval. Bold: different from the U.S. beyond the margin of error. Adjusted values and all other states: <a href="wellbeing.html?m=cantril&adj=1">Well-being, Where people live</a>.</p>`;
+      <p class="cap">Feelings 0-6 averaged over rated activities; unpleasant time = % of rated activities; life ladder asked in 2012, 2013 and 2021; thriving = ladder 9 or 10. Hover over a value for its 95% interval. Bold: different from the U.S. beyond the margin of error. Adjusted values and all other states: <a href="wellbeing.html?m=cantril&adj=1">Well-being, Where people live</a>.</p>`;
   }
   const fcol = [["happy", "Happy"], ["meaning", "Meaningful"], ["stress", "Stressed"]];
   const frows = (rows, g, ref) => rows.map(([l, lab]) => `<tr><td>${lab || wlab("tb", g, l)}</td>${fcol.map(([o]) => cell(w("tb", g, l, o), ref ? w("tb", ref[0], ref[1], o) : null)).join("")}</tr>`).join("");

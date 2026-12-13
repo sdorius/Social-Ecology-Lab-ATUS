@@ -20,7 +20,7 @@ title: "Curriculum"
       <p>The ATUS is run for the Bureau of Labor Statistics (BLS) by the Census Bureau, every month since 2003. People are chosen from households that have just finished the Current Population Survey (the survey behind the monthly unemployment rate). One person aged 15 or older per household is interviewed by phone and asked to walk through <b>yesterday</b>, from 4 a.m. to 4 a.m.: what they did, when it started and stopped, where they were, and who was with them. Interviewers code each activity with a six-digit code.</p>
       <p>Because each person reports a single day, the ATUS describes <b>days</b> in the life of the population. Averaged over many people, days of the week and seasons, those days tell us how the nation spends its time. They cannot tell us what a single person does over a typical week.</p>
       <ul>
-        <li><b>Who:</b> the civilian, noninstitutional population aged 15+ (not people in prisons, nursing homes or the military living on base).</li>
+        <li><b>Who:</b> the civilian, noninstitutional population aged 15+ (not people in prisons or nursing homes, and not active-duty military).</li>
         <li><b>How many:</b> 258,954 diaries from 2003 to 2025, from about 20,700 in 2003 to about 6,100 in 2025.</li>
         <li><b>Every day counts:</b> half of all diaries are about weekend days, so weekends are not under-represented once weights are applied.</li>
       </ul>
@@ -68,7 +68,7 @@ title: "Curriculum"
       <p><b>You will be able to:</b> explain why estimates are weighted, read a confidence interval, and judge when a group is too small.</p>
       <p><b>Weights.</b> Not everyone had the same chance of being interviewed, and some groups answer less often. Each diary carries a weight: roughly, how many Americans it stands for. Weekend days are sampled more heavily and weighted down. Every number here is weighted.</p>
       <p><b>Uncertainty.</b> A different sample would give slightly different numbers. The shaded bands and whiskers on the charts are <b>95% confidence intervals</b>. BLS supplies 160 "replicate weights": the estimate is recalculated 160 times with slightly different weights, and the spread of those answers gives the standard error. When two intervals barely overlap, the difference may well be real; when they overlap a lot, it may be chance.</p>
-      <p><b>Sample size.</b> Smaller groups mean wider intervals. Pooling years helps; that is why <a href="places.html">States</a> uses periods, and why the <a href="persona.html">Persona builder</a> warns you when a persona has fewer than 100 diaries and hides it below 30.</p>
+      <p><b>Sample size.</b> Smaller groups mean wider intervals. Pooling years helps; that is why <a href="places.html">States</a> uses periods<span data-needs="persona.html">, and why the <a href="persona.html">Persona builder</a> warns you when a persona has fewer than 100 diaries and hides it below 30</span>.</p>
       <p><b>Response.</b> Fewer people agree to take part now than in the early years (see the chart). Weights correct for who responds, as far as the survey knows their characteristics, but falling response is a reason for some caution.</p>
       <div id="resp"></div>
       <p><b>2020.</b> Interviewing stopped from mid-March to early May 2020, and 2020 uses its own weights. The charts shade 2020 for this reason.</p>
@@ -94,7 +94,7 @@ title: "Curriculum"
         <li><b>Composition.</b> A national change can come from people changing their behavior or from the population changing (more older people, for example). Split by age to check.</li>
         <li><b>Confounding.</b> Richer people may have less leisure because they work more, not because of income. Look at work status too.</li>
         <li><b>Groups are not individuals.</b> An average for a group does not describe any one member. Personas are summaries, not stereotypes.</li>
-        <li><b>Chance.</b> With 51 states or 35 activities, a few differences will look "significant" by chance alone.</li>
+        <li><b>Chance.</b> With 51 states or 35 measures, a few differences will look "significant" by chance alone.</li>
       </ul>
       <h3>Watch and read</h3>
       <div class="res">
@@ -116,7 +116,7 @@ title: "Curriculum"
         <tr><th>Page</th><th>Use it to ask…</th><th>Key controls</th></tr>
         <tr><td><a href="trends.html">Trends</a></td><td>How has an activity changed since 2003, and for whom?</td><td>Activity, measure (minutes, % doing, minutes among doers), split by, Level vs Change since 2003</td></tr>
         <tr><td><a href="groups.html">Compare groups</a></td><td>Which groups differ most from average? Is a gap closing?</td><td>Click any heat-map cell to see that gap over time</td></tr>
-        <tr><td><a href="persona.html">Persona builder</a></td><td>How do people like X spend their day, compared with Y?</td><td>Five filters, Compare with, reliability badge, "What stands out"</td></tr>
+        <tr data-needs="persona.html"><td><a href="persona.html">Persona builder</a></td><td>How do people like X spend their day, compared with Y?</td><td>Five filters, Compare with, reliability badge, "What stands out"</td></tr>
         <tr><td><a href="rhythm.html">Daily rhythm</a></td><td>When in the day do things happen?</td><td>Two groups or years, follow one activity, time-of-day slider</td></tr>
         <tr><td><a href="places.html">States</a></td><td>Where do people spend more or less time on something?</td><td>Map, ranking, change after 2020, click a state for its profile</td></tr>
         <tr><td><a href="activities.html">Activities and feelings</a></td><td>What exactly is in a category? How did people feel doing it?</td><td>Drill down, search, feeling and module year</td></tr>
@@ -129,7 +129,7 @@ title: "Curriculum"
         <li><b>Download</b> buttons under tables give you a CSV for a spreadsheet, R or Stata.</li>
         <li><b>Captions</b> under each chart (NOTES and SOURCE) say exactly what is measured. Read them before you interpret.</li>
       </ul>
-      <p><b>Hands-on tour:</b> do use cases B1–B4 on the <a href="cases.html">use cases page</a>; each takes about five minutes and covers a different page.</p>
+      <p><b>Hands-on tour:</b> do the beginner use cases (B1, B2 and so on) on the <a href="cases.html">use cases page</a>; each takes about five minutes and covers a different page.</p>
       <div class="check" id="q5"></div>
     </div>
   </details>
@@ -208,8 +208,9 @@ title: "Curriculum"
   <details class="module" data-m="10">
     <summary><span class="mnum">10</span><div><h2>How: activities, places and people</h2><small>Well-being · 30 minutes</small></div></summary>
     <div class="body">
-      <p><b>You will be able to:</b> tell activities that make people happy from activities that merely lower stress, and describe how places and company shape how a moment feels.</p>
-      <p><b>Not stressed is not the same as happy.</b> Work is one of the most stressful activities people rate. Switching from work to TV lowers stress a lot, but TV is also one of the least meaningful activities. Other ways to spend the evening lower stress just as much <i>and</i> raise happiness and meaning:</p>
+      <p><b>You will be able to:</b> tell activities that people rate as happy from activities that are merely rated low in stress, and describe how places and company go with how a moment feels.</p>
+      <p><b>Not stressed is not the same as happy.</b> Work is one of the most stressful activities people rate. TV time is rated far less stressful than work, but it is also one of the least meaningful activities. Other ways to spend the evening are rated just as low in stress <i>and</i> higher in happiness and meaning:</p>
+      <p class="cap">These are ratings of activities as people actually chose them, not an experiment. People who spend an evening exercising or with friends may differ from people who watch TV, so read the table as "how these activities felt to the people who did them", not as what would happen if you switched.</p>
       <div id="wbafter"></div>
       <p><b>Places and people matter too.</b> Open <a href="wellbeing.html?m=happy&amp;tab=context">Well-being</a> and choose the <i>With whom, where, when</i> tab for Happy, then for Stressed and Meaningful.</p>
       <div id="wbplace"></div>

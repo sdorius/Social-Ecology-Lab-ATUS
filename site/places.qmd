@@ -7,7 +7,7 @@ title: "States"
   <div class="intro">
     <span class="eyebrow">Explore · Geography</span>
     <h1>How time use varies across the states</h1>
-    <p class="plain">States are estimated by pooling many years of diaries, because each year has only a few hundred diaries in most states. Pick an activity and a period, or look at how each state changed after 2020. Click a state for its full profile.</p>
+    <p class="plain">States are estimated by pooling many years of diaries, because each year has fewer than 200 diaries in most states. Pick an activity and a period, or look at how each state changed after 2020. Click a state for its full profile.</p>
     <p class="tech">State = respondent's state at the final CPS interview (GESTFIPS). Pooled periods; SDR standard errors. Pooled n ranges from 529 (Alaska) to over 25,000 (California) for 2003–2025. "Higher/Lower" screens whether the state's 95% interval excludes the national value.</p>
   </div>
   <p class="hint"><span><span class="lead">Try it:</span>Click a state on the map or in the ranking to open its profile below. Switch <b>Show</b> to see how states changed after 2020.</span></p>

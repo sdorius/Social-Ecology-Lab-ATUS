@@ -9,7 +9,7 @@ key,label,domain,def,order
 "p_educ","Educational activities","BLS major category","Codes 06 and travel 1806.",8
 "p_civic","Organizational, civic, and religious","BLS major category","Codes 14-15 and their travel.",9
 "p_leis","Leisure and sports","BLS major category","Codes 12-13 and their travel.",10
-"p_phone","Telephone calls, mail, and e-mail","BLS major category","Codes 16 and mail/e-mail (0207).",11
+"p_phone","Telephone calls, mail, and e-mail","BLS major category","Codes 16, household mail and e-mail (020903-020904) and related travel (1816).",11
 "p_other","Other activities, not elsewhere classified","BLS major category","Data codes (50) and remaining travel.",12
 "sleep","Sleeping","Spotlight activity","Code 0101 (sleeping, sleeplessness).",13
 "work","Working at a job","Spotlight activity","Code 0501 (main and other jobs), excluding travel.",14
@@ -17,7 +17,7 @@ key,label,domain,def,order
 "foodprep","Food preparation and cleanup","Spotlight activity","Code 0202.",16
 "ccprim","Caring for household children","Spotlight activity","Codes 0301-0303 (primary care of household children).",17
 "tv","Watching TV","Spotlight activity","Codes 120303-120304 (TV, movies, streaming).",18
-"social","Socializing and communicating","Spotlight activity","Code 1201 (in person, parties, receptions).",19
+"social","Socializing and communicating","Spotlight activity","Code 1201 (socializing and communicating with others; attending or hosting parties and other events, 1202, is not included).",19
 "travel","Travel, all purposes","Spotlight activity","Code 18 (driving, transit, walking to a destination).",20
 "exercise","Sports, exercise, and recreation","Spotlight activity","Code 1301 (participating).",21
 "reading","Reading for personal interest","Spotlight activity","Code 120312.",22

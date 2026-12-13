@@ -417,7 +417,7 @@ window.SEL = (() => {
   function clock(m) {
     const t = (240 + m) % 1440, h = Math.floor(t / 60), mm = t % 60;
     const ap = h < 12 ? "a.m." : "p.m.", h12 = h % 12 === 0 ? 12 : h % 12;
-    return mm ? `${h12}:${String(mm).padStart(2, "0")}` : `${h12} ${ap}`;
+    return mm ? `${h12}:${String(mm).padStart(2, "0")} ${ap}` : `${h12} ${ap}`;
   }
 
   /* ---------- state tile map ---------- */
@@ -431,7 +431,7 @@ window.SEL = (() => {
       const v = vals[st.fips], fill = opts.diverge ? divColor(v, m) : binColor(v, lo, hi + 1e-9);
       const tip = opts.tip ? opts.tip(st.fips) : `${st.name}: ${v == null ? "n/a" : fmt(v)}`;
       const dk = v != null && (opts.diverge ? Math.abs(v) / m > 0.6 : (v - lo) / ((hi - lo) || 1) > 0.5);
-      s += `<g data-fips="${st.fips}" data-tip="${esc(tip)}" tabindex="0" role="button" aria-label="${esc(tip)}"><rect class="${opts.sel === st.fips ? "sel" : ""}" x="${st.c * cs + 1}" y="${st.r * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="4" fill="${fill}"/>`;
+      s += `<g data-fips="${st.fips}" data-tip="${esc(tip)}" tabindex="0" role="${opts.clickable ? "button" : "img"}" aria-label="${esc(tip)}"><rect class="${opts.sel === st.fips ? "sel" : ""}" x="${st.c * cs + 1}" y="${st.r * cs + 1}" width="${cs - 2}" height="${cs - 2}" rx="4" fill="${fill}"/>`;
       s += `<text x="${st.c * cs + cs / 2}" y="${st.r * cs + cs / 2 + 4}" font-size="${Math.max(9, cs * 0.26)}" text-anchor="middle" style="pointer-events:none;fill:${dk ? "#fff" : "#24313b"};font-weight:700">${st.abbr}</text></g>`;
     });
     s += "</svg>";
@@ -821,6 +821,17 @@ window.SEL = (() => {
       const items = [...m.querySelectorAll("a.dropdown-item")], li = m.closest("li");
       if (li) li.classList.toggle("feat-off", items.length > 0 && items.every(pOff));
     });
+    /* next/previous: skip pages that are off (admins keep the full sequence) */
+    const np = document.querySelector("main .nextprev"), npi = PAGES.findIndex(([f]) => f === HERE);
+    if (np && npi >= 0) {
+      const on = (f) => adm || !isOff(`page:${f}`);
+      let p = null, n = null;
+      for (let j = npi - 1; j >= 0 && !p; j--) if (on(PAGES[j][0])) p = PAGES[j];
+      for (let j = npi + 1; j < PAGES.length && !n; j++) if (on(PAGES[j][0])) n = PAGES[j];
+      np.innerHTML = `${p ? `<a class="prev" href="${p[0]}"><small>Previous</small>← ${esc(p[1])}</a>` : "<span></span>"}${n ? `<a class="next" href="${n[0]}"><small>Next</small>${esc(n[1])} →</a>` : "<span></span>"}`;
+    }
+    /* text that only makes sense while another page is on (data-needs="<file>") */
+    document.querySelectorAll("main [data-needs]").forEach((el) => el.classList.toggle("feat-off", !adm && isOff(`page:${el.dataset.needs}`)));
     document.querySelectorAll("main a.card, main .nextprev a").forEach((a) => a.classList.toggle("feat-off", pOff(a)));
     /* any other link to a page that is off: buttons go, text links read as plain text */
     if (!adm) document.querySelectorAll("main .sel a[href]").forEach((a) => {

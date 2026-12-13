@@ -11,6 +11,7 @@
     dim: B.D[S.param("dim")] && !["state", "div"].includes(S.param("dim")) ? S.param("dim") : "sex",
     view: S.param("view") === "chg" ? "chg" : "lvl",
     gs: S.param("g") ? S.param("g").split(".").map(Number) : null,
+    withAll: S.param("all") === "1",
   };
   S.measureOptions(S.$("m"), B.measures, st.m);
   S.options(S.$("mode"), Object.entries(S.MODES).map(([v, o]) => ({ v, label: o.label })), st.mode);
@@ -35,12 +36,14 @@
     const md = S.MODES[st.mode], d = B.D[st.dim], out = [];
     const make = (did, g, name, color, dash) => {
       const cells = ((T[st.m] || {})[did] || {})[g] || {};
-      const base = md.get(cells[2003]);
+      const base = md.get(cells[2003]), bse = md.se(cells[2003]);
       const pts = S.YEARS.map((y) => {
         const r = cells[y], v = md.get(r), se = md.se(r);
         if (v == null) return { x: y, y: null };
-        const shift = st.view === "chg" ? base : 0;
-        return { x: y, y: v - shift, lo: se != null ? v - 1.96 * se - shift : null, hi: se != null ? v + 1.96 * se - shift : null,
+        const chg = st.view === "chg", shift = chg ? base : 0;
+        /* change since 2003: the interval includes 2003's own sampling error; none at 2003, where the change is 0 by definition */
+        const hw = se == null ? null : chg ? (y === 2003 || bse == null ? null : 1.96 * Math.sqrt(se ** 2 + bse ** 2)) : 1.96 * se;
+        return { x: y, y: v - shift, lo: hw != null ? v - shift - hw : null, hi: hw != null ? v - shift + hw : null,
           tip: `${S.valText(v, md.unit)}${se != null ? ` ± ${S.fmt(1.96 * se, md.unit === "%" ? 1 : 1)}` : ""}${S.isTech() ? `, n = ${S.int(r.n)}` : ""}`, n: r.n, v, se };
       });
       out.push({ name, color, pts, dash, did, g });
@@ -74,7 +77,7 @@
     /* table */
     const cols = shown.map((s) => s.name);
     S.$("table").innerHTML = `<table class="t"><tr><th>Year</th>${cols.map((c) => `<th class="n">${S.esc(c)}</th>`).join("")}</tr>${S.YEARS.map((y) => `<tr><td>${y}</td>${shown.map((s) => { const p = s.pts.find((q) => q.x === y); return `<td class="n">${p && p.v != null ? `${S.fmt(p.v, 1)}${p.se != null ? ` <span class="tech cap">(${S.fmt(p.se, 2)})</span>` : ""}` : ""}</td>`; }).join("")}</tr>`).join("")}</table>`;
-    S.setParams({ m: st.m, mode: st.mode, dim: st.dim, view: st.view === "chg" ? "chg" : null, g: d.dim === "all" ? null : st.gs.join(".") });
+    S.setParams({ m: st.m, mode: st.mode, dim: st.dim, view: st.view === "chg" ? "chg" : null, g: d.dim === "all" ? null : st.gs.join("."), all: st.withAll && d.dim !== "all" ? 1 : null });
   }
   S.$("dl").addEventListener("click", () => S.download(`atus_${st.m}_${st.mode}_${st.dim}.csv`,
     shown.flatMap((s) => s.pts.filter((p) => p.v != null).map((p) => ({ measure: st.m, mode: st.mode, group: s.name, year: p.x, value: Math.round(p.v * 10) / 10, se: p.se, n: p.n })))));

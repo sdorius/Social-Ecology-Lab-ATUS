@@ -169,7 +169,7 @@
     SM.a = S.smoothSlots(A, st.sm); SM.b = S.smoothSlots(Bv, st.sm);
     S.$("lkey").innerHTML = `<span><i style="background:${S.NAVY}"></i>A: ${S.esc(name(st.a))}</span><span><i style="background:${S.GOLD}"></i>B: ${S.esc(name(st.b))}</span>`;
     const line = (rows, nm, c) => ({ name: nm, color: c, pts: slots.map((s) => ({ x: s, y: rows[s] ? rows[s][`sh${k}`] : null, tip: rows[s] ? `${S.fmt(rows[s][`sh${k}`])}%` : "" })) });
-    S.lineChart(S.$("line"), [line(A, `A: ${name(st.a)}`, S.NAVY), line(Bv, `B: ${name(st.b)}`, S.GOLD)], { xs: slots, xticks: ticks, xfmt: (s) => S.clock(s * 15), tipfmt: (s) => `${S.clock(s * 15)}-${S.clock(s * 15 + 15)}, share ${act.label.toLowerCase()}`, ylab: `% ${act.label.toLowerCase()}`, h: 260, title: `Share of people ${act.label.toLowerCase()} by time of day` });
+    S.lineChart(S.$("line"), [line(A, `A: ${name(st.a)}`, S.NAVY), line(Bv, `B: ${name(st.b)}`, S.GOLD)], { xname: "Time", xs: slots, xticks: ticks, xfmt: (s) => S.clock(s * 15), tipfmt: (s) => `${S.clock(s * 15)}-${S.clock(s * 15 + 15)}, share ${act.label.toLowerCase()}`, ylab: `% ${act.label.toLowerCase()}`, h: 260, title: `Share of people ${act.label.toLowerCase()} by time of day` });
     /* peak and total */
     const peak = (rows) => rows.reduce((m, r) => (r[`sh${k}`] > m.v ? { v: r[`sh${k}`], s: r.s } : m), { v: -1, s: 0 });
     const tot = (rows) => rows.reduce((t, r) => t + r[`sh${k}`] * 15 / 100, 0);

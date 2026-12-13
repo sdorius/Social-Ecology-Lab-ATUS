@@ -35,10 +35,10 @@
     Object.keys(S.STATES).forEach((f) => { const e = est(Number(f)); E[f] = e; vals[f] = e ? e.v : null; });
     const nat = chg ? val(cell(st.m, 0, 9002)) - val(cell(st.m, 0, 9001)) : val(cell(st.m, 0, Number(st.t)));
     const tip = (f) => { const e = E[f]; return e ? `${S.STATES[f].name}: ${chg && e.v > 0 ? "+" : ""}${S.fmt(e.v)}${unit()} (95% CI ${S.fmt(e.v - 1.96 * e.se)} to ${S.fmt(e.v + 1.96 * e.se)})\nUnited States: ${S.fmt(nat)}${unit()}\n${S.int(e.n)} diaries` : S.STATES[f].name; };
-    S.tileMap(S.$("map"), vals, { diverge: chg, sel: st.s, tip, d: 0, title: meas.label });
+    S.tileMap(S.$("map"), vals, { diverge: chg, sel: st.s, tip, d: 0, title: meas.label, clickable: true });
     S.$("mtitle").textContent = `${meas.label}: ${st.mode === "pt" ? "percent doing it" : "minutes per day"}, ${chg ? "change after 2020" : S.PERIODS[st.t]}`;
     S.$("runit").textContent = chg ? (st.mode === "pt" ? "change, percentage points" : "change, minutes per day") : (st.mode === "pt" ? "% doing it" : "minutes per day");
-    S.$("mcap").innerHTML = chg ? "Rust: more time after 2020; blue: less. Colors are centered on zero, not on the national change." : "Darker blue: more time. Five equal-width color classes from the lowest to the highest state.";
+    S.$("mcap").innerHTML = chg ? "Rust: more time after 2020; blue: less. Colors are centered on zero, not on the national change." : "Darker blue: more time. Six equal-width color classes from the lowest to the highest state.";
     const rows = Object.keys(S.STATES).map((f) => ({ f: Number(f), e: E[f] })).filter((x) => x.e).sort((a, b) => b.e.v - a.e.v);
     S.dots(S.$("rank"), rows.map((x) => {
       const lo = x.e.v - 1.96 * x.e.se, hi = x.e.v + 1.96 * x.e.se, diff = lo > nat || hi < nat;
@@ -52,7 +52,7 @@
       S.howto("hw-map", chg
         ? `<p>Each square is a state, placed roughly where it sits on a map of the U.S. The color shows the <b>change</b> from 2003-2019 to 2021-2025: <b>rust</b> squares spent more time after 2020, <b>blue</b> squares less, and pale squares changed little.</p>
           <p><b>Example:</b> ${S.esc(S.STATES[hi.f].name)} changed most upward (${hi.e.v > 0 ? "+" : ""}${S.fmt(hi.e.v)}${unit()}) and ${S.esc(S.STATES[lo.f].name)} most downward (${S.fmt(lo.e.v)}${unit()}). Many state changes are within their margin of error; check the interval lines in the ranking before calling a change real.</p>`
-        : `<p>Each square is a state, placed roughly where it sits on a map of the U.S. <b>Darker blue means ${st.mode === "pt" ? "a higher percent of people doing it on a given day" : "more minutes per day"}</b>. The five shades split the range from the lowest to the highest state into equal steps, so two neighboring shades can be only a few${u} apart.</p>
+        : `<p>Each square is a state, placed roughly where it sits on a map of the U.S. <b>Darker blue means ${st.mode === "pt" ? "a higher percent of people doing it on a given day" : "more minutes per day"}</b>. The six shades split the range from the lowest to the highest state into equal steps, so two neighboring shades can be only a few${u} apart.</p>
           <p><b>Example:</b> ${S.esc(S.STATES[hi.f].name)} is highest (${S.fmt(hi.e.v, 0)}${unit()}) and ${S.esc(S.STATES[lo.f].name)} lowest (${S.fmt(lo.e.v, 0)}${unit()}), a gap of ${S.fmt(hi.e.v - lo.e.v, 0)}${u}. But ${near === 5 ? "all five" : near === 0 ? "none" : `${near}`} of the next five states ${near === 1 ? "has a 95% interval that overlaps" : "have 95% intervals that overlap"} ${S.esc(S.STATES[hi.f].name)}'s, so the survey cannot tell them apart. Use the ranking beside the map: where two states' lines overlap, treat them as about the same.</p>`);
       /* key takeaway: the spread between states against a typical margin of error */
       const moe = rows.map((x) => 1.96 * x.e.se).sort((a, b) => a - b)[Math.floor(rows.length / 2)], dg = chg ? 1 : 0;

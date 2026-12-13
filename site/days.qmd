@@ -42,7 +42,7 @@ title: "Kinds of days"
 
   <h2>All nine over time</h2>
   <div class="panel" data-fig="All nine kinds of days over time">
-    <p class="plain cap">The mix of days barely moved for 17 years, then 2020 shifted it: fewer out-and-about work days, more work-focused days with little travel (consistent with working from home) and more days spent at home.</p>
+    <p class="plain cap">The mix of days changed only slowly for 17 years, then 2020 shifted it: fewer out-and-about work days, more work-focused days with little travel (consistent with working from home) and more days spent at home.</p>
     <div class="key" id="ykey"></div>
     <div id="years"></div>
     <p class="cap" id="ycap"></p>
@@ -62,7 +62,7 @@ title: "Kinds of days"
       <label for="gdim">Characteristic<select id="gdim"></select></label>
       <div class="seg" id="gmode" role="group" aria-label="View"></div>
     </div>
-    <p class="hint"><span><span class="lead">Try it:</span>Pick a <b>Characteristic</b> such as age, employment or children at home, then switch the view. <b>Mix of days in each group</b> shows how each group's days divide among the nine kinds, <b>Over- and under-represented</b> shows which kinds of days a group has more or less often than everyone, and <b>Adjusted for other traits</b> (where offered) holds age, work, income and family the same, so you can see whether a gap belongs to the group itself or to who is in it.</span></p>
+    <p class="hint"><span><span class="lead">Try it:</span>Pick a <b>Characteristic</b> such as age, employment or children at home, then switch the view. <b>Mix of days in each group</b> shows how each group's days divide among the nine kinds, <b>Over- and under-represented</b> shows which kinds of days a group has more or less often than everyone, and <b>Adjusted for other traits</b> (where offered) holds age, work, income and family the same, so you can see whether a gap remains once those traits are equal or comes from who is in the group.</span></p>
     <div id="gplain" class="cap"></div>
     <div id="gchart"></div>
     <div class="key" id="gkey"></div>
@@ -71,7 +71,7 @@ title: "Kinds of days"
   <div class="grid2">
     <div class="panel" data-fig="Kinds of days by state">
       <div class="ctl"><label for="sprof">States: share of days that are<select id="sprof"></select></label><div class="seg" id="sadj" role="group" aria-label="Adjustment"></div></div>
-      <p class="hint"><span><span class="lead">Try it:</span>Choose a kind of day, then compare <b>As observed</b> with <b>Adjusted</b>. As observed shows where that kind of day is most common; Adjusted gives every state the nation's mix of age, work, income and family, so a state that still stands out differs because of place, not just because of who lives there.</span></p>
+      <p class="hint"><span><span class="lead">Try it:</span>Choose a kind of day, then compare <b>As observed</b> with <b>Adjusted</b>. As observed shows where that kind of day is most common; Adjusted gives every state the nation's mix of age, work, income and family, so a state that still stands out differs for reasons other than the measured traits of who lives there (place, culture, jobs, or traits the survey does not measure).</span></p>
       <div id="smap"></div>
       <p class="cap" id="scap"></p>
     </div>
@@ -89,7 +89,7 @@ title: "Kinds of days"
     <div class="prose" style="display:grid;gap:8px;margin-top:8px">
       <p><b>What goes in.</b> For each diary, 11 numbers: minutes of sleep, other personal care, work, education, household work, caregiving, shopping and services, eating, TV, other leisure and travel. For each one, the model looks at two things: did the person do it at all that day, and if so, for how long.</p>
       <p><b>What the model assumes.</b> There are a fixed number of hidden ("latent") kinds of days. Within each kind, days vary around a typical pattern. The model finds the patterns, and for every diary, the probability that it belongs to each kind.</p>
-      <p><b>How many kinds?</b> More kinds always fit the data a little better, so fit alone cannot decide. Instead the diaries were split into two random halves and the model was fitted on each half separately. With nine kinds, both halves found the same nine days (they agreed on 85% of the pairings, a statistic called the adjusted Rand index). With seven, eight or ten kinds, the halves disagreed. Nine is the number that replicates.</p>
+      <p><b>How many kinds?</b> More kinds always fit the data a little better, so fit alone cannot decide. Instead the diaries were split into two random halves and the model was fitted on each half separately. With nine kinds, both halves found the same nine days (their agreement scored 0.85 on the adjusted Rand index, where 0 is what chance would give and 1 is identical sorting). With seven, eight or ten kinds, the halves disagreed. Nine is the number that replicates.</p>
       <p><b>What it cannot do.</b> A profile is a summary, not a law of nature: real days blur into each other (the two full work days overlap the most). The ATUS sees one day per person, so it cannot tell us which kinds of days the same person has across a week.</p>
       <p>Full reports: <i>ATUS_Latent_Profiles_2003-2025.docx</i> and <i>ATUS_LPA_Who_2003-2025.docx</i> (Social Ecology Lab).</p>
     </div>

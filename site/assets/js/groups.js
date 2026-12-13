@@ -82,7 +82,8 @@
     const meas = S.lc(B.M[m].label);
     if (f && l && f.y != null && l.y != null) {
       const ch = Math.abs(l.y) - Math.abs(f.y), cse = Math.sqrt(f.se ** 2 + l.se ** 2);
-      const verdict = Math.abs(l.y - f.y) < 1.96 * cse ? "The gap in 2025 is not clearly different from the gap in 2003." : ch < 0 ? "The gap has narrowed by more than chance would explain." : "The gap has widened by more than chance would explain.";
+      const flip = f.y * l.y < 0;
+      const verdict = Math.abs(l.y - f.y) < 1.96 * cse ? "The gap in 2025 is not clearly different from the gap in 2003." : flip ? "The gap has reversed: the group that spent more time in 2003 spent less in 2025, a change larger than chance would explain." : ch < 0 ? "The gap has narrowed by more than chance would explain." : "The gap has widened by more than chance would explain.";
       S.$("gsay").innerHTML = `<b>Reading the gap:</b> in 2003, ${S.esc(la)} spent ${S.fmt(Math.abs(f.y), 0)} minutes ${f.y >= 0 ? "more" : "less"} on ${S.esc(meas)} per day than ${S.esc(lb)}. In 2025 the difference was ${S.fmt(Math.abs(l.y), 0)} minutes ${l.y >= 0 ? "more" : "less"}. ${verdict} <span class="tech">Test of change: (gap 2025 − gap 2003) = ${S.fmt(l.y - f.y, 1)}, SE ${S.fmt(cse, 2)}, treating years as independent samples.</span>`;
     }
     S.$("gcap").innerHTML = S.caption(`Average minutes per day including people who did not do the activity. Intervals are 95% confidence intervals from the replicate weights; the interval for a difference treats the two groups as independent, which is conservative for overlapping groups (for example, women and everyone). ${S.esc(B.M[m].def)}`);

@@ -68,7 +68,7 @@ title: "Well-being"
   </div>
   <div class="panel" data-fig>
     <h3 id="htitle">Time of day</h3>
-    <p class="hint"><span><span class="lead">Try it:</span>The two lines compare weekdays with weekends at each clock hour. Look for when the gap opens: for stress it is the working day, for tiredness the late evening.</span></p>
+    <p class="hint"><span><span class="lead">Try it:</span>The two lines compare weekdays with weekends at each clock hour. Look for when the gap opens: for stress it is the working day, for tiredness mid-morning and late afternoon (tiredness itself peaks late at night).</span></p>
     <div class="key" id="hkey"></div>
     <div id="hour"></div>
     <p class="cap" id="hcap"></p>

@@ -162,7 +162,7 @@
         ? `On a ladder from 0 (the worst possible life) to 10 (the best), the average American put their life at step ${f(n.est)}, ${where}.`
         : `Asked ${({ happy: "how happy they felt during", meaning: "how meaningful they found", stress: "how stressed they felt during", sad: "how sad they felt during", tired: "how tired they felt during", pain: "how much pain they felt during" })[mm.key]} everyday activities, from 0 (${mm.key === "pain" ? "no pain" : "not at all"}) to 6 (${mm.key === "pain" ? "a lot" : "very"}), people averaged ${f(n.est)}: ${where}.`;
     }
-    const moe = `Because this comes from a sample of people, not everyone, the true national figure is very likely between ${f(lo)} and ${f(hi)}.`;
+    const moe = `Because this comes from a sample of people, not everyone, it has a margin of error: the 95% interval runs from ${f(lo)} to ${f(hi)}. Intervals built this way capture the true national figure in 95 of 100 samples.`;
     const dir = dv == null ? "" : Math.abs(dv) < 0.5 * 10 ** -mm.d ? "about the same" : (dv > 0 ? "up" : "down");
     const verdict = dcol === SAME
       ? `The change is smaller than the margin of error, so it could be chance: the survey can't tell it apart from no change at all.`
@@ -170,8 +170,8 @@
     S.$("glance").innerHTML = `
       <div class="stile"><div class="wbk">The typical American</div>
         <p>${what}</p><div class="big">${f(n.est)}${outOf}</div><p class="cap">${moe} Average of ${yrs}.<span class="tech"> 95% CI ${f(lo)} to ${f(hi)} · SE ${S.fmt(n.se, mm.d + 1)} · n = ${S.int(n.n)}</span></p></div>
-      <div class="stile"><div class="wbk">Before and after the pandemic began</div>
-        <p>${mm.unit === "%" ? `The share was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.` : `The average was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.`}</p><div class="big">${f(p1.est)} → ${f(p2.est)}</div><p class="cap">The 2021 survey ran from March to December, about a year into the COVID-19 pandemic; the module was not asked between 2014 and 2020.</p></div>
+      <div class="stile"><div class="wbk">2010-13 compared with 2021</div>
+        <p>${mm.unit === "%" ? `The share was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.` : `The average was ${f(p1.est)} in ${early} and ${f(p2.est)} in 2021.`}</p><div class="big">${f(p1.est)} → ${f(p2.est)}</div><p class="cap">The 2021 survey ran from March to December, about a year into the COVID-19 pandemic; the module was not asked between 2014 and 2020. With eight years between the surveys, a change can't be pinned on the pandemic alone.</p></div>
       <div class="stile" style="--c:${dcol}"><div class="wbk">Did it really change?</div>
         <p>${dir === "about the same" ? "About the same." : `${dir === "up" ? "Up" : "Down"} by ${fs(Math.abs(dv)).replace(/^\+/, "")}${mm.unit === "%" ? "" : " on the scale"}.`} ${verdict}</p><div class="big">${fs(dv)}</div><p class="cap">Each year surveys different people, so small differences between years can happen by chance.<span class="tech"> Difference SE ${S.fmt(dse, mm.d + 1)}; SDR replicate weights.</span></p></div>`;
   }
@@ -234,7 +234,7 @@
         <p><b>Example:</b> ${S.esc(t0.label)} changed by ${S.esc(t0.text)} (interval ${fs(t0.lo)} to ${fs(t0.hi)}).</p>`
       : `<p>Each row is an activity, sorted from best to worst for ${S.esc(mm.noun)}. The <b>dot</b> is the ${scale} while people were doing it; the <b>line through the dot</b> is its 95% interval, the range the true value very likely falls in. The <b>dashed line</b> is the average over all rated activities (${f(all.est)}). Blue dots are clearly better than that average, rust dots clearly worse, gray dots not clearly different.</p>
         <p><b>Example:</b> the top row, ${S.esc(t0.label)}, is ${S.esc(t0.text)} (interval ${f(t0.lo)} to ${f(t0.hi)}); the bottom row, ${S.esc(tl.label)}, is ${S.esc(tl.text)}. Hover over or tap any dot for its exact numbers.</p>`);
-    S.$("acap").innerHTML = S.caption(`${st.aper === "chg" ? "Each dot is the change in the time-weighted average from 2010-13 to 2021, with its 95% interval; the line marks no change." : `Time-weighted averages: each rated activity counts by its length, so the value is the average for a minute of that activity. The line marks the average over all rated time (${f(all.est)}).`} Sorted best to worst. ${colorNote(st.aper === "chg" ? "no change" : "the all-activity average")}`, SRC);
+    S.$("acap").innerHTML = S.caption(`${st.aper === "chg" ? "Each dot is the change in the time-weighted average from 2010-13 to 2021, with its 95% interval; the line marks no change." : `Time-weighted averages: each rated activity stands for a share of the person's ratable time (activity weight × total ratable minutes, WRTELIG), so the value is the average for a minute of that activity. The line marks the average over all rated time (${f(all.est)}). It can differ a little from the figure under At a glance, which counts each person's day once instead of each minute.`} Sorted best to worst. ${colorNote(st.aper === "chg" ? "no change" : "the all-activity average")}`, SRC);
   }
 
   /* ---------- company, place, hour ---------- */
@@ -351,7 +351,7 @@
     const tip = (fp) => { const r = R[fp]; return r ? `${S.STATES[fp].name}: ${f(r.est)} (95% interval ${f(r.est - 1.96 * r.se)} to ${f(r.est + 1.96 * r.se)})\nUnited States: ${f(all)}\n${S.int(r.n)} ${isLife(mm) ? "people" : "rated activities"}` : S.STATES[fp].name; };
     S.tileMap(S.$("map"), vals, { tip, d: mm.d, title: S.$("mtitle").textContent, vname: mm.label });
     S.$("mcap").innerHTML = `${canAdj ? "" : "Adjusted values are available for happy, meaningful, stressed and the life ladder. "}Darker: a higher value${mm.up ? " (better)" : " (worse)"}. Six equal-width color classes from the lowest to the highest state; four years pooled, so small states rest on a few hundred people.`;
-    const rows = Object.keys(S.STATES).filter((fp) => R[fp]).map((fp) => ({ ...dot(S.STATES[fp].name, R[fp], all), id: Number(fp) })).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
+    const rows = Object.keys(S.STATES).filter((fp) => R[fp]).map((fp) => ({ ...dot(S.STATES[fp].name, R[fp], all) })).sort((a, b) => (mm.up ? b.v - a.v : a.v - b.v));
     TK.states = { rows, ref: all };
     tkDraw("states");
     S.dots(S.$("rank"), rows, { lab: 150, ref: all, zero: false, rh: 20, d: mm.d, title: `States ranked: ${mm.label}` });
@@ -458,7 +458,7 @@
   function draw() {
     header(); insights(); pane();
     const mm = m();
-    S.$("cap").innerHTML = S.caption(`ATUS Well-Being Module: 41,467 people aged 15+ in 2010, 2012, 2013 and March-December 2021, each rating three randomly chosen activities from their diary day. ${isLife(mm) ? "Life-level items use the respondent weight (WUFINLWGT)." : "Activity, company, place and hour charts use the time weight (activity weight × activity length); groups, profiles, kinds of days and states use the person-day weight."} 95% intervals from the 160 successive-difference replicate weights, except the profile builder (approximate). Blue and rust mark values better or worse than the comparison; this is a screen, not a formal test, and with many comparisons a few will differ by chance.`, SRC);
+    S.$("cap").innerHTML = S.caption(`ATUS Well-Being Module: 41,467 people aged 15+ in 2010, 2012, 2013 and March-December 2021, each rating three randomly chosen activities from their diary day. ${isLife(mm) ? "Life-level items use the respondent weight (WUFINLWGT)." : "Activity, company, place and hour charts use the time weight (activity weight × the respondent's total minutes in ratable activities, WRTELIG); groups, profiles, kinds of days and states use the person-day weight."} 95% intervals from the 160 successive-difference replicate weights, except the profile builder (approximate). Blue and rust mark values better or worse than the comparison; this is a screen, not a formal test, and with many comparisons a few will differ by chance.`, SRC);
     save();
   }
   draw();

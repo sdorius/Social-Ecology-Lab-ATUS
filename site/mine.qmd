@@ -7,7 +7,7 @@ title: "My day"
   <div class="intro">
     <span class="eyebrow">Start here · Your own time diary</span>
     <h1>My day: how does your time compare?</h1>
-    <p class="plain">Before you explore the survey, fill in your own day the way ATUS respondents do. Paint a typical <b>weekday</b> and a typical <b>Saturday</b> using eight big categories, and tell us a little about yourself. The dashboard then works out which of the nine kinds of American days yours most resembles. Afterward, <a href="compare.html">Compare your day</a> (under Kinds of Days) sets your day beside people like you or any group in the survey. It takes about five minutes.</p>
+    <p class="plain">Before you explore the survey, fill in your own day the way ATUS respondents do. Paint a typical <b>weekday</b> and a typical <b>Saturday</b> using eight big categories, and tell us a little about yourself. The dashboard then works out which of the nine kinds of American days yours most resembles. Afterward, <a href="compare.html">Compare your day</a> (under Kinds of days) sets your day beside people like you or any group in the survey. It takes about five minutes.</p>
     <p class="tech">Your hours are mapped to the eleven activity groups of the latent profile model (meals and personal care split 58/42, household work and shopping split 80/20 when you say you ran errands, free time split by your TV hours) and scored with the fitted K = 9 parameters.</p>
   </div>
   <p class="cap">Everything you enter stays in this browser (saved on this device only). Nothing is sent anywhere.</p>
