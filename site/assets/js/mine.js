@@ -93,7 +93,7 @@
   MOD.forEach((r) => { const v = P.map((p) => r[`LPAM${p.k}`]); if (r.par === "cp") par.cp = v; else par[r.par][r.item - 1] = v; });
   /* eight categories -> sleep, pcare, work, educ, hh, care, shop, eat, tv, leis, trav */
   function items(w) {
-    const h = hrsOf(w), tv = Math.min(Math.max(0, Number(st.tv[w]) || 0), h[7]), shop = st.shop[w] ? Math.max(0.25, 0.2 * h[5]) : 0;
+    const h = hrsOf(w), tv = Math.min(Math.max(0, Number(st.tv[w]) || 0), h[7]), shop = st.shop[w] ? Math.min(h[5], Math.max(0.25, 0.2 * h[5])) : 0;
     return [h[1], 0.42 * h[2], h[3], h[4], Math.max(0, h[5] - shop), h[6], shop, 0.58 * h[2], tv, h[7] - tv, h[8]];
   }
   function post(hrs) {

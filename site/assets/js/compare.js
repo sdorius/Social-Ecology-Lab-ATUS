@@ -58,6 +58,8 @@
   ] });
   ["inc", "inc3", "reg", "educ", "emp", "kid"].filter((d) => B.D[d]).forEach((d) => list.push({ group: `${B.D[d].label} (all days of the week)`, items: B.D[d].groups.map((g) => ({ v: `R:${d}:${g.g}`, label: g.label })) }));
   list.push({ group: "A kind of day (all days of the week)", items: P.map((p) => ({ v: `R:lpa:${p.k}`, label: `${p.k}. ${p.name}` })) });
+  /* a saved comparison that no longer exists (options change between versions) falls back to people like you */
+  if (!list.some((gr) => gr.items.some((i) => i.v === st.cmp))) st.cmp = "like";
   S.options(S.$("cmp"), list, st.cmp);
   S.$("cmp").addEventListener("change", () => { st.cmp = S.$("cmp").value; save(); results(); });
   S.seg(S.$("cday"), [{ v: "wk", label: "My weekday" }, { v: "sat", label: "My Saturday" }], st.cday, (v) => { st.cday = v; save(); results(); });

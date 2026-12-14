@@ -7,12 +7,14 @@
   const DIMS = Object.values(B.D).filter((d) => !["all", "state", "div"].includes(d.dim));
   const DOMS = [...new Set(B.measures.map((m) => m.domain))];
   const cell = (k, did, g, t) => ((((T[k] || {})[did] || {})[g]) || {})[t];
+  /* "all:1" or "<dim>:<group>" naming a real group; anything else falls back to the default */
+  const okGroup = (v) => { const [dm, g] = String(v || "").split(":"); return v === "all:1" || (!!B.D[dm] && dm !== "all" && B.D[dm].groups.some((x) => x.g === Number(g))); };
   const st = {
     dim: B.D[S.param("dim")] ? S.param("dim") : "age",
     dom: DOMS.includes(S.param("dom")) ? S.param("dom") : "Spotlight activity",
-    t: S.param("t") || "9000",
+    t: S.PERIODS[S.param("t")] || S.YEARS.includes(Number(S.param("t"))) ? S.param("t") : "9000",
     mode: S.param("mode") === "pt" ? "pt" : "mean",
-    a: S.param("a") || "sex:1", b: S.param("b") || "sex:2", gm: B.M[S.param("gm")] ? S.param("gm") : "foodprep",
+    a: okGroup(S.param("a")) ? S.param("a") : "sex:1", b: okGroup(S.param("b")) ? S.param("b") : "sex:2", gm: B.M[S.param("gm")] ? S.param("gm") : "foodprep",
   };
   S.options(S.$("dim"), DIMS.map((d) => ({ v: d.dim, label: d.label })), st.dim);
   S.options(S.$("dom"), DOMS.map((d) => ({ v: d, label: d })), st.dom);

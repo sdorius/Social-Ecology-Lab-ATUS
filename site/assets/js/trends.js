@@ -39,8 +39,9 @@
       const base = md.get(cells[2003]), bse = md.se(cells[2003]);
       const pts = S.YEARS.map((y) => {
         const r = cells[y], v = md.get(r), se = md.se(r);
-        if (v == null) return { x: y, y: null };
-        const chg = st.view === "chg", shift = chg ? base : 0;
+        const chg = st.view === "chg";
+        if (v == null || (chg && base == null)) return { x: y, y: null };
+        const shift = chg ? base : 0;
         /* change since 2003: the interval includes 2003's own sampling error; none at 2003, where the change is 0 by definition */
         const hw = se == null ? null : chg ? (y === 2003 || bse == null ? null : 1.96 * Math.sqrt(se ** 2 + bse ** 2)) : 1.96 * se;
         return { x: y, y: v - shift, lo: hw != null ? v - shift - hw : null, hi: hw != null ? v - shift + hw : null,

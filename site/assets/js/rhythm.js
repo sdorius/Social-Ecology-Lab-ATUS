@@ -15,7 +15,9 @@
     { k: "d", label: "Type of day", opts: ["Any", "Weekdays", "Weekends and holidays"] },
   ];
   const pdef = { a0: 1, a1: 10, x: 0, r: 0, u: 0, d: 0 };
-  const pparse = (v) => { const p = String(v || "").split(".").map(Number); return p.length === 6 && p.every((z) => Number.isFinite(z)) ? { a0: p[0], a1: p[1], x: p[2], r: p[3], u: p[4], d: p[5] } : null; };
+  /* a profile from the URL counts only if every part is a real option (bad links fall back to the group view) */
+  const PMAX = [AGES.length, AGES.length, ...PF.map((f) => f.opts.length - 1)], PMIN = [1, 1, 0, 0, 0, 0];
+  const pparse = (v) => { const p = String(v || "").split(".").map(Number); return p.length === 6 && p.every((z, i) => Number.isInteger(z) && z >= PMIN[i] && z <= PMAX[i]) && p[0] <= p[1] ? { a0: p[0], a1: p[1], x: p[2], r: p[3], u: p[4], d: p[5] } : null; };
   const pstr = (f) => [f.a0, f.a1, f.x, f.r, f.u, f.d].join(".");
   function pagg(f) {
     const cells = RC.filter((c) => c.a >= f.a0 && c.a <= f.a1 && (!f.x || c.x === f.x) && (!f.r || c.r === f.r) && (!f.u || c.u === f.u) && (!f.d || c.d === f.d));
@@ -47,8 +49,8 @@
   const st = {
     a: IDX[S.param("a")] ? S.param("a") : "year:2019",
     b: IDX[S.param("b")] ? S.param("b") : "year:2023",
-    act: Number(S.param("act")) || 4,
-    t: S.param("t") != null ? Number(S.param("t")) : 24,
+    act: S.ACTS[Number(S.param("act")) - 1] ? Number(S.param("act")) : 4,
+    t: /^\d+$/.test(S.param("t") || "") && Number(S.param("t")) < 96 ? Number(S.param("t")) : 24,
     sm: 2, /* 30-minute Gaussian smoothing, the only option (2026-12-08) */
     pa: pparse(S.param("pa")), pb: pparse(S.param("pb")),
   };

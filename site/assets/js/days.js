@@ -20,8 +20,9 @@
   ITEMS.concat([{ k: "other" }]).forEach((it) => { avg[it.k] = PR.reduce((t, r) => t + r[it.k] * r.share / 100, 0); });
   const VIEWS = ["bars", "chrono", "logo", "modal", "heat"];
   const st = {
-    k: Number(S.param("p")) || 1, tmode: "h", gdim: S.param("g") || "g_age", gmode: "row", sprof: 7, sadj: "raw",
-    cv: VIEWS.includes(S.param("cv")) ? S.param("cv") : "bars", lay: S.param("lay") === "stack" ? "stack" : "cards", sm: S.param("sm") != null ? Number(S.param("sm")) : 2,
+    k: S.PROFILES.some((p) => p.k === Number(S.param("p"))) ? Number(S.param("p")) : 1, tmode: "h",
+    gdim: S.param("g") && S.param("g") !== "g_state" && GR.some((r) => r.dim === S.param("g")) ? S.param("g") : "g_age", gmode: "row", sprof: 7, sadj: "raw",
+    cv: VIEWS.includes(S.param("cv")) ? S.param("cv") : "bars", lay: S.param("lay") === "stack" ? "stack" : "cards", sm: ["0", "2", "4"].includes(S.param("sm")) ? Number(S.param("sm")) : 2,
   };
 
   /* ---- small sequence views of one kind of day (from the 96 quarter-hour shares) ---- */

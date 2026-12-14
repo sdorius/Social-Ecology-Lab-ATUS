@@ -9,8 +9,8 @@
   const st = {
     m: B.M[S.param("m")] ? S.param("m") : "sleep",
     mode: S.param("mode") === "pt" ? "pt" : "mean",
-    t: S.param("t") || "9000",
-    s: Number(S.param("s")) || 19,
+    t: S.PERIODS[S.param("t")] || S.param("t") === "chg" ? S.param("t") : "9000",
+    s: S.STATES[Number(S.param("s"))] ? Number(S.param("s")) : 19,
   };
   S.measureOptions(S.$("m"), B.measures, st.m);
   S.options(S.$("mode"), [{ v: "mean", label: "Minutes per day" }, { v: "pt", label: "Percent doing it" }], st.mode);
