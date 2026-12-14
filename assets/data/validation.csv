@@ -1,0 +1,263 @@
+year,key,period,weight,bls,est2,diff,exact,major,label
+2006,cchh,annual,wt,0.53,0.53,0.00,1,1,Caring for and helping household members
+2006,cchhkid,annual,wt,0.41,0.41,0.00,1,0,Household children
+2006,ccnhh,annual,wt,0.21,0.21,0.00,1,1,Caring for and helping nonhousehold members
+2006,civic,annual,wt,0.30,0.30,-0.00,1,1,"Organizational, civic, and religious activities"
+2006,class,annual,wt,0.30,0.30,-0.00,1,0,Attending class
+2006,consumer,annual,wt,0.40,0.40,-0.00,1,0,Consumer goods purchases
+2006,eat,annual,wt,1.23,1.23,-0.00,1,1,Eating and drinking
+2006,educ,annual,wt,0.49,0.49,-0.00,1,1,Educational activities
+2006,food,annual,wt,0.53,0.53,0.00,1,0,Food preparation and cleanup
+2006,hh,annual,wt,1.79,1.79,0.00,1,1,Household activities
+2006,hhmgmt,annual,wt,0.13,0.13,0.00,1,0,Household management
+2006,homework,annual,wt,0.15,0.15,-0.00,1,0,Homework and research
+2006,hwork,annual,wt,0.61,0.61,-0.00,1,0,Housework
+2006,lawn,annual,wt,0.20,0.20,-0.00,1,0,Lawn and garden care
+2006,leis,annual,wt,5.09,5.09,-0.00,1,1,Leisure and sports
+2006,other,annual,wt,0.21,0.21,0.00,1,1,"Other activities, n.e.c."
+2006,pcare,annual,wt,9.41,9.41,0.00,1,1,Personal care activities
+2006,phone,annual,wt,0.19,0.19,0.00,1,1,"Telephone calls, mail, and e-mail"
+2006,religious,annual,wt,0.12,0.12,0.00,1,0,Religious and spiritual
+2006,shop,annual,wt,0.81,0.81,-0.00,1,1,Purchasing goods and services
+2006,sleep,annual,wt,8.63,8.63,-0.00,1,0,Sleeping
+2006,social,annual,wt,0.76,0.76,0.00,1,0,Socializing and communicating
+2006,sports,annual,wt,0.28,0.28,-0.00,1,0,"Sports, exercise, and recreation"
+2006,tv,annual,wt,2.58,2.58,0.00,1,0,Watching television
+2006,volunteer,annual,wt,0.13,0.13,0.00,1,0,Volunteering
+2006,work,annual,wt,3.75,3.75,0.00,1,1,Working and work-related activities
+2006,working,annual,wt,3.40,3.40,-0.00,1,0,Working
+2010,cchh,annual,wt,0.51,0.51,0.00,1,1,Caring for and helping household members
+2010,cchhkid,annual,wt,0.40,0.40,-0.00,1,0,Household children
+2010,ccnhh,annual,wt,0.21,0.21,0.00,1,1,Caring for and helping nonhousehold members
+2010,ccnhhad,annual,wt,0.08,0.08,0.00,1,0,Nonhousehold adults
+2010,civic,annual,wt,0.35,0.35,0.00,1,1,"Organizational, civic, and religious activities"
+2010,class,annual,wt,0.28,0.28,-0.00,1,0,Attending class
+2010,consumer,annual,wt,0.37,0.37,-0.00,1,0,Consumer goods purchases
+2010,eat,annual,wt,1.25,1.25,0.00,1,1,Eating and drinking
+2010,educ,annual,wt,0.47,0.47,0.00,1,1,Educational activities
+2010,food,annual,wt,0.56,0.56,-0.00,1,0,Food preparation and cleanup
+2010,hh,annual,wt,1.79,1.79,0.00,1,1,Household activities
+2010,hhmgmt,annual,wt,0.12,0.12,0.00,1,0,Household management
+2010,homework,annual,wt,0.16,0.16,0.00,1,0,Homework and research
+2010,hwork,annual,wt,0.57,0.57,0.00,1,0,Housework
+2010,lawn,annual,wt,0.21,0.21,0.00,1,0,Lawn and garden care
+2010,leis,annual,wt,5.18,5.18,0.00,1,1,Leisure and sports
+2010,other,annual,wt,0.35,0.35,0.00,1,1,"Other activities, n.e.c."
+2010,pcare,annual,wt,9.47,9.47,-0.00,1,1,Personal care activities
+2010,phone,annual,wt,0.18,0.18,-0.00,1,1,"Telephone calls, mail, and e-mail"
+2010,profsvc,annual,wt,0.08,0.08,0.00,1,0,Professional and personal care services
+2010,religious,annual,wt,0.16,0.16,0.00,1,0,Religious and spiritual
+2010,shop,annual,wt,0.75,0.74,-0.01,0,1,Purchasing goods and services
+2010,sleep,annual,wt,8.67,8.67,-0.00,1,0,Sleeping
+2010,social,annual,wt,0.70,0.70,0.00,1,0,Socializing and communicating
+2010,sports,annual,wt,0.31,0.31,-0.00,1,0,"Sports, exercise, and recreation"
+2010,tv,annual,wt,2.73,2.73,-0.00,1,0,Watching television
+2010,volunteer,annual,wt,0.15,0.15,-0.00,1,0,Volunteering
+2010,work,annual,wt,3.50,3.50,0.00,1,1,Working and work-related activities
+2010,working,annual,wt,3.14,3.14,-0.00,1,0,Working
+2015,cchh,annual,wt,0.51,0.51,0.00,1,1,Caring for and helping household members
+2015,cchhkid,annual,wt,0.40,0.40,-0.00,1,0,Household children
+2015,ccnhh,annual,wt,0.19,0.19,0.00,1,1,Caring for and helping nonhousehold members
+2015,ccnhhad,annual,wt,0.07,0.07,-0.00,1,0,Nonhousehold adults
+2015,civic,annual,wt,0.33,0.33,-0.00,1,1,"Organizational, civic, and religious activities"
+2015,class,annual,wt,0.25,0.25,0.00,1,0,Attending class
+2015,consumer,annual,wt,0.36,0.36,-0.00,1,0,Consumer goods purchases
+2015,eat,annual,wt,1.18,1.18,0.00,1,1,Eating and drinking
+2015,educ,annual,wt,0.46,0.46,-0.00,1,1,Educational activities
+2015,food,annual,wt,0.60,0.60,-0.00,1,0,Food preparation and cleanup
+2015,hh,annual,wt,1.84,1.84,-0.00,1,1,Household activities
+2015,hhmgmt,annual,wt,0.13,0.13,0.00,1,0,Household management
+2015,homework,annual,wt,0.17,0.17,-0.00,1,0,Homework and research
+2015,hwork,annual,wt,0.57,0.57,0.00,1,0,Housework
+2015,lawn,annual,wt,0.20,0.20,-0.00,1,0,Lawn and garden care
+2015,leis,annual,wt,5.21,5.21,-0.00,1,1,Leisure and sports
+2015,other,annual,wt,0.19,0.19,0.00,1,1,"Other activities, n.e.c."
+2015,pcare,annual,wt,9.64,9.64,-0.00,1,1,Personal care activities
+2015,phone,annual,wt,0.16,0.16,0.00,1,1,"Telephone calls, mail, and e-mail"
+2015,profsvc,annual,wt,0.08,0.08,0.00,1,0,Professional and personal care services
+2015,religious,annual,wt,0.15,0.15,-0.00,1,0,Religious and spiritual
+2015,shop,annual,wt,0.75,0.75,0.00,1,1,Purchasing goods and services
+2015,sleep,annual,wt,8.83,8.83,0.00,1,0,Sleeping
+2015,social,annual,wt,0.68,0.68,-0.00,1,0,Socializing and communicating
+2015,sports,annual,wt,0.31,0.30,-0.01,0,0,"Sports, exercise, and recreation"
+2015,tv,annual,wt,2.78,2.78,0.00,1,0,Watching television
+2015,volunteer,annual,wt,0.15,0.15,-0.00,1,0,Volunteering
+2015,work,annual,wt,3.53,3.53,0.00,1,1,Working and work-related activities
+2015,working,annual,wt,3.19,3.19,-0.00,1,0,Working
+2019,cchh,annual,wt,0.49,0.49,-0.00,1,1,Caring for and helping household members
+2019,cchhkid,annual,wt,0.37,0.37,-0.00,1,0,Household children
+2019,ccnhh,annual,wt,0.19,0.19,0.00,1,1,Caring for and helping nonhousehold members
+2019,ccnhhad,annual,wt,0.06,0.06,0.00,1,0,Nonhousehold adults
+2019,civic,annual,wt,0.30,0.30,-0.00,1,1,"Organizational, civic, and religious activities"
+2019,class,annual,wt,0.24,0.24,0.00,1,0,Attending class
+2019,consumer,annual,wt,0.35,0.35,0.00,1,0,Consumer goods purchases
+2019,eat,annual,wt,1.18,1.18,0.00,1,1,Eating and drinking
+2019,educ,annual,wt,0.46,0.46,-0.00,1,1,Educational activities
+2019,food,annual,wt,0.60,0.60,-0.00,1,0,Food preparation and cleanup
+2019,hh,annual,wt,1.78,1.78,0.00,1,1,Household activities
+2019,hhmgmt,annual,wt,0.15,0.15,-0.00,1,0,Household management
+2019,homework,annual,wt,0.19,0.19,0.00,1,0,Homework and research
+2019,hwork,annual,wt,0.53,0.53,0.00,1,0,Housework
+2019,lawn,annual,wt,0.17,0.17,-0.00,1,0,Lawn and garden care
+2019,leis,annual,wt,5.19,5.19,-0.00,1,1,Leisure and sports
+2019,other,annual,wt,0.28,0.28,-0.00,1,1,"Other activities, n.e.c."
+2019,pcare,annual,wt,9.62,9.62,0.00,1,1,Personal care activities
+2019,phone,annual,wt,0.16,0.16,0.00,1,1,"Telephone calls, mail, and e-mail"
+2019,profsvc,annual,wt,0.09,0.09,-0.00,1,0,Professional and personal care services
+2019,religious,annual,wt,0.14,0.14,-0.00,1,0,Religious and spiritual
+2019,shop,annual,wt,0.75,0.75,0.00,1,1,Purchasing goods and services
+2019,sleep,annual,wt,8.84,8.84,-0.00,1,0,Sleeping
+2019,social,annual,wt,0.64,0.64,0.00,1,0,Socializing and communicating
+2019,sports,annual,wt,0.31,0.31,-0.00,1,0,"Sports, exercise, and recreation"
+2019,tv,annual,wt,2.81,2.81,0.00,1,0,Watching television
+2019,volunteer,annual,wt,0.13,0.13,0.00,1,0,Volunteering
+2019,work,annual,wt,3.61,3.61,0.00,1,1,Working and work-related activities
+2019,working,annual,wt,3.26,3.26,0.00,1,0,Working
+2022,cchh,annual,wt,0.48,0.48,0.00,1,1,Caring for and helping household members
+2022,cchhkid,annual,wt,0.36,0.36,-0.00,1,0,Household children
+2022,ccnhh,annual,wt,0.18,0.18,-0.00,1,1,Caring for and helping nonhousehold members
+2022,ccnhhad,annual,wt,0.07,0.07,-0.00,1,0,Nonhousehold adults
+2022,civic,annual,wt,0.26,0.26,0.00,1,1,"Organizational, civic, and religious activities"
+2022,class,annual,wt,0.24,0.24,0.00,1,0,Attending class
+2022,consumer,annual,wt,0.31,0.31,-0.00,1,0,Consumer goods purchases
+2022,eat,annual,wt,1.23,1.23,-0.00,1,1,Eating and drinking
+2022,educ,annual,wt,0.44,0.44,0.00,1,1,Educational activities
+2022,food,annual,wt,0.65,0.65,0.00,1,0,Food preparation and cleanup
+2022,hh,annual,wt,1.89,1.89,0.00,1,1,Household activities
+2022,hhmgmt,annual,wt,0.14,0.14,-0.00,1,0,Household management
+2022,homework,annual,wt,0.15,0.15,-0.00,1,0,Homework and research
+2022,hwork,annual,wt,0.57,0.57,0.00,1,0,Housework
+2022,lawn,annual,wt,0.18,0.18,-0.00,1,0,Lawn and garden care
+2022,leis,annual,wt,5.20,5.20,0.00,1,1,Leisure and sports
+2022,other,annual,wt,0.21,0.21,0.00,1,1,"Other activities, n.e.c."
+2022,pcare,annual,wt,9.78,9.78,0.00,1,1,Personal care activities
+2022,phone,annual,wt,0.17,0.17,-0.00,1,1,"Telephone calls, mail, and e-mail"
+2022,profsvc,annual,wt,0.08,0.08,0.00,1,0,Professional and personal care services
+2022,religious,annual,wt,0.13,0.13,0.00,1,0,Religious and spiritual
+2022,shop,annual,wt,0.66,0.66,-0.00,1,1,Purchasing goods and services
+2022,sleep,annual,wt,9.02,9.02,-0.00,1,0,Sleeping
+2022,social,annual,wt,0.56,0.56,-0.00,1,0,Socializing and communicating
+2022,sports,annual,wt,0.29,0.29,0.00,1,0,"Sports, exercise, and recreation"
+2022,tv,annual,wt,2.79,2.79,0.00,1,0,Watching television
+2022,volunteer,annual,wt,0.10,0.10,-0.00,1,0,Volunteering
+2022,work,annual,wt,3.50,3.50,0.00,1,1,Working and work-related activities
+2022,working,annual,wt,3.23,3.23,-0.00,1,0,Working
+2025,cchh,annual,wt,0.49,0.49,-0.00,1,1,Caring for and helping household members
+2025,cchhkid,annual,wt,0.36,0.36,-0.00,1,0,Household children
+2025,ccnhh,annual,wt,0.15,0.15,-0.00,1,1,Caring for and helping nonhousehold members
+2025,ccnhhad,annual,wt,0.07,0.07,-0.00,1,0,Nonhousehold adults
+2025,civic,annual,wt,0.28,0.28,-0.00,1,1,"Organizational, civic, and religious activities"
+2025,class,annual,wt,0.21,0.21,0.00,1,0,Attending class
+2025,consumer,annual,wt,0.30,0.30,-0.00,1,0,Consumer goods purchases
+2025,eat,annual,wt,1.21,1.21,-0.00,1,1,Eating and drinking
+2025,educ,annual,wt,0.44,0.44,0.00,1,1,Educational activities
+2025,food,annual,wt,0.71,0.71,0.00,1,0,Food preparation and cleanup
+2025,hh,annual,wt,1.99,1.99,-0.00,1,1,Household activities
+2025,hhmgmt,annual,wt,0.17,0.17,-0.00,1,0,Household management
+2025,homework,annual,wt,0.20,0.20,-0.00,1,0,Homework and research
+2025,hwork,annual,wt,0.56,0.56,-0.00,1,0,Housework
+2025,lawn,annual,wt,0.19,0.19,0.00,1,0,Lawn and garden care
+2025,leis,annual,wt,5.16,5.16,0.00,1,1,Leisure and sports
+2025,other,annual,wt,0.27,0.27,-0.00,1,1,"Other activities, n.e.c."
+2025,pcare,annual,wt,9.80,9.80,-0.00,1,1,Personal care activities
+2025,phone,annual,wt,0.19,0.19,0.00,1,1,"Telephone calls, mail, and e-mail"
+2025,profsvc,annual,wt,0.10,0.10,-0.00,1,0,Professional and personal care services
+2025,religious,annual,wt,0.13,0.13,0.00,1,0,Religious and spiritual
+2025,shop,annual,wt,0.69,0.69,0.00,1,1,Purchasing goods and services
+2025,sleep,annual,wt,9.03,9.03,0.00,1,0,Sleeping
+2025,social,annual,wt,0.58,0.58,0.00,1,0,Socializing and communicating
+2025,sports,annual,wt,0.34,0.34,-0.00,1,0,"Sports, exercise, and recreation"
+2025,tv,annual,wt,2.61,2.61,0.00,1,0,Watching television
+2025,volunteer,annual,wt,0.12,0.12,0.00,1,0,Volunteering
+2025,work,annual,wt,3.32,3.32,0.00,1,1,Working and work-related activities
+2025,working,annual,wt,3.03,3.03,0.00,1,0,Working
+2019,cchh,maydec,tu20fwgt,0.41,0.41,0.00,1,1,Caring for and helping household members
+2019,cchhkid,maydec,tu20fwgt,0.37,0.37,-0.00,1,0,Household children
+2019,ccnhh,maydec,tu20fwgt,0.13,0.13,0.00,1,1,Caring for and helping nonhousehold members
+2019,ccnhhad,maydec,tu20fwgt,0.07,0.07,-0.00,1,0,Nonhousehold adults
+2019,civic,maydec,tu20fwgt,0.26,0.26,0.00,1,1,"Organizational, civic, and religious activities"
+2019,class,maydec,tu20fwgt,0.18,0.18,-0.00,1,0,Attending class
+2019,consumer,maydec,tu20fwgt,0.36,0.35,-0.01,0,0,Consumer goods purchases
+2019,eat,maydec,tu20fwgt,1.06,1.06,0.00,1,1,Eating and drinking
+2019,educ,maydec,tu20fwgt,0.38,0.38,0.00,1,1,Educational activities
+2019,food,maydec,tu20fwgt,0.62,0.62,-0.00,1,0,Food preparation and cleanup
+2019,hh,maydec,tu20fwgt,1.78,1.78,0.00,1,1,Household activities
+2019,hhmgmt,maydec,tu20fwgt,0.14,0.14,-0.00,1,0,Household management
+2019,homework,maydec,tu20fwgt,0.19,0.19,0.00,1,0,Homework and research
+2019,hwork,maydec,tu20fwgt,0.53,0.53,0.00,1,0,Housework
+2019,lawn,maydec,tu20fwgt,0.20,0.20,-0.00,1,0,Lawn and garden care
+2019,leis,maydec,tu20fwgt,4.99,4.99,0.00,1,1,Leisure and sports
+2019,other,maydec,tu20fwgt,0.22,0.22,0.00,1,1,"Other activities, n.e.c."
+2019,pcare,maydec,tu20fwgt,9.60,9.60,-0.00,1,1,Personal care activities
+2019,phone,maydec,tu20fwgt,0.15,0.15,-0.00,1,1,"Telephone calls, mail, and e-mail"
+2019,profsvc,maydec,tu20fwgt,0.09,0.09,-0.00,1,0,Professional and personal care services
+2019,religious,maydec,tu20fwgt,0.13,0.13,0.00,1,0,Religious and spiritual
+2019,shop,maydec,tu20fwgt,0.46,0.46,-0.00,1,1,Purchasing goods and services
+2019,sleep,maydec,tu20fwgt,8.84,8.84,-0.00,1,0,Sleeping
+2019,social,maydec,tu20fwgt,0.66,0.66,-0.00,1,0,Socializing and communicating
+2019,sports,maydec,tu20fwgt,0.32,0.32,0.00,1,0,"Sports, exercise, and recreation"
+2019,travel,maydec,tu20fwgt,1.22,1.22,-0.00,1,1,Travel
+2019,tv,maydec,tu20fwgt,2.74,2.74,-0.00,1,0,Watching television
+2019,volunteer,maydec,tu20fwgt,0.13,0.13,0.00,1,0,Volunteering
+2019,work,maydec,tu20fwgt,3.32,3.32,0.00,1,1,Working and work-related activities
+2019,working,maydec,tu20fwgt,3.25,3.25,0.00,1,0,Working
+2019,cchh,maydec,tufnwgtp,0.41,0.41,0.00,1,1,Caring for and helping household members
+2019,cchhkid,maydec,tufnwgtp,0.37,0.37,-0.00,1,0,Household children
+2019,ccnhh,maydec,tufnwgtp,0.13,0.14,0.01,0,1,Caring for and helping nonhousehold members
+2019,ccnhhad,maydec,tufnwgtp,0.07,0.07,-0.00,1,0,Nonhousehold adults
+2019,civic,maydec,tufnwgtp,0.26,0.25,-0.01,0,1,"Organizational, civic, and religious activities"
+2019,class,maydec,tufnwgtp,0.18,0.19,0.01,0,0,Attending class
+2019,consumer,maydec,tufnwgtp,0.36,0.36,-0.00,1,0,Consumer goods purchases
+2019,eat,maydec,tufnwgtp,1.06,1.06,0.00,1,1,Eating and drinking
+2019,educ,maydec,tufnwgtp,0.38,0.38,0.00,1,1,Educational activities
+2019,food,maydec,tufnwgtp,0.62,0.62,-0.00,1,0,Food preparation and cleanup
+2019,hh,maydec,tufnwgtp,1.78,1.78,0.00,1,1,Household activities
+2019,hhmgmt,maydec,tufnwgtp,0.14,0.15,0.01,0,0,Household management
+2019,homework,maydec,tufnwgtp,0.19,0.19,0.00,1,0,Homework and research
+2019,hwork,maydec,tufnwgtp,0.53,0.53,0.00,1,0,Housework
+2019,lawn,maydec,tufnwgtp,0.20,0.20,-0.00,1,0,Lawn and garden care
+2019,leis,maydec,tufnwgtp,4.99,5.00,0.01,0,1,Leisure and sports
+2019,other,maydec,tufnwgtp,0.22,0.22,0.00,1,1,"Other activities, n.e.c."
+2019,pcare,maydec,tufnwgtp,9.60,9.61,0.01,0,1,Personal care activities
+2019,phone,maydec,tufnwgtp,0.15,0.15,-0.00,1,1,"Telephone calls, mail, and e-mail"
+2019,profsvc,maydec,tufnwgtp,0.09,0.09,-0.00,1,0,Professional and personal care services
+2019,religious,maydec,tufnwgtp,0.13,0.13,0.00,1,0,Religious and spiritual
+2019,shop,maydec,tufnwgtp,0.46,0.46,-0.00,1,1,Purchasing goods and services
+2019,sleep,maydec,tufnwgtp,8.84,8.84,-0.00,1,0,Sleeping
+2019,social,maydec,tufnwgtp,0.66,0.67,0.01,0,0,Socializing and communicating
+2019,sports,maydec,tufnwgtp,0.32,0.33,0.01,0,0,"Sports, exercise, and recreation"
+2019,travel,maydec,tufnwgtp,1.22,1.22,-0.00,1,1,Travel
+2019,tv,maydec,tufnwgtp,2.74,2.74,-0.00,1,0,Watching television
+2019,volunteer,maydec,tufnwgtp,0.13,0.12,-0.01,0,0,Volunteering
+2019,work,maydec,tufnwgtp,3.32,3.29,-0.03,0,1,Working and work-related activities
+2019,working,maydec,tufnwgtp,3.25,3.22,-0.03,0,0,Working
+2020,cchh,maydec,wt,0.43,0.43,-0.00,1,1,Caring for and helping household members
+2020,cchhkid,maydec,wt,0.39,0.39,0.00,1,0,Household children
+2020,ccnhh,maydec,wt,0.14,0.14,-0.00,1,1,Caring for and helping nonhousehold members
+2020,ccnhhad,maydec,wt,0.08,0.08,0.00,1,0,Nonhousehold adults
+2020,civic,maydec,wt,0.18,0.18,-0.00,1,1,"Organizational, civic, and religious activities"
+2020,class,maydec,wt,0.18,0.18,-0.00,1,0,Attending class
+2020,consumer,maydec,wt,0.28,0.28,-0.00,1,0,Consumer goods purchases
+2020,eat,maydec,wt,1.07,1.07,-0.00,1,1,Eating and drinking
+2020,educ,maydec,wt,0.38,0.38,0.00,1,1,Educational activities
+2020,food,maydec,wt,0.66,0.66,-0.00,1,0,Food preparation and cleanup
+2020,hh,maydec,wt,2.01,2.01,0.00,1,1,Household activities
+2020,hhmgmt,maydec,wt,0.13,0.13,0.00,1,0,Household management
+2020,homework,maydec,wt,0.19,0.19,0.00,1,0,Homework and research
+2020,hwork,maydec,wt,0.60,0.60,-0.00,1,0,Housework
+2020,lawn,maydec,wt,0.27,0.27,-0.00,1,0,Lawn and garden care
+2020,leis,maydec,wt,5.53,5.53,-0.00,1,1,Leisure and sports
+2020,other,maydec,wt,0.19,0.19,0.00,1,1,"Other activities, n.e.c."
+2020,pcare,maydec,wt,9.67,9.67,-0.00,1,1,Personal care activities
+2020,phone,maydec,wt,0.22,0.22,0.00,1,1,"Telephone calls, mail, and e-mail"
+2020,profsvc,maydec,wt,0.09,0.09,-0.00,1,0,Professional and personal care services
+2020,religious,maydec,wt,0.09,0.09,-0.00,1,0,Religious and spiritual
+2020,shop,maydec,wt,0.38,0.38,0.00,1,1,Purchasing goods and services
+2020,sleep,maydec,wt,9.01,9.01,-0.00,1,0,Sleeping
+2020,social,maydec,wt,0.54,0.54,-0.00,1,0,Socializing and communicating
+2020,sports,maydec,wt,0.37,0.37,-0.00,1,0,"Sports, exercise, and recreation"
+2020,travel,maydec,wt,0.79,0.79,-0.00,1,1,Travel
+2020,tv,maydec,wt,3.05,3.05,0.00,1,0,Watching television
+2020,volunteer,maydec,wt,0.08,0.08,0.00,1,0,Volunteering
+2020,work,maydec,wt,3.02,3.02,0.00,1,1,Working and work-related activities
+2020,working,maydec,wt,2.96,2.96,-0.00,1,0,Working
